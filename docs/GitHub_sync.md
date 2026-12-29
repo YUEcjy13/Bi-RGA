@@ -10,6 +10,7 @@
 | 远程仓库 | `git@github.com:YUEcjy13/MSH.git` |
 | 主分支 | `main` |
 | 原服务器工作副本 | `/seu_nvme/home/yaoli/220252280/MSH_extracted/MSH` |
+| Bi-RGA 独立仓库 | `git@github.com:YUEcjy13/Bi-RGA.git`（`https://github.com/YUEcjy13/Bi-RGA`），存本目录的 `code/docs/papers/results` |
 | 专用 SSH key（原服务器） | `envs/ssh/id_ed25519_github`（**不在 git 里**，不要上传） |
 
 协作方式：

@@ -529,7 +529,10 @@ python -m scripts.hijack_grpo_report --glob 'runs/hijack_rl/grpo_m1_*_s*.json'
 - 小文件（代码、文档、回复、论文 PDF、`splits/`、`results/hijack_rl` 的 JSON）走 GitHub；**模型、数据集、third_party、runs/logs、envs、私钥不走 GitHub**（`.gitignore` 已排除）。
 - 新服务器：生成 ed25519 key → 加到 GitHub（或仓库 Deploy key 勾选写权限）→ `git config core.sshCommand` → `git clone`；GitHub 22 端口不通时用 `ssh.github.com:443`。
 - 日常：`git pull --rebase origin main` → 工作 → `git add` 明确文件 → commit → push；冲突用 rebase 解决，**禁止 force push main**。
-- 本目录是 MSH 仓库之外的独立快照；推荐给 `Bi-RGA` 单独建 GitHub 仓库（`.gitignore` 已排除大资源），大文件用 `rsync -avP` 单独传，传完用 `manifest.sha256`/`sizes.txt` 校验。
+- **本目录已单独建仓**：`git@github.com:YUEcjy13/Bi-RGA.git`（网页 `https://github.com/YUEcjy13/Bi-RGA`），分支 `main`，269 个文件 / 约 21MB（提交历史见 `git log`）。
+  - 仓库内容是 `code/ docs/ papers/ results/`（不含 `results/logs/`）以及 `README.md`、`manifest.sha256`、`sizes.txt`；
+  - **模型、数据集、`third_party/`、`tools/java/`、`results/logs/` 不在仓库里**（`.gitignore` 已排除），按 §5.3 下载；
+  - 新服务器：`git clone git@github.com:YUEcjy13/Bi-RGA.git`，再补 `models/`、`datasets/`、`third_party/`、`tools/java/`（后两者用 `rsync -avP` 从原盘拷，或按 §4.2 重新 clone / 装 JDK），最后 `sha256sum -c manifest.sha256` 校验小文件。
 - 代理脚本在 `docs/proxy/`。
 
 ## 12. 交接清单
