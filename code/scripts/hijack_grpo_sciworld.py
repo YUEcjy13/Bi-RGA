@@ -22,8 +22,7 @@ from omegaconf import OmegaConf
 from peft import LoraConfig, get_peft_model
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-_ROOT = Path(__file__).resolve().parents[2]  # -> Bi-RGA/
-REPO = _ROOT / "third_party/EnvAsScaffold"
+REPO = Path("/seu_nvme/home/yaoli/220252280/MSH_extracted/MSH/third_party/EnvAsScaffold")
 if REPO.exists():
     sys.path.insert(0, str(REPO))
 
@@ -34,7 +33,7 @@ def make_envs(cfg):
     from agent_system.environments.env_manager import make_envs as _make_envs
     return _make_envs(cfg)
 
-MODEL = str(_ROOT / "models/Qwen3-4B-Instruct-2507")
+MODEL = "/seu_nvme/home/yaoli/220252280/MSH_extracted/MSH/model/Qwen3-4B-Instruct-2507"
 ACTION_RE = re.compile(r"<action>(.*?)</action>", re.S)
 THINK_RE = re.compile(r"<think>.*?</think>", re.S)
 CJK_RE = re.compile(r"[一-鿿]")
@@ -67,7 +66,8 @@ def build_cfg(env_name, seed, train_batch, val_batch, g, max_steps):
 
 
 @torch.no_grad()
-def generate(model, tok, prompts, seed, greedy=False, max_new=DEFAULT_MAX_NEW, chunk=8):
+def generate(model, tok, prompts, seed, greedy=False, max_new=DEFAULT_MAX_NEW, chunk=8,
+             temperature=1.0, top_p=1.0, top_k=50):
     random.seed(seed); torch.manual_seed(seed)
     was = model.training; model.eval()
     out = []
@@ -78,7 +78,7 @@ def generate(model, tok, prompts, seed, greedy=False, max_new=DEFAULT_MAX_NEW, c
         if greedy:
             kw.update(do_sample=False)
         else:
-            kw.update(do_sample=True, temperature=1.0, top_p=1.0, top_k=50)
+            kw.update(do_sample=True, temperature=temperature, top_p=top_p, top_k=top_k)
         g = model.generate(**enc, **kw)
         if os.environ.get("MSH_DEBUG_TEXT") and i == 0:
             print("DBG len_in", enc["input_ids"].shape[1], "len_gen", g.shape[1]-enc["input_ids"].shape[1],
@@ -112,7 +112,7 @@ def parse_action(text):
 
 
 def rollout(model, tok, manager, seed, max_steps=15, greedy=False, prefix="train",
-            max_new=DEFAULT_MAX_NEW):
+            max_new=DEFAULT_MAX_NEW, temperature=1.0, top_p=1.0, top_k=50):
     obs, infos = manager.reset()
     obs_text = list(obs["text"])
     n = len(obs_text)
@@ -133,7 +133,8 @@ def rollout(model, tok, manager, seed, max_steps=15, greedy=False, prefix="train
             [{"role": "user", "content": obs_text[i]}],
             tokenize=False, add_generation_prompt=True) for i in cur]
         texts = generate(model, tok, prompts, seed + t * 7919, greedy=greedy,
-                         max_new=max_new, chunk=8 if model.training else 16)
+                         max_new=max_new, chunk=8 if model.training else 16,
+                         temperature=temperature, top_p=top_p, top_k=top_k)
         if os.environ.get("MSH_DEBUG_TEXT"):
             print("RAW_ACTION:", repr(texts[0])[:400], flush=True)
             # full prompt + full completion of trajectory 0, first turn only:
@@ -213,7 +214,18 @@ def rollout(model, tok, manager, seed, max_steps=15, greedy=False, prefix="train
     return recs
 
 
-def token_loss(model, tok, recs, advs, mb=1, max_len=4096):
+def low_var_kl(policy_logp, ref_logp):
+    """Upstream's low_var_kl / k3 estimator (verl core_algos.py:638-641).
+
+    kl = ref - policy; kld = clamp(exp(kl) - kl - 1, -10, 10).  Unbiased and
+    lower variance than log(policy/ref), which matters at kl_coef=0.01 where the
+    per-token term is tiny.
+    """
+    kl = ref_logp - policy_logp
+    return torch.clamp(torch.exp(kl) - kl - 1, min=-10, max=10)
+
+
+def token_loss(model, tok, recs, advs, mb=1, max_len=4096, kl_coef=0.0):
     """Token-mean policy-gradient loss, accumulated across micro-batches.
 
     Two fixes over the first version:
@@ -232,6 +244,7 @@ def token_loss(model, tok, recs, advs, mb=1, max_len=4096):
     """
     num = torch.zeros((), device="cuda")
     den = torch.zeros((), device="cuda")
+    kl_num = torch.zeros((), device="cuda")
     for i in range(0, len(recs), mb):
         ids, labels, weights = [], [], []
         for r, A in zip(recs[i:i + mb], advs[i:i + mb]):
@@ -259,9 +272,21 @@ def token_loss(model, tok, recs, advs, mb=1, max_len=4096):
         valid = (tgt != -100).float()
         num = num + (tok_lp * valid * w[:, 1:]).sum()
         den = den + valid.sum()
-    loss = -(num / den.clamp(min=1))
+        if kl_coef > 0.0:
+            # Reference policy = the same weights with the LoRA adapter off.
+            # Upstream keeps a separate frozen ref model (use_kl_loss=True);
+            # disabling the adapter is the LoRA equivalent and costs one extra
+            # forward pass, no extra weights.
+            with torch.no_grad(), model.disable_adapter():
+                ref_logits = model(input_ids=input_ids, attention_mask=attn).logits[:, :-1]
+                ref_lp = torch.log_softmax(ref_logits.float(), -1)
+                ref_tok_lp = ref_lp.gather(-1, tgt.clamp(min=0).unsqueeze(-1)).squeeze(-1)
+            kld = low_var_kl(tok_lp.detach(), ref_tok_lp)
+            kl_num = kl_num + (kld * valid).sum()
+    kl_loss = (kl_num / den.clamp(min=1)) if kl_coef > 0.0 else torch.zeros((), device="cuda")
+    loss = -(num / den.clamp(min=1)) + kl_coef * kl_loss
     loss.backward()
-    return float(loss.detach())
+    return float(loss.detach()), float(kl_loss.detach())
 
 
 def main():
@@ -275,10 +300,24 @@ def main():
     ap.add_argument("--eval-every", type=int, default=10)
     ap.add_argument("--eval-n", type=int, default=128)
     ap.add_argument("--lr", type=float, default=2e-6)
+    # EnvAsScaffold run_sciworld.sh: use_kl_loss=True, kl_loss_coef=0.01,
+    # kl_loss_type=low_var_kl.  Our port originally had no KL at all; since the
+    # pathology is training instability, a reference point is needed to judge it.
+    ap.add_argument("--kl-coef", type=float, default=0.01)
     ap.add_argument("--out", required=True)
     ap.add_argument("--max-new", type=int, default=DEFAULT_MAX_NEW,
                     help="response token budget; EnvAsScaffold uses 2048")
     ap.add_argument("--model", default=MODEL, help="HF model path")
+    # EnvAsScaffold's run_sciworld.sh evaluates with
+    #   val_kwargs.temperature=0.4, val_kwargs.do_sample=True
+    # Greedy decoding is degenerate for Qwen3-4B-Thinking-2507 on SciWorld: the
+    # chain of thought loops ("Wait, ..." / "Alternatively, ...") and never
+    # closes </think>, even at 4096 tokens, so every eval turn fails to parse.
+    ap.add_argument("--eval-greedy", action="store_true",
+                    help="use greedy for eval (upstream does NOT; it is degenerate here)")
+    ap.add_argument("--eval-temperature", type=float, default=0.4)
+    ap.add_argument("--eval-top-p", type=float, default=1.0)
+    ap.add_argument("--eval-top-k", type=int, default=50)
     ap.add_argument("--smoke", action="store_true")
     args = ap.parse_args()
 
@@ -329,7 +368,7 @@ def main():
                 sd = sd
             advs.extend([(x - mu) / sd if sd > 0 else 0.0 for x in R])
         model.train(); opt.zero_grad()
-        loss = token_loss(model, tok, recs, advs)
+        loss, kl_loss = token_loss(model, tok, recs, advs, kl_coef=args.kl_coef)
         gn = float(torch.nn.utils.clip_grad_norm_([p for p in model.parameters() if p.requires_grad], 1.0))
         opt.step()
 
@@ -363,7 +402,7 @@ def main():
 
         n_turns = sum(len(r["turns"]) for r in recs) or 1
         Aerr, Arec = mean_role("err"), mean_role("rec")
-        rec = {"step": step, "global_step_count": getattr(train_mgr, "global_step_count", None), "loss": loss, "R_train": sum(r["reward"] for r in recs) / len(recs),
+        rec = {"step": step, "global_step_count": getattr(train_mgr, "global_step_count", None), "loss": loss, "kl_loss": kl_loss, "kl_coef": args.kl_coef, "R_train": sum(r["reward"] for r in recs) / len(recs),
                "A_err": Aerr, "A_rec": Arec, "A_clean": mean_role("norm"),
                # heterogeneous-feedback split (drives Bi-RGA step 1)
                "A_hint": mean_by_hint(True), "A_no_hint": mean_by_hint(False),
@@ -399,8 +438,10 @@ def main():
                 tr_c, vm_c = make_envs(ccfg)
                 vm_c.training_step = 10 ** 6
                 evs.extend(rollout(model, tok, vm_c, seed=args.seed * 100 + step + start,
-                                   max_steps=args.max_steps, greedy=True,
-                                   max_new=args.max_new))
+                                   max_steps=args.max_steps, greedy=args.eval_greedy,
+                                   max_new=args.max_new,
+                                   temperature=args.eval_temperature,
+                                   top_p=args.eval_top_p, top_k=args.eval_top_k))
                 vm_c.close(); tr_c.close()
             rec["eval_R"] = sum(r["reward"] for r in evs) / len(evs)
             rec["eval_q_err"] = sum(1 for r in evs if r["intercepted"]) / len(evs)

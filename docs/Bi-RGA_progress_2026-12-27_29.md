@@ -1,3 +1,12 @@
+### 2026-12-29（C1 Step 2：vLLM rollout-only 双诊断；4096 格式门控过、退化组 1.0）
+
+- 拉取 `d53bd89`（外部模型撤回 2048/贪心/思考预算三处）与工作单 `2026-12-29f`：先做 vLLM rollout-only 诊断。
+- 新增 `sci_vllm_diag.py`（cot/diag，两模式不训练）；补 `low_var_kl`（k3×0.01，参考=关 LoRA adapter），2 单测，tests 180 passed。
+- 2a：`</think>` 闭合 @1024/2048/4096 = 22.5%/60.0%/92.5%，`<action>` 40%/77.5%/100% ⇒ 1024、2048 都不够。
+- 2b：vLLM 1453 tok/s vs HF 210 tok/s（≈7×）。
+- 2c：4096 下 parse 0.061 / rejected 0.221 / hint 0.230 通过，但退化组 1.0 ⇒ FAIL；成功集中在单个 prompt，组内零方差。
+- 裁决请求：预算、16 prompts 还是先 1 步验证、解析口径、eval-n 128、KL smoke。回复 `responses/2026-12-29f_step2_response.md`。
+
 ### 2026-12-29（C1-Diag2：换对 Thinking-2507 后 2048 仍截断；贪心解码确定性打转；HF 吞吐不可行）
 
 - 拉取 `a72c35b`（三路合法性信号分离）；核对 `anchor` 与官方 prompt 模板，实现正确；集群单测 178 passed / 4 skipped。

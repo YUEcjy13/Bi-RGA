@@ -1,0 +1,151 @@
+start 2026-12-29 17:37:17
+INFO 12-29 17:37:23 [__init__.py:216] Automatically detected platform cuda.
+INFO 12-29 17:37:24 [arg_utils.py:486] HF_HUB_OFFLINE is True, replace model_id [/seu_nvme/home/yaoli/220252280/MSH_extracted/MSH/model/Qwen3-4B-Thinking-2507] to model_path [/seu_nvme/home/yaoli/220252280/MSH_extracted/MSH/model/Qwen3-4B-Thinking-2507]
+INFO 12-29 17:37:24 [arg_utils.py:486] HF_HUB_OFFLINE is True, replace model_id [/seu_nvme/home/yaoli/220252280/MSH_extracted/MSH/model/Qwen3-4B-Thinking-2507] to model_path [/seu_nvme/home/yaoli/220252280/MSH_extracted/MSH/model/Qwen3-4B-Thinking-2507]
+INFO 12-29 17:37:24 [utils.py:328] non-default args: {'trust_remote_code': True, 'dtype': 'bfloat16', 'max_model_len': 8192, 'gpu_memory_utilization': 0.85, 'disable_log_stats': True, 'model': '/seu_nvme/home/yaoli/220252280/MSH_extracted/MSH/model/Qwen3-4B-Thinking-2507'}
+INFO 12-29 17:37:31 [__init__.py:742] Resolved architecture: Qwen3ForCausalLM
+INFO 12-29 17:37:31 [__init__.py:1815] Using max model len 8192
+WARNING 12-29 17:37:31 [arg_utils.py:1801] VLLM_ATTENTION_BACKEND=XFORMERS is not supported by the V1 Engine. Falling back to V0. We recommend to remove VLLM_ATTENTION_BACKEND=XFORMERS from your config in favor of the V1 Engine.
+INFO 12-29 17:37:31 [llm_engine.py:221] Initializing a V0 LLM engine (v0.10.2) with config: model='/seu_nvme/home/yaoli/220252280/MSH_extracted/MSH/model/Qwen3-4B-Thinking-2507', speculative_config=None, tokenizer='/seu_nvme/home/yaoli/220252280/MSH_extracted/MSH/model/Qwen3-4B-Thinking-2507', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=8192, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto, device_config=cuda, decoding_config=DecodingConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_backend=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=0, served_model_name=/seu_nvme/home/yaoli/220252280/MSH_extracted/MSH/model/Qwen3-4B-Thinking-2507, enable_prefix_caching=None, chunked_prefill_enabled=False, use_async_output_proc=True, pooler_config=None, compilation_config={"level":0,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":null,"use_inductor":true,"compile_sizes":[],"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":0,"use_cudagraph":true,"cudagraph_num_of_warmups":0,"cudagraph_capture_sizes":[256,248,240,232,224,216,208,200,192,184,176,168,160,152,144,136,128,120,112,104,96,88,80,72,64,56,48,40,32,24,16,8,4,2,1],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"pass_config":{"enable_fusion":false,"enable_noop":false},"max_capture_size":256,"local_cache_dir":null}, use_cached_outputs=False, 
+INFO 12-29 17:37:33 [cuda.py:388] Using XFormers backend.
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+INFO 12-29 17:37:34 [parallel_state.py:1165] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+INFO 12-29 17:37:34 [model_runner.py:1051] Starting to load model /seu_nvme/home/yaoli/220252280/MSH_extracted/MSH/model/Qwen3-4B-Thinking-2507...
+INFO 12-29 17:37:41 [default_loader.py:268] Loading weights took 7.13 seconds
+INFO 12-29 17:37:42 [model_runner.py:1083] Model loading took 7.6065 GiB and 7.278008 seconds
+INFO 12-29 17:37:42 [worker.py:290] Memory profiling takes 0.46 seconds
+INFO 12-29 17:37:42 [worker.py:290] the current vLLM instance can use total_gpu_memory (79.18GiB) x gpu_memory_utilization (0.85) = 67.30GiB
+INFO 12-29 17:37:42 [worker.py:290] model weights take 7.61GiB; non_torch_memory takes 0.16GiB; PyTorch activation peak memory takes 1.45GiB; the rest of the memory reserved for KV Cache is 58.09GiB.
+INFO 12-29 17:37:42 [executor_base.py:114] # cuda blocks: 26437, # CPU blocks: 1820
+INFO 12-29 17:37:42 [executor_base.py:119] Maximum concurrency for 8192 tokens per request: 51.63x
+INFO 12-29 17:37:44 [model_runner.py:1355] Capturing cudagraphs for decoding. This may lead to unexpected consequences if the model is not static. To run the model in eager mode, set 'enforce_eager=True' or use '--enforce-eager' in the CLI. If out-of-memory error occurs during cudagraph capture, consider decreasing `gpu_memory_utilization` or switching to eager mode. You can also reduce the `max_num_seqs` as needed to decrease memory usage.
+INFO 12-29 17:37:56 [model_runner.py:1507] Graph capturing finished in 12 secs, took 0.20 GiB
+INFO 12-29 17:37:56 [worker.py:467] Free memory on device (78.66/79.18 GiB) on startup. Desired GPU memory utilization is (0.85, 67.3 GiB). Actual usage is 7.61 GiB for weight, 1.45 GiB for peak activation, 0.16 GiB for non-torch memory, and 0.2 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=62003868774` to fit into requested memory, or `--kv-cache-memory=74204024320` to fully utilize gpu memory. Current kv cache memory in use is 62375064678 bytes.
+INFO 12-29 17:37:56 [llm_engine.py:420] init engine (profile, create kv cache, warmup model) took 14.05 seconds
+INFO 12-29 17:37:56 [llm.py:295] Supported_tasks: ['generate']
+INFO 12-29 17:37:56 [__init__.py:36] No IOProcessor plugins requested by the model
+type(self.config) <class 'omegaconf.dictconfig.DictConfig'>
+type(self.config) <class 'omegaconf.dictconfig.DictConfig'>
+global_step_count: 1
+{"mode": "cot", "model": "/seu_nvme/home/yaoli/220252280/MSH_extracted/MSH/model/Qwen3-4B-Thinking-2507", "n_tasks": 40, "max_new": 4096, "sampling": {"temperature": 1.0, "top_p": 1.0, "top_k": 50}, "closure": {"512": {"think_closed": 0.05, "action_emitted": 0.15}, "1024": {"think_closed": 0.225, "action_emitted": 0.4}, "2048": {"think_closed": 0.6, "action_emitted": 0.775}, "4096": {"think_closed": 0.925, "action_emitted": 1.0}}, "think_end_tok": {"p10": 639, "p25": 1289, "p50": 1740, "p75": 2573, "p90": 2917}, "action_tok": {"p10": 410, "p25": 720, "p50": 1155, "p75": 1720, "p90": 2894}, "throughput": {"wall_s": 59.450687408447266, "gen_tokens": 86387, "tokens_per_s": 1453.0866465258969, "prompts_per_s": 0.6728265347915297, "overall_closure": 0.925, "overall_action": 1.0}}
+cot done 2026-12-29 17:39:53
+INFO 12-29 17:39:57 [__init__.py:216] Automatically detected platform cuda.
+INFO 12-29 17:39:58 [arg_utils.py:486] HF_HUB_OFFLINE is True, replace model_id [/seu_nvme/home/yaoli/220252280/MSH_extracted/MSH/model/Qwen3-4B-Thinking-2507] to model_path [/seu_nvme/home/yaoli/220252280/MSH_extracted/MSH/model/Qwen3-4B-Thinking-2507]
+INFO 12-29 17:39:58 [arg_utils.py:486] HF_HUB_OFFLINE is True, replace model_id [/seu_nvme/home/yaoli/220252280/MSH_extracted/MSH/model/Qwen3-4B-Thinking-2507] to model_path [/seu_nvme/home/yaoli/220252280/MSH_extracted/MSH/model/Qwen3-4B-Thinking-2507]
+INFO 12-29 17:39:58 [utils.py:328] non-default args: {'trust_remote_code': True, 'dtype': 'bfloat16', 'max_model_len': 8192, 'gpu_memory_utilization': 0.85, 'disable_log_stats': True, 'model': '/seu_nvme/home/yaoli/220252280/MSH_extracted/MSH/model/Qwen3-4B-Thinking-2507'}
+INFO 12-29 17:40:03 [__init__.py:742] Resolved architecture: Qwen3ForCausalLM
+INFO 12-29 17:40:03 [__init__.py:1815] Using max model len 8192
+WARNING 12-29 17:40:03 [arg_utils.py:1801] VLLM_ATTENTION_BACKEND=XFORMERS is not supported by the V1 Engine. Falling back to V0. We recommend to remove VLLM_ATTENTION_BACKEND=XFORMERS from your config in favor of the V1 Engine.
+INFO 12-29 17:40:03 [llm_engine.py:221] Initializing a V0 LLM engine (v0.10.2) with config: model='/seu_nvme/home/yaoli/220252280/MSH_extracted/MSH/model/Qwen3-4B-Thinking-2507', speculative_config=None, tokenizer='/seu_nvme/home/yaoli/220252280/MSH_extracted/MSH/model/Qwen3-4B-Thinking-2507', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=8192, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto, device_config=cuda, decoding_config=DecodingConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_backend=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=0, served_model_name=/seu_nvme/home/yaoli/220252280/MSH_extracted/MSH/model/Qwen3-4B-Thinking-2507, enable_prefix_caching=None, chunked_prefill_enabled=False, use_async_output_proc=True, pooler_config=None, compilation_config={"level":0,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":null,"use_inductor":true,"compile_sizes":[],"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":0,"use_cudagraph":true,"cudagraph_num_of_warmups":0,"cudagraph_capture_sizes":[256,248,240,232,224,216,208,200,192,184,176,168,160,152,144,136,128,120,112,104,96,88,80,72,64,56,48,40,32,24,16,8,4,2,1],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"pass_config":{"enable_fusion":false,"enable_noop":false},"max_capture_size":256,"local_cache_dir":null}, use_cached_outputs=False, 
+INFO 12-29 17:40:05 [cuda.py:388] Using XFormers backend.
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+INFO 12-29 17:40:06 [parallel_state.py:1165] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+INFO 12-29 17:40:06 [model_runner.py:1051] Starting to load model /seu_nvme/home/yaoli/220252280/MSH_extracted/MSH/model/Qwen3-4B-Thinking-2507...
+INFO 12-29 17:40:10 [default_loader.py:268] Loading weights took 3.20 seconds
+INFO 12-29 17:40:10 [model_runner.py:1083] Model loading took 7.6065 GiB and 3.329503 seconds
+INFO 12-29 17:40:10 [worker.py:290] Memory profiling takes 0.44 seconds
+INFO 12-29 17:40:10 [worker.py:290] the current vLLM instance can use total_gpu_memory (79.18GiB) x gpu_memory_utilization (0.85) = 67.30GiB
+INFO 12-29 17:40:10 [worker.py:290] model weights take 7.61GiB; non_torch_memory takes 0.16GiB; PyTorch activation peak memory takes 1.45GiB; the rest of the memory reserved for KV Cache is 58.09GiB.
+INFO 12-29 17:40:11 [executor_base.py:114] # cuda blocks: 26437, # CPU blocks: 1820
+INFO 12-29 17:40:11 [executor_base.py:119] Maximum concurrency for 8192 tokens per request: 51.63x
+INFO 12-29 17:40:12 [model_runner.py:1355] Capturing cudagraphs for decoding. This may lead to unexpected consequences if the model is not static. To run the model in eager mode, set 'enforce_eager=True' or use '--enforce-eager' in the CLI. If out-of-memory error occurs during cudagraph capture, consider decreasing `gpu_memory_utilization` or switching to eager mode. You can also reduce the `max_num_seqs` as needed to decrease memory usage.
+INFO 12-29 17:40:23 [model_runner.py:1507] Graph capturing finished in 11 secs, took 0.20 GiB
+INFO 12-29 17:40:23 [worker.py:467] Free memory on device (78.66/79.18 GiB) on startup. Desired GPU memory utilization is (0.85, 67.3 GiB). Actual usage is 7.61 GiB for weight, 1.45 GiB for peak activation, 0.16 GiB for non-torch memory, and 0.2 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=62003868774` to fit into requested memory, or `--kv-cache-memory=74204024320` to fully utilize gpu memory. Current kv cache memory in use is 62375064678 bytes.
+INFO 12-29 17:40:23 [llm_engine.py:420] init engine (profile, create kv cache, warmup model) took 13.43 seconds
+INFO 12-29 17:40:24 [llm.py:295] Supported_tasks: ['generate']
+INFO 12-29 17:40:24 [__init__.py:36] No IOProcessor plugins requested by the model
+type(self.config) <class 'omegaconf.dictconfig.DictConfig'>
+type(self.config) <class 'omegaconf.dictconfig.DictConfig'>
+global_step_count: 1
+type(self.config) <class 'omegaconf.dictconfig.DictConfig'>
+type(self.config) <class 'omegaconf.dictconfig.DictConfig'>
+global_step_count: 1
+{"mode": "diag", "model": "/seu_nvme/home/yaoli/220252280/MSH_extracted/MSH/model/Qwen3-4B-Thinking-2507", "max_new": 1024, "sampling": {"train_temperature": 1.0, "eval_temperature": 0.4, "top_p": 1.0, "top_k": 50}, "n_episodes": 32, "n_groups": 4, "R_train": 0.03125, "parse_fail_rate": 0.750788643533123, "format_bad_rate": 1.0, "unavailable_rate": 1.0, "env_rejected_rate": 0.7003154574132492, "q_err": 0.875, "hint_turn_frac": 0.167192429022082, "frac_degenerate_groups": 0.75, "eval_R": 0.0, "eval_n": 20, "eval_parse_fail_rate": 0.7837837837837838, "cost": {"train_s": 255.384268283844, "eval_s": 189.7712366580963, "s_per_episode_train": 7.980758383870125, "peak_gib": 66.35686779022217}}
+diag 1024 done 2026-12-29 17:48:00
+INFO 12-29 17:48:04 [__init__.py:216] Automatically detected platform cuda.
+INFO 12-29 17:48:05 [arg_utils.py:486] HF_HUB_OFFLINE is True, replace model_id [/seu_nvme/home/yaoli/220252280/MSH_extracted/MSH/model/Qwen3-4B-Thinking-2507] to model_path [/seu_nvme/home/yaoli/220252280/MSH_extracted/MSH/model/Qwen3-4B-Thinking-2507]
+INFO 12-29 17:48:05 [arg_utils.py:486] HF_HUB_OFFLINE is True, replace model_id [/seu_nvme/home/yaoli/220252280/MSH_extracted/MSH/model/Qwen3-4B-Thinking-2507] to model_path [/seu_nvme/home/yaoli/220252280/MSH_extracted/MSH/model/Qwen3-4B-Thinking-2507]
+INFO 12-29 17:48:05 [utils.py:328] non-default args: {'trust_remote_code': True, 'dtype': 'bfloat16', 'max_model_len': 8192, 'gpu_memory_utilization': 0.85, 'disable_log_stats': True, 'model': '/seu_nvme/home/yaoli/220252280/MSH_extracted/MSH/model/Qwen3-4B-Thinking-2507'}
+INFO 12-29 17:48:10 [__init__.py:742] Resolved architecture: Qwen3ForCausalLM
+INFO 12-29 17:48:10 [__init__.py:1815] Using max model len 8192
+WARNING 12-29 17:48:10 [arg_utils.py:1801] VLLM_ATTENTION_BACKEND=XFORMERS is not supported by the V1 Engine. Falling back to V0. We recommend to remove VLLM_ATTENTION_BACKEND=XFORMERS from your config in favor of the V1 Engine.
+INFO 12-29 17:48:10 [llm_engine.py:221] Initializing a V0 LLM engine (v0.10.2) with config: model='/seu_nvme/home/yaoli/220252280/MSH_extracted/MSH/model/Qwen3-4B-Thinking-2507', speculative_config=None, tokenizer='/seu_nvme/home/yaoli/220252280/MSH_extracted/MSH/model/Qwen3-4B-Thinking-2507', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=8192, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto, device_config=cuda, decoding_config=DecodingConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_backend=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=0, served_model_name=/seu_nvme/home/yaoli/220252280/MSH_extracted/MSH/model/Qwen3-4B-Thinking-2507, enable_prefix_caching=None, chunked_prefill_enabled=False, use_async_output_proc=True, pooler_config=None, compilation_config={"level":0,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":null,"use_inductor":true,"compile_sizes":[],"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":0,"use_cudagraph":true,"cudagraph_num_of_warmups":0,"cudagraph_capture_sizes":[256,248,240,232,224,216,208,200,192,184,176,168,160,152,144,136,128,120,112,104,96,88,80,72,64,56,48,40,32,24,16,8,4,2,1],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"pass_config":{"enable_fusion":false,"enable_noop":false},"max_capture_size":256,"local_cache_dir":null}, use_cached_outputs=False, 
+INFO 12-29 17:48:12 [cuda.py:388] Using XFormers backend.
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+INFO 12-29 17:48:13 [parallel_state.py:1165] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+INFO 12-29 17:48:13 [model_runner.py:1051] Starting to load model /seu_nvme/home/yaoli/220252280/MSH_extracted/MSH/model/Qwen3-4B-Thinking-2507...
+INFO 12-29 17:48:17 [default_loader.py:268] Loading weights took 3.18 seconds
+INFO 12-29 17:48:17 [model_runner.py:1083] Model loading took 7.6065 GiB and 3.310749 seconds
+INFO 12-29 17:48:18 [worker.py:290] Memory profiling takes 0.44 seconds
+INFO 12-29 17:48:18 [worker.py:290] the current vLLM instance can use total_gpu_memory (79.18GiB) x gpu_memory_utilization (0.85) = 67.30GiB
+INFO 12-29 17:48:18 [worker.py:290] model weights take 7.61GiB; non_torch_memory takes 0.16GiB; PyTorch activation peak memory takes 1.45GiB; the rest of the memory reserved for KV Cache is 58.09GiB.
+INFO 12-29 17:48:18 [executor_base.py:114] # cuda blocks: 26437, # CPU blocks: 1820
+INFO 12-29 17:48:18 [executor_base.py:119] Maximum concurrency for 8192 tokens per request: 51.63x
+INFO 12-29 17:48:19 [model_runner.py:1355] Capturing cudagraphs for decoding. This may lead to unexpected consequences if the model is not static. To run the model in eager mode, set 'enforce_eager=True' or use '--enforce-eager' in the CLI. If out-of-memory error occurs during cudagraph capture, consider decreasing `gpu_memory_utilization` or switching to eager mode. You can also reduce the `max_num_seqs` as needed to decrease memory usage.
+INFO 12-29 17:48:30 [model_runner.py:1507] Graph capturing finished in 11 secs, took 0.20 GiB
+INFO 12-29 17:48:30 [worker.py:467] Free memory on device (78.66/79.18 GiB) on startup. Desired GPU memory utilization is (0.85, 67.3 GiB). Actual usage is 7.61 GiB for weight, 1.45 GiB for peak activation, 0.16 GiB for non-torch memory, and 0.2 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=62003868774` to fit into requested memory, or `--kv-cache-memory=74204024320` to fully utilize gpu memory. Current kv cache memory in use is 62375064678 bytes.
+INFO 12-29 17:48:30 [llm_engine.py:420] init engine (profile, create kv cache, warmup model) took 13.42 seconds
+INFO 12-29 17:48:31 [llm.py:295] Supported_tasks: ['generate']
+INFO 12-29 17:48:31 [__init__.py:36] No IOProcessor plugins requested by the model
+type(self.config) <class 'omegaconf.dictconfig.DictConfig'>
+type(self.config) <class 'omegaconf.dictconfig.DictConfig'>
+global_step_count: 1
+type(self.config) <class 'omegaconf.dictconfig.DictConfig'>
+type(self.config) <class 'omegaconf.dictconfig.DictConfig'>
+global_step_count: 1
+{"mode": "diag", "model": "/seu_nvme/home/yaoli/220252280/MSH_extracted/MSH/model/Qwen3-4B-Thinking-2507", "max_new": 2048, "sampling": {"train_temperature": 1.0, "eval_temperature": 0.4, "top_p": 1.0, "top_k": 50}, "n_episodes": 32, "n_groups": 4, "R_train": 0.1875, "parse_fail_rate": 0.3888888888888889, "format_bad_rate": 1.0, "unavailable_rate": 1.0, "env_rejected_rate": 0.3531746031746032, "q_err": 0.6875, "hint_turn_frac": 0.21031746031746032, "frac_degenerate_groups": 0.75, "eval_R": 0.0, "eval_n": 20, "eval_parse_fail_rate": 0.42857142857142855, "cost": {"train_s": 400.6718587875366, "eval_s": 329.6726076602936, "s_per_episode_train": 12.52099558711052, "peak_gib": 66.35672092437744}}
+diag 2048 done 2026-12-29 18:00:48
+INFO 12-29 18:00:51 [__init__.py:216] Automatically detected platform cuda.
+INFO 12-29 18:00:52 [arg_utils.py:486] HF_HUB_OFFLINE is True, replace model_id [/seu_nvme/home/yaoli/220252280/MSH_extracted/MSH/model/Qwen3-4B-Thinking-2507] to model_path [/seu_nvme/home/yaoli/220252280/MSH_extracted/MSH/model/Qwen3-4B-Thinking-2507]
+INFO 12-29 18:00:52 [arg_utils.py:486] HF_HUB_OFFLINE is True, replace model_id [/seu_nvme/home/yaoli/220252280/MSH_extracted/MSH/model/Qwen3-4B-Thinking-2507] to model_path [/seu_nvme/home/yaoli/220252280/MSH_extracted/MSH/model/Qwen3-4B-Thinking-2507]
+INFO 12-29 18:00:52 [utils.py:328] non-default args: {'trust_remote_code': True, 'dtype': 'bfloat16', 'max_model_len': 8192, 'gpu_memory_utilization': 0.85, 'disable_log_stats': True, 'model': '/seu_nvme/home/yaoli/220252280/MSH_extracted/MSH/model/Qwen3-4B-Thinking-2507'}
+INFO 12-29 18:00:58 [__init__.py:742] Resolved architecture: Qwen3ForCausalLM
+INFO 12-29 18:00:58 [__init__.py:1815] Using max model len 8192
+WARNING 12-29 18:00:58 [arg_utils.py:1801] VLLM_ATTENTION_BACKEND=XFORMERS is not supported by the V1 Engine. Falling back to V0. We recommend to remove VLLM_ATTENTION_BACKEND=XFORMERS from your config in favor of the V1 Engine.
+INFO 12-29 18:00:58 [llm_engine.py:221] Initializing a V0 LLM engine (v0.10.2) with config: model='/seu_nvme/home/yaoli/220252280/MSH_extracted/MSH/model/Qwen3-4B-Thinking-2507', speculative_config=None, tokenizer='/seu_nvme/home/yaoli/220252280/MSH_extracted/MSH/model/Qwen3-4B-Thinking-2507', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=8192, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto, device_config=cuda, decoding_config=DecodingConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_backend=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=0, served_model_name=/seu_nvme/home/yaoli/220252280/MSH_extracted/MSH/model/Qwen3-4B-Thinking-2507, enable_prefix_caching=None, chunked_prefill_enabled=False, use_async_output_proc=True, pooler_config=None, compilation_config={"level":0,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":null,"use_inductor":true,"compile_sizes":[],"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":0,"use_cudagraph":true,"cudagraph_num_of_warmups":0,"cudagraph_capture_sizes":[256,248,240,232,224,216,208,200,192,184,176,168,160,152,144,136,128,120,112,104,96,88,80,72,64,56,48,40,32,24,16,8,4,2,1],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"pass_config":{"enable_fusion":false,"enable_noop":false},"max_capture_size":256,"local_cache_dir":null}, use_cached_outputs=False, 
+INFO 12-29 18:00:59 [cuda.py:388] Using XFormers backend.
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+INFO 12-29 18:01:01 [parallel_state.py:1165] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+INFO 12-29 18:01:01 [model_runner.py:1051] Starting to load model /seu_nvme/home/yaoli/220252280/MSH_extracted/MSH/model/Qwen3-4B-Thinking-2507...
+INFO 12-29 18:01:04 [default_loader.py:268] Loading weights took 3.18 seconds
+INFO 12-29 18:01:04 [model_runner.py:1083] Model loading took 7.6065 GiB and 3.333519 seconds
+INFO 12-29 18:01:05 [worker.py:290] Memory profiling takes 0.44 seconds
+INFO 12-29 18:01:05 [worker.py:290] the current vLLM instance can use total_gpu_memory (79.18GiB) x gpu_memory_utilization (0.85) = 67.30GiB
+INFO 12-29 18:01:05 [worker.py:290] model weights take 7.61GiB; non_torch_memory takes 0.16GiB; PyTorch activation peak memory takes 1.45GiB; the rest of the memory reserved for KV Cache is 58.09GiB.
+INFO 12-29 18:01:05 [executor_base.py:114] # cuda blocks: 26437, # CPU blocks: 1820
+INFO 12-29 18:01:05 [executor_base.py:119] Maximum concurrency for 8192 tokens per request: 51.63x
+INFO 12-29 18:01:07 [model_runner.py:1355] Capturing cudagraphs for decoding. This may lead to unexpected consequences if the model is not static. To run the model in eager mode, set 'enforce_eager=True' or use '--enforce-eager' in the CLI. If out-of-memory error occurs during cudagraph capture, consider decreasing `gpu_memory_utilization` or switching to eager mode. You can also reduce the `max_num_seqs` as needed to decrease memory usage.
+INFO 12-29 18:01:18 [model_runner.py:1507] Graph capturing finished in 11 secs, took 0.20 GiB
+INFO 12-29 18:01:18 [worker.py:467] Free memory on device (78.66/79.18 GiB) on startup. Desired GPU memory utilization is (0.85, 67.3 GiB). Actual usage is 7.61 GiB for weight, 1.45 GiB for peak activation, 0.16 GiB for non-torch memory, and 0.2 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=62003868774` to fit into requested memory, or `--kv-cache-memory=74204024320` to fully utilize gpu memory. Current kv cache memory in use is 62375064678 bytes.
+INFO 12-29 18:01:18 [llm_engine.py:420] init engine (profile, create kv cache, warmup model) took 13.40 seconds
+INFO 12-29 18:01:18 [llm.py:295] Supported_tasks: ['generate']
+INFO 12-29 18:01:18 [__init__.py:36] No IOProcessor plugins requested by the model
+type(self.config) <class 'omegaconf.dictconfig.DictConfig'>
+type(self.config) <class 'omegaconf.dictconfig.DictConfig'>
+global_step_count: 1
+type(self.config) <class 'omegaconf.dictconfig.DictConfig'>
+type(self.config) <class 'omegaconf.dictconfig.DictConfig'>
+global_step_count: 1
+{"mode": "diag", "model": "/seu_nvme/home/yaoli/220252280/MSH_extracted/MSH/model/Qwen3-4B-Thinking-2507", "max_new": 4096, "sampling": {"train_temperature": 1.0, "eval_temperature": 0.4, "top_p": 1.0, "top_k": 50}, "n_episodes": 32, "n_groups": 4, "R_train": 0.25, "parse_fail_rate": 0.06103286384976526, "format_bad_rate": 1.0, "unavailable_rate": 1.0, "env_rejected_rate": 0.22065727699530516, "q_err": 0.4375, "hint_turn_frac": 0.2300469483568075, "frac_degenerate_groups": 1.0, "eval_R": 0.05, "eval_n": 20, "eval_parse_fail_rate": 0.057803468208092484, "cost": {"train_s": 603.8368418216705, "eval_s": 526.6172304153442, "s_per_episode_train": 18.869901306927204, "peak_gib": 66.35811614990234}}
+diag 4096 done 2026-12-29 18:20:17
+=== sci vllm diag complete ===

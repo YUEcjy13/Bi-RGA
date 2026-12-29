@@ -298,3 +298,17 @@ Stage 2 通过线要求 2b **且** 2c；**2b 明确失败**，2c 只有方向、
 - 上游代码另三处不一致：`run_sciworld.sh:34` 为 `max_response_length=1024`（非 2048）；`max_thinking_budget=800` 整段注释（死开关，`vllm_rollout_spmd.py:327-354`）；评估是 `temperature=0.4, do_sample=True` 而非贪心。
 - 产物：`results/c1diag2/`（完整 prompt + 完整 2048 输出、部分日志、两个探针 JSON、4096 采样全文）；回复 `responses/2026-12-29e_c1diag2_response.md`。
 - 等外部裁定：eval 解码改 0.4 采样？预算 1024/2048/4096 或 `stop="</action>"`？是否先做 vLLM rollout-only 诊断？训练温度是否对齐 Qwen 推荐 0.6？
+
+
+---
+
+## E100 C1 Step 2（vLLM rollout-only 双诊断）：4096 下格式门控通过，**退化组 1.0**，vLLM 比 HF 快 7 倍
+
+- 新增 `code/scripts/sci_vllm_diag.py`（不训练/不算 advantage）：`cot` 从单条 4096 采样的 `</think>`/`<action>` token 位置读出任意预算闭合率；`diag` 做真实多轮环境八指标，评估用上游 `temperature=0.4, do_sample=True`。
+- **2a（40 任务，T=1.0）**：`</think>` 闭合率 @512/1024/2048/4096 = 5.0% / 22.5% / 60.0% / 92.5%；`<action>` 比例 15% / 40% / 77.5% / 100%；`</think>` p25/p50/p75 = 1289 / 1740 / 2573 token ⇒ **1024 与 2048 都不够**。
+- **2b**：vLLM 0.10.2 实测 **1453 tok/s**（86,387 token / 59.5 s），HF generate ≈210 tok/s ⇒ **≈7×**；66.4 GiB 是 0.85 预留。
+- **2c（4 prompts × G8 = 32 eps）**：1024 → parse 0.751 / rejected 0.700 / 退化 0.75；2048 → 0.389 / 0.353 / 0.75；**4096 → 0.061 / 0.221 / hint 0.230 / 退化 1.00 / R 0.250 / eval_R 0.05**。
+- **门控**：4096 下前三项通过，`frac_degenerate_groups=1.0` FAIL ⇒ 未开 C1-Probe。根因：8 条成功全部集中在同一个 prompt，**组内零方差 ⇒ 优势恒 0**；4 prompts 规模下问不出病灶。
+- **KL 已实现**（工作单 §3 选项 a）：k3 × 0.01，参考=关 LoRA adapter，仅多一次前向；2 个单测，tests 180 passed；**尚未跑过 GPU 训练步**。
+- **成本**：4096 下 32 eps/步 604 s；60 步 + 12 次 20 条评估 ≈ 10.5 GPU·h；16 prompts 对齐 FEEs ≈ 48 GPU·h。
+- 产物：`results/c1_step2/`、`docs/responses/2026-12-29f_step2_response.md`。

@@ -1,0 +1,373 @@
+{
+ "mode": "cot",
+ "model": "/seu_nvme/home/yaoli/220252280/MSH_extracted/MSH/model/Qwen3-4B-Thinking-2507",
+ "n_tasks": 40,
+ "max_new": 4096,
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "top_k": 50
+ },
+ "closure": {
+  "512": {
+   "think_closed": 0.05,
+   "action_emitted": 0.15
+  },
+  "1024": {
+   "think_closed": 0.225,
+   "action_emitted": 0.4
+  },
+  "2048": {
+   "think_closed": 0.6,
+   "action_emitted": 0.775
+  },
+  "4096": {
+   "think_closed": 0.925,
+   "action_emitted": 1.0
+  }
+ },
+ "think_end_tok": {
+  "p10": 639,
+  "p25": 1289,
+  "p50": 1740,
+  "p75": 2573,
+  "p90": 2917
+ },
+ "action_tok": {
+  "p10": 410,
+  "p25": 720,
+  "p50": 1155,
+  "p75": 1720,
+  "p90": 2894
+ },
+ "throughput": {
+  "wall_s": 59.450687408447266,
+  "gen_tokens": 86387,
+  "tokens_per_s": 1453.0866465258969,
+  "prompts_per_s": 0.6728265347915297,
+  "overall_closure": 0.925,
+  "overall_action": 1.0
+ },
+ "rows": [
+  {
+   "think_end_tok": null,
+   "action_tok": 4014,
+   "ntok": 4096,
+   "closed_think": false,
+   "has_action": true,
+   "task": "Your task is to determine whether round seed shape is a dominant or recessive trait in the unknown E plant. If the trait"
+  },
+  {
+   "think_end_tok": 2668,
+   "action_tok": 1155,
+   "ntok": 2792,
+   "closed_think": true,
+   "has_action": true,
+   "task": "Your task is to measure the melting point of liquid unknown substance V, which is located around the kitchen. First, foc"
+  },
+  {
+   "think_end_tok": 639,
+   "action_tok": 1046,
+   "ntok": 1300,
+   "closed_think": true,
+   "has_action": true,
+   "task": "Your task is to determine if apricot is electrically conductive. The apricot is located around the living room. First, f"
+  },
+  {
+   "think_end_tok": 1888,
+   "action_tok": 831,
+   "ntok": 1898,
+   "closed_think": true,
+   "has_action": true,
+   "task": "Your task is to determine if unknown substance D is electrically conductive. The unknown substance D is located around t"
+  },
+  {
+   "think_end_tok": 2573,
+   "action_tok": 2566,
+   "ntok": 2583,
+   "closed_think": true,
+   "has_action": true,
+   "task": "Your task is to use chemistry to create the substance 'sodium acetate'. A recipe and some of the ingredients might be fo"
+  },
+  {
+   "think_end_tok": 3897,
+   "action_tok": 650,
+   "ntok": 4046,
+   "closed_think": true,
+   "has_action": true,
+   "task": "Your task is to find a(n) non-living thing. First, focus on the thing. Then, move it to the blue box in the kitchen."
+  },
+  {
+   "think_end_tok": 1581,
+   "action_tok": 1445,
+   "ntok": 1592,
+   "closed_think": true,
+   "has_action": true,
+   "task": "Your task is to measure the melting point of liquid unknown substance V, which is located around the kitchen. First, foc"
+  },
+  {
+   "think_end_tok": null,
+   "action_tok": 2894,
+   "ntok": 4096,
+   "closed_think": false,
+   "has_action": true,
+   "task": "Your task is to determine if book (The Foundations of the Origin of Species) is electrically conductive. The book (The F"
+  },
+  {
+   "think_end_tok": 2357,
+   "action_tok": 2359,
+   "ntok": 2368,
+   "closed_think": true,
+   "has_action": true,
+   "task": "Your task is to determine which of the two inclined planes (paper, platinum) has the most friction. After completing you"
+  },
+  {
+   "think_end_tok": 2843,
+   "action_tok": 1907,
+   "ntok": 3002,
+   "closed_think": true,
+   "has_action": true,
+   "task": "Your task is to determine if unknown substance J is electrically conductive. The unknown substance J is located around t"
+  },
+  {
+   "think_end_tok": null,
+   "action_tok": 2716,
+   "ntok": 4096,
+   "closed_think": false,
+   "has_action": true,
+   "task": "Your task is to measure the melting point of lead, which is located around the kitchen. First, focus on the thermometer."
+  },
+  {
+   "think_end_tok": 497,
+   "action_tok": 606,
+   "ntok": 615,
+   "closed_think": true,
+   "has_action": true,
+   "task": "Your task is to measure the melting point of solid unknown substance B, which is located around the kitchen. First, focu"
+  },
+  {
+   "think_end_tok": 3285,
+   "action_tok": 3001,
+   "ntok": 4096,
+   "closed_think": true,
+   "has_action": true,
+   "task": "Your task is to find a(n) non-living thing. First, focus on the thing. Then, move it to the red box in the bathroom."
+  },
+  {
+   "think_end_tok": 1568,
+   "action_tok": 298,
+   "ntok": 1578,
+   "closed_think": true,
+   "has_action": true,
+   "task": "Your task is to grow a apple. This will require growing several plants, and them being crosspollinated to produce fruit."
+  },
+  {
+   "think_end_tok": 1715,
+   "action_tok": 1717,
+   "ntok": 1726,
+   "closed_think": true,
+   "has_action": true,
+   "task": "Your task is to determine if unknown substance H is electrically conductive. The unknown substance H is located around t"
+  },
+  {
+   "think_end_tok": 874,
+   "action_tok": 970,
+   "ntok": 978,
+   "closed_think": true,
+   "has_action": true,
+   "task": "Your task is to measure the melting point of mercury, which is located around the kitchen. First, focus on the thermomet"
+  },
+  {
+   "think_end_tok": 1913,
+   "action_tok": 1204,
+   "ntok": 1923,
+   "closed_think": true,
+   "has_action": true,
+   "task": "Your task is to determine which of the two inclined planes (caesium, zinc) has the most friction. After completing your "
+  },
+  {
+   "think_end_tok": 2223,
+   "action_tok": 2177,
+   "ntok": 2313,
+   "closed_think": true,
+   "has_action": true,
+   "task": "Your task is to determine which of the two inclined planes (greenpaint, caesium) has the most friction. After completing"
+  },
+  {
+   "think_end_tok": 621,
+   "action_tok": 1086,
+   "ntok": 2474,
+   "closed_think": true,
+   "has_action": true,
+   "task": "Your task is to determine if metal fork is electrically conductive. The metal fork is located around the living room. Fi"
+  },
+  {
+   "think_end_tok": 385,
+   "action_tok": 387,
+   "ntok": 396,
+   "closed_think": true,
+   "has_action": true,
+   "task": "Your task is to measure the melting point of mercury, which is located around the kitchen. First, focus on the thermomet"
+  },
+  {
+   "think_end_tok": 671,
+   "action_tok": 673,
+   "ntok": 682,
+   "closed_think": true,
+   "has_action": true,
+   "task": "Your task is to find a(n) plant. First, focus on the thing. Then, move it to the red box in the bedroom."
+  },
+  {
+   "think_end_tok": 3024,
+   "action_tok": 3017,
+   "ntok": 3124,
+   "closed_think": true,
+   "has_action": true,
+   "task": "Your task is to determine which of the two inclined planes (iron, platinum) has the least friction. After completing you"
+  },
+  {
+   "think_end_tok": 1828,
+   "action_tok": 1720,
+   "ntok": 1839,
+   "closed_think": true,
+   "has_action": true,
+   "task": "Your task is to find a(n) living thing. First, focus on the thing. Then, move it to the purple box in the kitchen."
+  },
+  {
+   "think_end_tok": 884,
+   "action_tok": 360,
+   "ntok": 894,
+   "closed_think": true,
+   "has_action": true,
+   "task": "Your task is to grow a banana. This will require growing several plants, and them being crosspollinated to produce fruit"
+  },
+  {
+   "think_end_tok": 1740,
+   "action_tok": 1666,
+   "ntok": 2475,
+   "closed_think": true,
+   "has_action": true,
+   "task": "Your task is to determine which of the two inclined planes (soapy water, paper) has the least friction. After completing"
+  },
+  {
+   "think_end_tok": 1670,
+   "action_tok": 1515,
+   "ntok": 1680,
+   "closed_think": true,
+   "has_action": true,
+   "task": "Your task is to determine whether small flower size is a dominant or recessive trait in the unknown E plant. If the trai"
+  },
+  {
+   "think_end_tok": 2083,
+   "action_tok": 1025,
+   "ntok": 2093,
+   "closed_think": true,
+   "has_action": true,
+   "task": "Your task is to find a(n) animal. First, focus on the thing. Then, move it to the red box in the bedroom."
+  },
+  {
+   "think_end_tok": 1289,
+   "action_tok": 840,
+   "ntok": 1299,
+   "closed_think": true,
+   "has_action": true,
+   "task": "Your task is to determine which of the two inclined planes (cloth, rubber) has the least friction. After completing your"
+  },
+  {
+   "think_end_tok": 2917,
+   "action_tok": 950,
+   "ntok": 3038,
+   "closed_think": true,
+   "has_action": true,
+   "task": "Your task is to determine which of the two inclined planes (unknown material F, unknown material H) has the most frictio"
+  },
+  {
+   "think_end_tok": 1452,
+   "action_tok": 720,
+   "ntok": 1464,
+   "closed_think": true,
+   "has_action": true,
+   "task": "Your task is to determine if aluminum foil is electrically conductive. The aluminum foil is located around the living ro"
+  },
+  {
+   "think_end_tok": 1981,
+   "action_tok": 976,
+   "ntok": 1992,
+   "closed_think": true,
+   "has_action": true,
+   "task": "Your task is to determine whether short plant height is a dominant or recessive trait in the unknown B plant. If the tra"
+  },
+  {
+   "think_end_tok": 1575,
+   "action_tok": 1703,
+   "ntok": 1711,
+   "closed_think": true,
+   "has_action": true,
+   "task": "Your task is to determine which of the two inclined planes (zinc, rubber) has the least friction. After completing your "
+  },
+  {
+   "think_end_tok": 1400,
+   "action_tok": 1402,
+   "ntok": 1411,
+   "closed_think": true,
+   "has_action": true,
+   "task": "Your task is to find a(n) animal. First, focus on the thing. Then, move it to the red box in the living room."
+  },
+  {
+   "think_end_tok": 711,
+   "action_tok": 410,
+   "ntok": 794,
+   "closed_think": true,
+   "has_action": true,
+   "task": "Your task is to determine if metal fork is electrically conductive. The metal fork is located around the kitchen. First,"
+  },
+  {
+   "think_end_tok": 1742,
+   "action_tok": 1098,
+   "ntok": 1753,
+   "closed_think": true,
+   "has_action": true,
+   "task": "Your task is to determine which of the two inclined planes (J, D) has the steepest angle. After completing your experime"
+  },
+  {
+   "think_end_tok": 2590,
+   "action_tok": 1345,
+   "ntok": 2702,
+   "closed_think": true,
+   "has_action": true,
+   "task": "Your task is to find the animal with the shortest life span.  The animals are in the 'outside' location.  Focus on the a"
+  },
+  {
+   "think_end_tok": 1473,
+   "action_tok": 498,
+   "ntok": 1483,
+   "closed_think": true,
+   "has_action": true,
+   "task": "Your task is to measure the melting point of chocolate, which is located around the kitchen. First, focus on the thermom"
+  },
+  {
+   "think_end_tok": 594,
+   "action_tok": 230,
+   "ntok": 688,
+   "closed_think": true,
+   "has_action": true,
+   "task": "Your task is to determine if unknown substance B is electrically conductive. The unknown substance B is located around t"
+  },
+  {
+   "think_end_tok": 2779,
+   "action_tok": 3477,
+   "ntok": 4096,
+   "closed_think": true,
+   "has_action": true,
+   "task": "Your task is to determine which of the two inclined planes (greenpaint, ceramic) has the most friction. After completing"
+  },
+  {
+   "think_end_tok": 3155,
+   "action_tok": 610,
+   "ntok": 3166,
+   "closed_think": true,
+   "has_action": true,
+   "task": "Your task is to find a(n) non-living thing. First, focus on the thing. Then, move it to the orange box in the workshop."
+  }
+ ]
+}

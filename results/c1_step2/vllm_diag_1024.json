@@ -1,0 +1,30 @@
+{
+ "mode": "diag",
+ "model": "/seu_nvme/home/yaoli/220252280/MSH_extracted/MSH/model/Qwen3-4B-Thinking-2507",
+ "max_new": 1024,
+ "sampling": {
+  "train_temperature": 1.0,
+  "eval_temperature": 0.4,
+  "top_p": 1.0,
+  "top_k": 50
+ },
+ "n_episodes": 32,
+ "n_groups": 4,
+ "R_train": 0.03125,
+ "parse_fail_rate": 0.750788643533123,
+ "format_bad_rate": 1.0,
+ "unavailable_rate": 1.0,
+ "env_rejected_rate": 0.7003154574132492,
+ "q_err": 0.875,
+ "hint_turn_frac": 0.167192429022082,
+ "frac_degenerate_groups": 0.75,
+ "eval_R": 0.0,
+ "eval_n": 20,
+ "eval_parse_fail_rate": 0.7837837837837838,
+ "cost": {
+  "train_s": 255.384268283844,
+  "eval_s": 189.7712366580963,
+  "s_per_episode_train": 7.980758383870125,
+  "peak_gib": 66.35686779022217
+ }
+}
