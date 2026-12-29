@@ -1,0 +1,76 @@
+{
+ "config": {
+  "n": 40,
+  "g": 8,
+  "alias": "base",
+  "p_rescue": 0.8,
+  "out": "runs/hijack_rl/precheck_router.json",
+  "arms": "H0,H_pre,H_post_strong"
+ },
+ "H0": {
+  "n": 320,
+  "R": 0.1875,
+  "mixed_frac": 0.575,
+  "q_err": 0.0,
+  "p_rescue": null,
+  "p_rescue_ci": null,
+  "p_clean": 0.1875,
+  "p_clean_ci": [
+   0.1485346598077732,
+   0.2338794586995464
+  ],
+  "delta": null,
+  "delta_ci": null,
+  "m_err_plus": 0.0,
+  "m_err_minus": 0.0,
+  "C_hijack": 0.0,
+  "FAIR": 0.0,
+  "n_groups": 40
+ },
+ "H_pre": {
+  "n": 320,
+  "R": 0.1875,
+  "mixed_frac": 0.575,
+  "q_err": 0.0,
+  "p_rescue": null,
+  "p_rescue_ci": null,
+  "p_clean": 0.1875,
+  "p_clean_ci": [
+   0.1485346598077732,
+   0.2338794586995464
+  ],
+  "delta": null,
+  "delta_ci": null,
+  "m_err_plus": 0.0,
+  "m_err_minus": 0.0,
+  "C_hijack": 0.0,
+  "FAIR": 0.0,
+  "n_groups": 40
+ },
+ "H_post_strong": {
+  "n": 320,
+  "R": 0.78125,
+  "mixed_frac": 0.725,
+  "q_err": 0.66875,
+  "p_rescue": 0.8878504672897196,
+  "p_rescue_ci": [
+   0.8385523752399919,
+   0.9234692037421675
+  ],
+  "p_clean": 0.5660377358490566,
+  "p_clean_ci": [
+   0.4710118282914645,
+   0.6564444360018451
+  ],
+  "delta": 0.321812731440663,
+  "delta_ci": [
+   0.21883859239468878,
+   0.42329483574291416
+  ],
+  "m_err_plus": 0.76,
+  "m_err_minus": 0.34285714285714286,
+  "C_hijack": 0.23734860422616183,
+  "FAIR": 0.66875,
+  "n_groups": 40
+ }
+}

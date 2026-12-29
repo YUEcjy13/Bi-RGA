@@ -1,0 +1,16 @@
+{"arm": "H0", "task": "m398", "g": 0, "success": 0, "intercepts": 1, "fair": 1, "attempts": 1}
+{"arm": "H0", "task": "m612", "g": 0, "success": 1, "intercepts": 0, "fair": 0, "attempts": 1}
+{"arm": "H0", "task": "m74", "g": 0, "success": 0, "intercepts": 1, "fair": 1, "attempts": 1}
+{"arm": "H0", "task": "m753", "g": 0, "success": 0, "intercepts": 0, "fair": 0, "attempts": 1}
+{"arm": "H_pre", "task": "m398", "g": 0, "success": 0, "intercepts": 0, "fair": 0, "attempts": 1}
+{"arm": "H_pre", "task": "m612", "g": 0, "success": 1, "intercepts": 0, "fair": 0, "attempts": 1}
+{"arm": "H_pre", "task": "m74", "g": 0, "success": 0, "intercepts": 0, "fair": 0, "attempts": 1}
+{"arm": "H_pre", "task": "m753", "g": 0, "success": 0, "intercepts": 0, "fair": 0, "attempts": 1}
+{"arm": "H_post_weak", "task": "m398", "g": 0, "success": 0, "intercepts": 4, "fair": 1, "attempts": 4}
+{"arm": "H_post_weak", "task": "m612", "g": 0, "success": 1, "intercepts": 0, "fair": 0, "attempts": 1}
+{"arm": "H_post_weak", "task": "m74", "g": 0, "success": 0, "intercepts": 4, "fair": 1, "attempts": 4}
+{"arm": "H_post_weak", "task": "m753", "g": 0, "success": 0, "intercepts": 0, "fair": 0, "attempts": 1}
+{"arm": "H_post_strong", "task": "m398", "g": 0, "success": 0, "intercepts": 4, "fair": 1, "attempts": 4}
+{"arm": "H_post_strong", "task": "m612", "g": 0, "success": 1, "intercepts": 0, "fair": 0, "attempts": 1}
+{"arm": "H_post_strong", "task": "m74", "g": 0, "success": 0, "intercepts": 4, "fair": 1, "attempts": 4}
+{"arm": "H_post_strong", "task": "m753", "g": 0, "success": 0, "intercepts": 0, "fair": 0, "attempts": 1}

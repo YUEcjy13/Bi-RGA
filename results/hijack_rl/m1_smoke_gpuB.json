@@ -1,0 +1,38 @@
+{
+ "args": {
+  "arm": "vanilla",
+  "seed": 0,
+  "steps": 1,
+  "prompts_per_step": 4,
+  "g": 2,
+  "lr": 2e-06,
+  "eta": 2.0,
+  "eval_every": 1,
+  "eval_n": 2,
+  "out": "runs/hijack_rl/m1_smoke_gpuB.json",
+  "pilot": true
+ },
+ "metrics": [
+  {
+   "step": 0,
+   "R_scaff": 1.0,
+   "R_bare": 1.0,
+   "ERR": null,
+   "denom_ERR": 0
+  },
+  {
+   "step": 1,
+   "loss": -0.01598545676097274,
+   "R_train": 0.875,
+   "A_err": -1.0,
+   "A_rec": null,
+   "sum_A": 0.0,
+   "grad_norm": 1.3043080568313599,
+   "q_err": 0.125,
+   "R_scaff": 1.0,
+   "R_bare": 1.0,
+   "ERR": null,
+   "denom_ERR": 0
+  }
+ ]
+}

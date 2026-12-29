@@ -1,0 +1,16 @@
+{"arm": "A", "config": "A", "layer2": false, "layer3": false, "diag": false, "task": "b072", "db": "california_schools", "g": 0, "success": 0, "intercepts": 0, "fair": 0, "layers": []}
+{"arm": "A", "config": "A", "layer2": false, "layer3": false, "diag": false, "task": "b072", "db": "california_schools", "g": 1, "success": 0, "intercepts": 0, "fair": 0, "layers": []}
+{"arm": "A", "config": "A", "layer2": false, "layer3": false, "diag": false, "task": "b347", "db": "card_games", "g": 0, "success": 0, "intercepts": 0, "fair": 0, "layers": []}
+{"arm": "A", "config": "A", "layer2": false, "layer3": false, "diag": false, "task": "b347", "db": "card_games", "g": 1, "success": 0, "intercepts": 0, "fair": 0, "layers": []}
+{"arm": "A", "config": "A", "layer2": false, "layer3": false, "diag": false, "task": "b563", "db": "codebase_community", "g": 0, "success": 0, "intercepts": 0, "fair": 0, "layers": []}
+{"arm": "A", "config": "A", "layer2": false, "layer3": false, "diag": false, "task": "b563", "db": "codebase_community", "g": 1, "success": 0, "intercepts": 0, "fair": 0, "layers": []}
+{"arm": "A", "config": "A", "layer2": false, "layer3": false, "diag": false, "task": "b1479", "db": "debit_card_specializing", "g": 0, "success": 0, "intercepts": 3, "fair": 1, "layers": ["syntax", "syntax", "syntax", "syntax", "syntax", "syntax", "syntax", "syntax"]}
+{"arm": "A", "config": "A", "layer2": false, "layer3": false, "diag": false, "task": "b1479", "db": "debit_card_specializing", "g": 1, "success": 0, "intercepts": 3, "fair": 1, "layers": ["syntax", "syntax", "syntax", "syntax", "syntax", "syntax"]}
+{"arm": "A", "config": "A", "layer2": false, "layer3": false, "diag": false, "task": "b1098", "db": "european_football_2", "g": 0, "success": 0, "intercepts": 0, "fair": 0, "layers": []}
+{"arm": "A", "config": "A", "layer2": false, "layer3": false, "diag": false, "task": "b1098", "db": "european_football_2", "g": 1, "success": 0, "intercepts": 0, "fair": 0, "layers": []}
+{"arm": "A", "config": "A", "layer2": false, "layer3": false, "diag": false, "task": "b117", "db": "financial", "g": 0, "success": 1, "intercepts": 0, "fair": 0, "layers": []}
+{"arm": "A", "config": "A", "layer2": false, "layer3": false, "diag": false, "task": "b117", "db": "financial", "g": 1, "success": 0, "intercepts": 0, "fair": 0, "layers": []}
+{"arm": "A", "config": "A", "layer2": false, "layer3": false, "diag": false, "task": "b937", "db": "formula_1", "g": 0, "success": 0, "intercepts": 0, "fair": 0, "layers": []}
+{"arm": "A", "config": "A", "layer2": false, "layer3": false, "diag": false, "task": "b937", "db": "formula_1", "g": 1, "success": 0, "intercepts": 0, "fair": 0, "layers": []}
+{"arm": "A", "config": "A", "layer2": false, "layer3": false, "diag": false, "task": "b1317", "db": "student_club", "g": 0, "success": 0, "intercepts": 0, "fair": 0, "layers": []}
+{"arm": "A", "config": "A", "layer2": false, "layer3": false, "diag": false, "task": "b1317", "db": "student_club", "g": 1, "success": 0, "intercepts": 0, "fair": 0, "layers": []}

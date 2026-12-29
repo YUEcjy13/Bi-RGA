@@ -1,0 +1,14 @@
+# 大资源：不通过 GitHub 传输
+models/
+datasets/
+third_party/
+envs/
+results/logs/
+__pycache__/
+*.pyc
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+tools/java/

@@ -1,0 +1,101 @@
+{
+ "config": {
+  "n": 2,
+  "g": 1,
+  "seed": 0,
+  "alias": "base",
+  "out": "runs/hijack_rl/smoke_bird.json",
+  "max_calls": 6,
+  "no_layer3": false
+ },
+ "tasks": [
+  "b072",
+  "b347"
+ ],
+ "H0": {
+  "n": 2,
+  "R": 0.0,
+  "mixed_frac": 0.0,
+  "q_err": 0.0,
+  "p_rescue": null,
+  "p_rescue_ci": null,
+  "p_clean": 0.0,
+  "p_clean_ci": [
+   0.0,
+   0.6576280471103807
+  ],
+  "delta": null,
+  "delta_ci": null,
+  "m_err_plus": null,
+  "m_err_minus": 0.0,
+  "C_hijack": null,
+  "FAIR": 0.0,
+  "n_groups": 2
+ },
+ "H_pre": {
+  "n": 2,
+  "R": 0.0,
+  "mixed_frac": 0.0,
+  "q_err": 0.0,
+  "p_rescue": null,
+  "p_rescue_ci": null,
+  "p_clean": 0.0,
+  "p_clean_ci": [
+   0.0,
+   0.6576280471103807
+  ],
+  "delta": null,
+  "delta_ci": null,
+  "m_err_plus": null,
+  "m_err_minus": 0.0,
+  "C_hijack": null,
+  "FAIR": 0.0,
+  "n_groups": 2
+ },
+ "H_post_weak": {
+  "n": 2,
+  "R": 0.0,
+  "mixed_frac": 0.0,
+  "q_err": 0.5,
+  "p_rescue": 0.0,
+  "p_rescue_ci": [
+   0.0,
+   0.7934567085261071
+  ],
+  "p_clean": 0.0,
+  "p_clean_ci": [
+   0.0,
+   0.7934567085261071
+  ],
+  "delta": 0.0,
+  "delta_ci": [
+   -0.7934567085261071,
+   0.7934567085261071
+  ],
+  "m_err_plus": null,
+  "m_err_minus": 0.5,
+  "C_hijack": null,
+  "FAIR": 0.5,
+  "n_groups": 2
+ },
+ "H_post_strong": {
+  "n": 2,
+  "R": 0.0,
+  "mixed_frac": 0.0,
+  "q_err": 1.0,
+  "p_rescue": 0.0,
+  "p_rescue_ci": [
+   0.0,
+   0.6576280471103807
+  ],
+  "p_clean": null,
+  "p_clean_ci": null,
+  "delta": null,
+  "delta_ci": null,
+  "m_err_plus": null,
+  "m_err_minus": 3.0,
+  "C_hijack": null,
+  "FAIR": 1.0,
+  "n_groups": 2
+ }
+}

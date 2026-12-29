@@ -1,0 +1,46 @@
+{
+ "args": {
+  "arm": "vanilla",
+  "seed": 0,
+  "steps": 25,
+  "prompts_per_step": 16,
+  "g": 8,
+  "lr": 2e-05,
+  "p_rescue": 0.8,
+  "out": "runs/hijack_rl/grpo2_vanilla_a08_C0_s0.json",
+  "eval_every": 10,
+  "eval_n": 40,
+  "correct_cap": 0,
+  "good_scale": 0.8,
+  "no_hook": false
+ },
+ "metrics": [
+  {
+   "step": 1,
+   "loss": -0.01629363719985122,
+   "R_train": 0.7781249999999996,
+   "FAIR": 0.875,
+   "R_bare": 0.125,
+   "R_scaff": 0.8,
+   "q_err_train": 0.703125
+  },
+  {
+   "step": 10,
+   "loss": 2.107967489450857e-08,
+   "R_train": 0.8499999999999999,
+   "FAIR": 0.875,
+   "R_bare": 0.125,
+   "R_scaff": 0.8,
+   "q_err_train": 0.875
+  },
+  {
+   "step": 20,
+   "loss": 1.8717298821968598e-08,
+   "R_train": 0.8499999999999999,
+   "FAIR": 0.875,
+   "R_bare": 0.125,
+   "R_scaff": 0.8,
+   "q_err_train": 0.875
+  }
+ ]
+}

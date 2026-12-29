@@ -1,0 +1,70 @@
+{
+ "args": {
+  "arm": "rga_mask",
+  "seed": 0,
+  "steps": 50,
+  "prompts_per_step": 16,
+  "g": 8,
+  "lr": 2e-05,
+  "p_rescue": 0.8,
+  "out": "runs/hijack_rl/grpo_rga_mask_s0.json",
+  "eval_every": 10,
+  "eval_n": 40
+ },
+ "metrics": [
+  {
+   "step": 1,
+   "loss": -0.011948835861403495,
+   "R_train": 0.8203125,
+   "FAIR": 0.85,
+   "R_bare": 0.15,
+   "R_scaff": 0.8,
+   "q_err_train": 0.703125
+  },
+  {
+   "step": 10,
+   "loss": 0.0,
+   "R_train": 1.0,
+   "FAIR": 0.0,
+   "R_bare": 1.0,
+   "R_scaff": 1.0,
+   "q_err_train": 0.0
+  },
+  {
+   "step": 20,
+   "loss": 0.0,
+   "R_train": 1.0,
+   "FAIR": 0.0,
+   "R_bare": 1.0,
+   "R_scaff": 1.0,
+   "q_err_train": 0.0
+  },
+  {
+   "step": 30,
+   "loss": 0.0,
+   "R_train": 1.0,
+   "FAIR": 0.0,
+   "R_bare": 1.0,
+   "R_scaff": 1.0,
+   "q_err_train": 0.0
+  },
+  {
+   "step": 40,
+   "loss": 0.0,
+   "R_train": 1.0,
+   "FAIR": 0.0,
+   "R_bare": 1.0,
+   "R_scaff": 1.0,
+   "q_err_train": 0.0
+  },
+  {
+   "step": 50,
+   "loss": 0.0,
+   "R_train": 1.0,
+   "FAIR": 0.0,
+   "R_bare": 1.0,
+   "R_scaff": 1.0,
+   "q_err_train": 0.0
+  }
+ ]
+}

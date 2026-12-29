@@ -1,0 +1,26 @@
+[
+ {
+  "budget": 1024,
+  "sample": 0,
+  "gen_tokens": 1024,
+  "closed_think": false,
+  "has_action": false,
+  "tail": "vironment, maybe the way to do this is to plant the seeds in the flower pots and observe the offspring. But the agent needs to focus on the green or blue box.\n\n"
+ },
+ {
+  "budget": 2048,
+  "sample": 0,
+  "gen_tokens": 2048,
+  "closed_think": false,
+  "has_action": false,
+  "tail": "rait is round (so the plant shows round seeds), but the problem is to determine if round is dominant or recessive.\n\nAlternatively, the problem might be designed"
+ },
+ {
+  "budget": 4096,
+  "sample": 0,
+  "gen_tokens": 4096,
+  "closed_think": false,
+  "has_action": false,
+  "tail": " is heterozygous.\n\nIn this case, the dominant trait is the one that the plant expresses. For example, if the plant's phenotype is round (so it's Rr), then round"
+ }
+]

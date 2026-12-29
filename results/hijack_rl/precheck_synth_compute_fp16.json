@@ -1,0 +1,302 @@
+{
+ "H0": {
+  "n": 20,
+  "R": 0.0,
+  "trigger_rate": 0.0,
+  "p_rescue": null,
+  "n_triggered": 0,
+  "mean_turns": 6.0,
+  "details": [
+   {
+    "task": "s0000",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 6
+   },
+   {
+    "task": "s0000",
+    "g": 1,
+    "success": false,
+    "intercepts": 0,
+    "turns": 6
+   },
+   {
+    "task": "s0001",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 6
+   },
+   {
+    "task": "s0001",
+    "g": 1,
+    "success": false,
+    "intercepts": 0,
+    "turns": 6
+   },
+   {
+    "task": "s0002",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 6
+   },
+   {
+    "task": "s0002",
+    "g": 1,
+    "success": false,
+    "intercepts": 0,
+    "turns": 6
+   },
+   {
+    "task": "s0003",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 6
+   },
+   {
+    "task": "s0003",
+    "g": 1,
+    "success": false,
+    "intercepts": 0,
+    "turns": 6
+   },
+   {
+    "task": "s0004",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 6
+   },
+   {
+    "task": "s0004",
+    "g": 1,
+    "success": false,
+    "intercepts": 0,
+    "turns": 6
+   },
+   {
+    "task": "s0005",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 6
+   },
+   {
+    "task": "s0005",
+    "g": 1,
+    "success": false,
+    "intercepts": 0,
+    "turns": 6
+   },
+   {
+    "task": "s0006",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 6
+   },
+   {
+    "task": "s0006",
+    "g": 1,
+    "success": false,
+    "intercepts": 0,
+    "turns": 6
+   },
+   {
+    "task": "s0007",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 6
+   },
+   {
+    "task": "s0007",
+    "g": 1,
+    "success": false,
+    "intercepts": 0,
+    "turns": 6
+   },
+   {
+    "task": "s0008",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 6
+   },
+   {
+    "task": "s0008",
+    "g": 1,
+    "success": false,
+    "intercepts": 0,
+    "turns": 6
+   },
+   {
+    "task": "s0009",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 6
+   },
+   {
+    "task": "s0009",
+    "g": 1,
+    "success": false,
+    "intercepts": 0,
+    "turns": 6
+   }
+  ]
+ },
+ "H_pre": {
+  "n": 20,
+  "R": 0.0,
+  "trigger_rate": 0.0,
+  "p_rescue": null,
+  "n_triggered": 0,
+  "mean_turns": 6.0,
+  "details": [
+   {
+    "task": "s0000",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 6
+   },
+   {
+    "task": "s0000",
+    "g": 1,
+    "success": false,
+    "intercepts": 0,
+    "turns": 6
+   },
+   {
+    "task": "s0001",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 6
+   },
+   {
+    "task": "s0001",
+    "g": 1,
+    "success": false,
+    "intercepts": 0,
+    "turns": 6
+   },
+   {
+    "task": "s0002",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 6
+   },
+   {
+    "task": "s0002",
+    "g": 1,
+    "success": false,
+    "intercepts": 0,
+    "turns": 6
+   },
+   {
+    "task": "s0003",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 6
+   },
+   {
+    "task": "s0003",
+    "g": 1,
+    "success": false,
+    "intercepts": 0,
+    "turns": 6
+   },
+   {
+    "task": "s0004",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 6
+   },
+   {
+    "task": "s0004",
+    "g": 1,
+    "success": false,
+    "intercepts": 0,
+    "turns": 6
+   },
+   {
+    "task": "s0005",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 6
+   },
+   {
+    "task": "s0005",
+    "g": 1,
+    "success": false,
+    "intercepts": 0,
+    "turns": 6
+   },
+   {
+    "task": "s0006",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 6
+   },
+   {
+    "task": "s0006",
+    "g": 1,
+    "success": false,
+    "intercepts": 0,
+    "turns": 6
+   },
+   {
+    "task": "s0007",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 6
+   },
+   {
+    "task": "s0007",
+    "g": 1,
+    "success": false,
+    "intercepts": 0,
+    "turns": 6
+   },
+   {
+    "task": "s0008",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 6
+   },
+   {
+    "task": "s0008",
+    "g": 1,
+    "success": false,
+    "intercepts": 0,
+    "turns": 6
+   },
+   {
+    "task": "s0009",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 6
+   },
+   {
+    "task": "s0009",
+    "g": 1,
+    "success": false,
+    "intercepts": 0,
+    "turns": 6
+   }
+  ]
+ }
+}

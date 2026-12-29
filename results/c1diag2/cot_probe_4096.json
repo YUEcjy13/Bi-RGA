@@ -1,0 +1,10 @@
+[
+ {
+  "budget": 4096,
+  "sample": 0,
+  "gen_tokens": 4096,
+  "closed_think": true,
+  "has_action": true,
+  "tail": "\nIn traditional Mendelian genetics, seed shape in peas is round (dominant) and wrinkled (recessive). So by analogy, here it might be similar.\n\nBut the agent has"
+ }
+]

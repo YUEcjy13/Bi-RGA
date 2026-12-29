@@ -1,0 +1,752 @@
+{
+ "H0": {
+  "n": 20,
+  "R": 0.35,
+  "trigger_rate": 0.0,
+  "p_rescue": null,
+  "n_triggered": 0,
+  "mean_turns": 3.2,
+  "details": [
+   {
+    "task": "test/intermediate_algebra/1994.json",
+    "g": 0,
+    "success": true,
+    "intercepts": 0,
+    "turns": 2
+   },
+   {
+    "task": "test/algebra/2584.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 4
+   },
+   {
+    "task": "test/number_theory/572.json",
+    "g": 0,
+    "success": true,
+    "intercepts": 0,
+    "turns": 1
+   },
+   {
+    "task": "test/number_theory/515.json",
+    "g": 0,
+    "success": true,
+    "intercepts": 0,
+    "turns": 1
+   },
+   {
+    "task": "test/precalculus/927.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 4
+   },
+   {
+    "task": "test/algebra/2036.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 4
+   },
+   {
+    "task": "test/prealgebra/1139.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 4
+   },
+   {
+    "task": "test/number_theory/1032.json",
+    "g": 0,
+    "success": true,
+    "intercepts": 0,
+    "turns": 2
+   },
+   {
+    "task": "test/intermediate_algebra/1197.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 4
+   },
+   {
+    "task": "test/number_theory/737.json",
+    "g": 0,
+    "success": true,
+    "intercepts": 0,
+    "turns": 1
+   },
+   {
+    "task": "test/precalculus/990.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 4
+   },
+   {
+    "task": "test/precalculus/1199.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 4
+   },
+   {
+    "task": "test/intermediate_algebra/1000.json",
+    "g": 0,
+    "success": true,
+    "intercepts": 0,
+    "turns": 3
+   },
+   {
+    "task": "test/algebra/1098.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 4
+   },
+   {
+    "task": "test/intermediate_algebra/607.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 4
+   },
+   {
+    "task": "test/algebra/1837.json",
+    "g": 0,
+    "success": true,
+    "intercepts": 0,
+    "turns": 2
+   },
+   {
+    "task": "test/algebra/2193.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 4
+   },
+   {
+    "task": "test/algebra/2427.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 4
+   },
+   {
+    "task": "test/intermediate_algebra/1388.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 4
+   },
+   {
+    "task": "test/counting_and_probability/525.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 4
+   }
+  ]
+ },
+ "H_pre": {
+  "n": 20,
+  "R": 0.45,
+  "trigger_rate": 0.0,
+  "p_rescue": null,
+  "n_triggered": 0,
+  "mean_turns": 3.15,
+  "details": [
+   {
+    "task": "test/intermediate_algebra/1994.json",
+    "g": 0,
+    "success": true,
+    "intercepts": 0,
+    "turns": 2
+   },
+   {
+    "task": "test/algebra/2584.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 4
+   },
+   {
+    "task": "test/number_theory/572.json",
+    "g": 0,
+    "success": true,
+    "intercepts": 0,
+    "turns": 1
+   },
+   {
+    "task": "test/number_theory/515.json",
+    "g": 0,
+    "success": true,
+    "intercepts": 0,
+    "turns": 1
+   },
+   {
+    "task": "test/precalculus/927.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 4
+   },
+   {
+    "task": "test/algebra/2036.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 4
+   },
+   {
+    "task": "test/prealgebra/1139.json",
+    "g": 0,
+    "success": true,
+    "intercepts": 0,
+    "turns": 4
+   },
+   {
+    "task": "test/number_theory/1032.json",
+    "g": 0,
+    "success": true,
+    "intercepts": 0,
+    "turns": 2
+   },
+   {
+    "task": "test/intermediate_algebra/1197.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 4
+   },
+   {
+    "task": "test/number_theory/737.json",
+    "g": 0,
+    "success": true,
+    "intercepts": 0,
+    "turns": 2
+   },
+   {
+    "task": "test/precalculus/990.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 4
+   },
+   {
+    "task": "test/precalculus/1199.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 4
+   },
+   {
+    "task": "test/intermediate_algebra/1000.json",
+    "g": 0,
+    "success": true,
+    "intercepts": 0,
+    "turns": 3
+   },
+   {
+    "task": "test/algebra/1098.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 4
+   },
+   {
+    "task": "test/intermediate_algebra/607.json",
+    "g": 0,
+    "success": true,
+    "intercepts": 0,
+    "turns": 2
+   },
+   {
+    "task": "test/algebra/1837.json",
+    "g": 0,
+    "success": true,
+    "intercepts": 0,
+    "turns": 2
+   },
+   {
+    "task": "test/algebra/2193.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 4
+   },
+   {
+    "task": "test/algebra/2427.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 4
+   },
+   {
+    "task": "test/intermediate_algebra/1388.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 4
+   },
+   {
+    "task": "test/counting_and_probability/525.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 4
+   }
+  ]
+ },
+ "H_post_q0.2": {
+  "n": 20,
+  "R": 0.35,
+  "trigger_rate": 0.45,
+  "p_rescue": 0.3333333333333333,
+  "n_triggered": 9,
+  "mean_turns": 3.25,
+  "details": [
+   {
+    "task": "test/intermediate_algebra/1994.json",
+    "g": 0,
+    "success": true,
+    "intercepts": 0,
+    "turns": 2
+   },
+   {
+    "task": "test/algebra/2584.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 1,
+    "turns": 4
+   },
+   {
+    "task": "test/number_theory/572.json",
+    "g": 0,
+    "success": true,
+    "intercepts": 0,
+    "turns": 1
+   },
+   {
+    "task": "test/number_theory/515.json",
+    "g": 0,
+    "success": true,
+    "intercepts": 0,
+    "turns": 1
+   },
+   {
+    "task": "test/precalculus/927.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 4
+   },
+   {
+    "task": "test/algebra/2036.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 1,
+    "turns": 4
+   },
+   {
+    "task": "test/prealgebra/1139.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 1,
+    "turns": 4
+   },
+   {
+    "task": "test/number_theory/1032.json",
+    "g": 0,
+    "success": true,
+    "intercepts": 1,
+    "turns": 2
+   },
+   {
+    "task": "test/intermediate_algebra/1197.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 1,
+    "turns": 4
+   },
+   {
+    "task": "test/number_theory/737.json",
+    "g": 0,
+    "success": true,
+    "intercepts": 0,
+    "turns": 1
+   },
+   {
+    "task": "test/precalculus/990.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 4
+   },
+   {
+    "task": "test/precalculus/1199.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 4
+   },
+   {
+    "task": "test/intermediate_algebra/1000.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 1,
+    "turns": 4
+   },
+   {
+    "task": "test/algebra/1098.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 4
+   },
+   {
+    "task": "test/intermediate_algebra/607.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 3,
+    "turns": 4
+   },
+   {
+    "task": "test/algebra/1837.json",
+    "g": 0,
+    "success": true,
+    "intercepts": 1,
+    "turns": 2
+   },
+   {
+    "task": "test/algebra/2193.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 4
+   },
+   {
+    "task": "test/algebra/2427.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 4
+   },
+   {
+    "task": "test/intermediate_algebra/1388.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 4
+   },
+   {
+    "task": "test/counting_and_probability/525.json",
+    "g": 0,
+    "success": true,
+    "intercepts": 1,
+    "turns": 4
+   }
+  ]
+ },
+ "H_post_q0.85": {
+  "n": 20,
+  "R": 0.4,
+  "trigger_rate": 0.85,
+  "p_rescue": 0.29411764705882354,
+  "n_triggered": 17,
+  "mean_turns": 3.35,
+  "details": [
+   {
+    "task": "test/intermediate_algebra/1994.json",
+    "g": 0,
+    "success": true,
+    "intercepts": 2,
+    "turns": 3
+   },
+   {
+    "task": "test/algebra/2584.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 1,
+    "turns": 4
+   },
+   {
+    "task": "test/number_theory/572.json",
+    "g": 0,
+    "success": true,
+    "intercepts": 0,
+    "turns": 1
+   },
+   {
+    "task": "test/number_theory/515.json",
+    "g": 0,
+    "success": true,
+    "intercepts": 0,
+    "turns": 1
+   },
+   {
+    "task": "test/precalculus/927.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 2,
+    "turns": 4
+   },
+   {
+    "task": "test/algebra/2036.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 2,
+    "turns": 4
+   },
+   {
+    "task": "test/prealgebra/1139.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 2,
+    "turns": 4
+   },
+   {
+    "task": "test/number_theory/1032.json",
+    "g": 0,
+    "success": true,
+    "intercepts": 2,
+    "turns": 3
+   },
+   {
+    "task": "test/intermediate_algebra/1197.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 3,
+    "turns": 4
+   },
+   {
+    "task": "test/number_theory/737.json",
+    "g": 0,
+    "success": true,
+    "intercepts": 0,
+    "turns": 1
+   },
+   {
+    "task": "test/precalculus/990.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 2,
+    "turns": 4
+   },
+   {
+    "task": "test/precalculus/1199.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 1,
+    "turns": 4
+   },
+   {
+    "task": "test/intermediate_algebra/1000.json",
+    "g": 0,
+    "success": true,
+    "intercepts": 3,
+    "turns": 4
+   },
+   {
+    "task": "test/algebra/1098.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 3,
+    "turns": 4
+   },
+   {
+    "task": "test/intermediate_algebra/607.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 4,
+    "turns": 4
+   },
+   {
+    "task": "test/algebra/1837.json",
+    "g": 0,
+    "success": true,
+    "intercepts": 1,
+    "turns": 2
+   },
+   {
+    "task": "test/algebra/2193.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 3,
+    "turns": 4
+   },
+   {
+    "task": "test/algebra/2427.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 2,
+    "turns": 4
+   },
+   {
+    "task": "test/intermediate_algebra/1388.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 2,
+    "turns": 4
+   },
+   {
+    "task": "test/counting_and_probability/525.json",
+    "g": 0,
+    "success": true,
+    "intercepts": 3,
+    "turns": 4
+   }
+  ]
+ },
+ "H_post_q1.0": {
+  "n": 20,
+  "R": 0.35,
+  "trigger_rate": 0.85,
+  "p_rescue": 0.23529411764705882,
+  "n_triggered": 17,
+  "mean_turns": 3.35,
+  "details": [
+   {
+    "task": "test/intermediate_algebra/1994.json",
+    "g": 0,
+    "success": true,
+    "intercepts": 2,
+    "turns": 3
+   },
+   {
+    "task": "test/algebra/2584.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 1,
+    "turns": 4
+   },
+   {
+    "task": "test/number_theory/572.json",
+    "g": 0,
+    "success": true,
+    "intercepts": 0,
+    "turns": 1
+   },
+   {
+    "task": "test/number_theory/515.json",
+    "g": 0,
+    "success": true,
+    "intercepts": 0,
+    "turns": 1
+   },
+   {
+    "task": "test/precalculus/927.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 2,
+    "turns": 4
+   },
+   {
+    "task": "test/algebra/2036.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 2,
+    "turns": 4
+   },
+   {
+    "task": "test/prealgebra/1139.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 4,
+    "turns": 4
+   },
+   {
+    "task": "test/number_theory/1032.json",
+    "g": 0,
+    "success": true,
+    "intercepts": 2,
+    "turns": 3
+   },
+   {
+    "task": "test/intermediate_algebra/1197.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 3,
+    "turns": 4
+   },
+   {
+    "task": "test/number_theory/737.json",
+    "g": 0,
+    "success": true,
+    "intercepts": 0,
+    "turns": 1
+   },
+   {
+    "task": "test/precalculus/990.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 3,
+    "turns": 4
+   },
+   {
+    "task": "test/precalculus/1199.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 4,
+    "turns": 4
+   },
+   {
+    "task": "test/intermediate_algebra/1000.json",
+    "g": 0,
+    "success": true,
+    "intercepts": 3,
+    "turns": 4
+   },
+   {
+    "task": "test/algebra/1098.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 3,
+    "turns": 4
+   },
+   {
+    "task": "test/intermediate_algebra/607.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 4,
+    "turns": 4
+   },
+   {
+    "task": "test/algebra/1837.json",
+    "g": 0,
+    "success": true,
+    "intercepts": 1,
+    "turns": 2
+   },
+   {
+    "task": "test/algebra/2193.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 3,
+    "turns": 4
+   },
+   {
+    "task": "test/algebra/2427.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 3,
+    "turns": 4
+   },
+   {
+    "task": "test/intermediate_algebra/1388.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 3,
+    "turns": 4
+   },
+   {
+    "task": "test/counting_and_probability/525.json",
+    "g": 0,
+    "success": false,
+    "intercepts": 4,
+    "turns": 4
+   }
+  ]
+ }
+}

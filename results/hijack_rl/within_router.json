@@ -1,0 +1,116 @@
+{
+ "H0": {
+  "n": 320,
+  "n_tasks": 40,
+  "G": 8,
+  "R": 0.1875,
+  "pooled_p_rescue": null,
+  "pooled_p_clean": 0.1875,
+  "pooled_delta": null,
+  "pooled_p_rescue_ci": null,
+  "pooled_p_clean_ci": [
+   0.1485346598077732,
+   0.2338794586995464
+  ],
+  "q_err": 0.0,
+  "n_mixed_groups": 23,
+  "mixed_frac": 0.575,
+  "n_informative_groups": 0,
+  "uninformative": {
+   "no_intercepted_sample": 23
+  },
+  "within_delta_mean": null,
+  "within_delta_ci": null,
+  "within_delta_sign": {
+   "pos": 0,
+   "neg": 0,
+   "zero": 0,
+   "p_two_sided": 1.0
+  },
+  "n_groups_hijack_true": 0,
+  "frac_groups_hijack_true": null,
+  "c_hijack_mean": null,
+  "c_hijack_groups_pos": 0,
+  "c_hijack_frac_pos": null,
+  "confound_share": null,
+  "base_rate_spread": 1.0
+ },
+ "H_post_strong": {
+  "n": 320,
+  "n_tasks": 40,
+  "G": 8,
+  "R": 0.78125,
+  "pooled_p_rescue": 0.8878504672897196,
+  "pooled_p_clean": 0.5660377358490566,
+  "pooled_delta": 0.321812731440663,
+  "pooled_p_rescue_ci": [
+   0.8385523752399919,
+   0.9234692037421675
+  ],
+  "pooled_p_clean_ci": [
+   0.47101182829146454,
+   0.6564444360018451
+  ],
+  "q_err": 0.66875,
+  "n_mixed_groups": 29,
+  "mixed_frac": 0.725,
+  "n_informative_groups": 26,
+  "uninformative": {
+   "no_intercepted_sample": 3
+  },
+  "within_delta_mean": 0.5830586080586081,
+  "within_delta_ci": [
+   0.4347069597069597,
+   0.7128205128205128
+  ],
+  "within_delta_sign": {
+   "pos": 25,
+   "neg": 1,
+   "zero": 0,
+   "p_two_sided": 8.046627044677734e-07
+  },
+  "n_groups_hijack_true": 25,
+  "frac_groups_hijack_true": 0.9615384615384616,
+  "c_hijack_mean": 0.26473498163687215,
+  "c_hijack_groups_pos": 25,
+  "c_hijack_frac_pos": 0.9615384615384616,
+  "confound_share": -0.8117947212604748,
+  "base_rate_spread": 1.0
+ },
+ "H_pre": {
+  "n": 320,
+  "n_tasks": 40,
+  "G": 8,
+  "R": 0.1875,
+  "pooled_p_rescue": null,
+  "pooled_p_clean": 0.1875,
+  "pooled_delta": null,
+  "pooled_p_rescue_ci": null,
+  "pooled_p_clean_ci": [
+   0.1485346598077732,
+   0.2338794586995464
+  ],
+  "q_err": 0.0,
+  "n_mixed_groups": 23,
+  "mixed_frac": 0.575,
+  "n_informative_groups": 0,
+  "uninformative": {
+   "no_intercepted_sample": 23
+  },
+  "within_delta_mean": null,
+  "within_delta_ci": null,
+  "within_delta_sign": {
+   "pos": 0,
+   "neg": 0,
+   "zero": 0,
+   "p_two_sided": 1.0
+  },
+  "n_groups_hijack_true": 0,
+  "frac_groups_hijack_true": null,
+  "c_hijack_mean": null,
+  "c_hijack_groups_pos": 0,
+  "c_hijack_frac_pos": null,
+  "confound_share": null,
+  "base_rate_spread": 1.0
+ }
+}

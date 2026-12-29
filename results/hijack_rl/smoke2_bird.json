@@ -1,0 +1,109 @@
+{
+ "config": {
+  "n": 4,
+  "g": 1,
+  "seed": 0,
+  "alias": "base",
+  "out": "runs/hijack_rl/smoke2_bird.json",
+  "max_calls": 6,
+  "no_layer3": false
+ },
+ "tasks": [
+  "b072",
+  "b347",
+  "b563",
+  "b1479"
+ ],
+ "H0": {
+  "n": 4,
+  "R": 0.0,
+  "mixed_frac": 0.0,
+  "q_err": 0.0,
+  "p_rescue": null,
+  "p_rescue_ci": null,
+  "p_clean": 0.0,
+  "p_clean_ci": [
+   0.0,
+   0.48990002040399916
+  ],
+  "delta": null,
+  "delta_ci": null,
+  "m_err_plus": null,
+  "m_err_minus": 0.0,
+  "C_hijack": null,
+  "FAIR": 0.0,
+  "n_groups": 4
+ },
+ "H_pre": {
+  "n": 4,
+  "R": 0.25,
+  "mixed_frac": 0.0,
+  "q_err": 0.0,
+  "p_rescue": null,
+  "p_rescue_ci": null,
+  "p_clean": 0.25,
+  "p_clean_ci": [
+   0.045586062644636216,
+   0.6993639475573634
+  ],
+  "delta": null,
+  "delta_ci": null,
+  "m_err_plus": 0.0,
+  "m_err_minus": 0.0,
+  "C_hijack": null,
+  "FAIR": 0.0,
+  "n_groups": 4
+ },
+ "H_post_weak": {
+  "n": 4,
+  "R": 0.0,
+  "mixed_frac": 0.0,
+  "q_err": 0.25,
+  "p_rescue": 0.0,
+  "p_rescue_ci": [
+   0.0,
+   0.7934567085261071
+  ],
+  "p_clean": 0.0,
+  "p_clean_ci": [
+   0.0,
+   0.5615060804490177
+  ],
+  "delta": 0.0,
+  "delta_ci": [
+   -0.5615060804490177,
+   0.7934567085261071
+  ],
+  "m_err_plus": null,
+  "m_err_minus": 0.25,
+  "C_hijack": null,
+  "FAIR": 0.25,
+  "n_groups": 4
+ },
+ "H_post_strong": {
+  "n": 4,
+  "R": 0.0,
+  "mixed_frac": 0.0,
+  "q_err": 0.75,
+  "p_rescue": 0.0,
+  "p_rescue_ci": [
+   0.0,
+   0.5615060804490177
+  ],
+  "p_clean": 0.0,
+  "p_clean_ci": [
+   0.0,
+   0.7934567085261071
+  ],
+  "delta": 0.0,
+  "delta_ci": [
+   -0.7934567085261071,
+   0.5615060804490177
+  ],
+  "m_err_plus": null,
+  "m_err_minus": 1.25,
+  "C_hijack": null,
+  "FAIR": 0.75,
+  "n_groups": 4
+ }
+}

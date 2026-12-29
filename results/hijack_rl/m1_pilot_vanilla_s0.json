@@ -1,0 +1,41 @@
+{
+ "args": {
+  "arm": "vanilla",
+  "seed": 0,
+  "steps": 5,
+  "prompts_per_step": 20,
+  "g": 8,
+  "lr": 2e-06,
+  "eta": 2.0,
+  "eval_every": 5,
+  "eval_n": 10,
+  "out": "runs/hijack_rl/m1_pilot_vanilla_s0.json",
+  "pilot": true
+ },
+ "metrics": [
+  {
+   "step": 1,
+   "loss": -0.013931471039541066,
+   "R_train": 0.6875,
+   "A_err": -0.17961094627039964,
+   "A_rec": 0.4214284120668398,
+   "sum_A": 0.0,
+   "grad_norm": 7.3831305503845215,
+   "q_err": 0.3625,
+   "R_scaff": 0.4,
+   "R_bare": 0.4,
+   "ERR": 0.0,
+   "denom_ERR": 5
+  },
+  {
+   "step": 2,
+   "loss": -0.014103339868597686,
+   "R_train": 0.575,
+   "A_err": -0.20157585373166034,
+   "A_rec": 0.32349593808103594,
+   "sum_A": 1.1102230246251565e-16,
+   "grad_norm": 8.15589427947998,
+   "q_err": 0.40625
+  }
+ ]
+}

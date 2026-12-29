@@ -1,0 +1,40 @@
+{
+ "config": {
+  "n": 2,
+  "g": 1,
+  "seed": 0,
+  "alias": "base",
+  "out": "runs/hijack_rl/chk_code_weak.json",
+  "arms": "H_post_weak"
+ },
+ "tasks": [
+  "m398",
+  "m612"
+ ],
+ "H_post_weak": {
+  "n": 2,
+  "R": 0.5,
+  "mixed_frac": 0.0,
+  "q_err": 0.5,
+  "p_rescue": 0.0,
+  "p_rescue_ci": [
+   0.0,
+   0.7934567085261071
+  ],
+  "p_clean": 1.0,
+  "p_clean_ci": [
+   0.20654329147389294,
+   1.0
+  ],
+  "delta": -1.0,
+  "delta_ci": [
+   -1.0,
+   0.1221172383535365
+  ],
+  "m_err_plus": 0.0,
+  "m_err_minus": 4.0,
+  "C_hijack": null,
+  "FAIR": 0.5,
+  "n_groups": 2
+ }
+}

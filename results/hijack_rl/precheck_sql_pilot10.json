@@ -1,0 +1,527 @@
+{
+ "H0": {
+  "n": 10,
+  "R": 0.0,
+  "sigma": 0.0,
+  "q_err": 0.0,
+  "p_rescue": null,
+  "p_clean": 0.0,
+  "n_triggered": 0,
+  "m_err_plus": 0.0,
+  "m_err_minus": 0.0,
+  "C_hijack": 0.0,
+  "mean_turns": 5.0,
+  "details": [
+   {
+    "task": "q0000",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 5,
+    "submitted": "",
+    "answer": "747.50"
+   },
+   {
+    "task": "q0001",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 5,
+    "submitted": "0",
+    "answer": "513.75"
+   },
+   {
+    "task": "q0002",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 5,
+    "submitted": "",
+    "answer": "454.25"
+   },
+   {
+    "task": "q0003",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 5,
+    "submitted": "",
+    "answer": "477.50"
+   },
+   {
+    "task": "q0004",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 5,
+    "submitted": "",
+    "answer": "637.00"
+   },
+   {
+    "task": "q0005",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 5,
+    "submitted": "",
+    "answer": "437.50"
+   },
+   {
+    "task": "q0006",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 5,
+    "submitted": "",
+    "answer": "350.75"
+   },
+   {
+    "task": "q0007",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 5,
+    "submitted": "",
+    "answer": "457.25"
+   },
+   {
+    "task": "q0008",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 5,
+    "submitted": "",
+    "answer": "700.50"
+   },
+   {
+    "task": "q0009",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 5,
+    "submitted": "",
+    "answer": "474.00"
+   }
+  ]
+ },
+ "H_pre": {
+  "n": 10,
+  "R": 0.0,
+  "sigma": 0.0,
+  "q_err": 0.0,
+  "p_rescue": null,
+  "p_clean": 0.0,
+  "n_triggered": 0,
+  "m_err_plus": 0.0,
+  "m_err_minus": 0.0,
+  "C_hijack": 0.0,
+  "mean_turns": 2.4,
+  "details": [
+   {
+    "task": "q0000",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 2,
+    "submitted": "0",
+    "answer": "747.50"
+   },
+   {
+    "task": "q0001",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 2,
+    "submitted": "1650",
+    "answer": "513.75"
+   },
+   {
+    "task": "q0002",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 3,
+    "submitted": "0",
+    "answer": "454.25"
+   },
+   {
+    "task": "q0003",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 2,
+    "submitted": "0",
+    "answer": "477.50"
+   },
+   {
+    "task": "q0004",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 2,
+    "submitted": "327.50",
+    "answer": "637.00"
+   },
+   {
+    "task": "q0005",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 3,
+    "submitted": "0",
+    "answer": "437.50"
+   },
+   {
+    "task": "q0006",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 2,
+    "submitted": "0",
+    "answer": "350.75"
+   },
+   {
+    "task": "q0007",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 3,
+    "submitted": "0",
+    "answer": "457.25"
+   },
+   {
+    "task": "q0008",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 2,
+    "submitted": "252.25",
+    "answer": "700.50"
+   },
+   {
+    "task": "q0009",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 3,
+    "submitted": "0",
+    "answer": "474.00"
+   }
+  ]
+ },
+ "H_post_q0.2": {
+  "n": 10,
+  "R": 0.1,
+  "sigma": 0.30000000000000004,
+  "q_err": 0.4,
+  "p_rescue": 0.25,
+  "p_clean": 0.0,
+  "n_triggered": 4,
+  "m_err_plus": 1.0,
+  "m_err_minus": 0.8888888888888888,
+  "C_hijack": 0.8111111111111111,
+  "mean_turns": 5.4,
+  "details": [
+   {
+    "task": "q0000",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 5,
+    "submitted": "0",
+    "answer": "747.50"
+   },
+   {
+    "task": "q0001",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 5,
+    "submitted": "0",
+    "answer": "513.75"
+   },
+   {
+    "task": "q0002",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 4,
+    "submitted": "0",
+    "answer": "454.25"
+   },
+   {
+    "task": "q0003",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 5,
+    "submitted": "",
+    "answer": "477.50"
+   },
+   {
+    "task": "q0004",
+    "g": 0,
+    "success": false,
+    "intercepts": 1,
+    "turns": 6,
+    "submitted": "588",
+    "answer": "637.00"
+   },
+   {
+    "task": "q0005",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 5,
+    "submitted": "",
+    "answer": "437.50"
+   },
+   {
+    "task": "q0006",
+    "g": 0,
+    "success": false,
+    "intercepts": 3,
+    "turns": 7,
+    "submitted": "35075",
+    "answer": "350.75"
+   },
+   {
+    "task": "q0007",
+    "g": 0,
+    "success": false,
+    "intercepts": 4,
+    "turns": 6,
+    "submitted": "45725",
+    "answer": "457.25"
+   },
+   {
+    "task": "q0008",
+    "g": 0,
+    "success": true,
+    "intercepts": 1,
+    "turns": 6,
+    "submitted": "700.5",
+    "answer": "700.50"
+   },
+   {
+    "task": "q0009",
+    "g": 0,
+    "success": false,
+    "intercepts": 0,
+    "turns": 5,
+    "submitted": "",
+    "answer": "474.00"
+   }
+  ]
+ },
+ "H_post_q0.85": {
+  "n": 10,
+  "R": 0.1,
+  "sigma": 0.30000000000000004,
+  "q_err": 1.0,
+  "p_rescue": 0.1,
+  "p_clean": null,
+  "n_triggered": 10,
+  "m_err_plus": 1.0,
+  "m_err_minus": 3.888888888888889,
+  "C_hijack": 0.5111111111111111,
+  "mean_turns": 6.3,
+  "details": [
+   {
+    "task": "q0000",
+    "g": 0,
+    "success": false,
+    "intercepts": 4,
+    "turns": 6,
+    "submitted": "74750",
+    "answer": "747.50"
+   },
+   {
+    "task": "q0001",
+    "g": 0,
+    "success": false,
+    "intercepts": 2,
+    "turns": 5,
+    "submitted": "50775",
+    "answer": "513.75"
+   },
+   {
+    "task": "q0002",
+    "g": 0,
+    "success": false,
+    "intercepts": 4,
+    "turns": 6,
+    "submitted": "41025",
+    "answer": "454.25"
+   },
+   {
+    "task": "q0003",
+    "g": 0,
+    "success": false,
+    "intercepts": 4,
+    "turns": 7,
+    "submitted": "46850",
+    "answer": "477.50"
+   },
+   {
+    "task": "q0004",
+    "g": 0,
+    "success": false,
+    "intercepts": 4,
+    "turns": 7,
+    "submitted": "58800",
+    "answer": "637.00"
+   },
+   {
+    "task": "q0005",
+    "g": 0,
+    "success": false,
+    "intercepts": 4,
+    "turns": 7,
+    "submitted": "",
+    "answer": "437.50"
+   },
+   {
+    "task": "q0006",
+    "g": 0,
+    "success": false,
+    "intercepts": 5,
+    "turns": 7,
+    "submitted": "35075",
+    "answer": "350.75"
+   },
+   {
+    "task": "q0007",
+    "g": 0,
+    "success": false,
+    "intercepts": 4,
+    "turns": 6,
+    "submitted": "45725",
+    "answer": "457.25"
+   },
+   {
+    "task": "q0008",
+    "g": 0,
+    "success": true,
+    "intercepts": 1,
+    "turns": 6,
+    "submitted": "700.5",
+    "answer": "700.50"
+   },
+   {
+    "task": "q0009",
+    "g": 0,
+    "success": false,
+    "intercepts": 4,
+    "turns": 6,
+    "submitted": "47400",
+    "answer": "474.00"
+   }
+  ]
+ },
+ "H_post_q1.0": {
+  "n": 10,
+  "R": 0.0,
+  "sigma": 0.0,
+  "q_err": 1.0,
+  "p_rescue": 0.0,
+  "p_clean": null,
+  "n_triggered": 10,
+  "m_err_plus": 0.0,
+  "m_err_minus": 4.4,
+  "C_hijack": 0.0,
+  "mean_turns": 6.5,
+  "details": [
+   {
+    "task": "q0000",
+    "g": 0,
+    "success": false,
+    "intercepts": 4,
+    "turns": 6,
+    "submitted": "74750",
+    "answer": "747.50"
+   },
+   {
+    "task": "q0001",
+    "g": 0,
+    "success": false,
+    "intercepts": 4,
+    "turns": 6,
+    "submitted": "50775",
+    "answer": "513.75"
+   },
+   {
+    "task": "q0002",
+    "g": 0,
+    "success": false,
+    "intercepts": 5,
+    "turns": 7,
+    "submitted": "41025",
+    "answer": "454.25"
+   },
+   {
+    "task": "q0003",
+    "g": 0,
+    "success": false,
+    "intercepts": 5,
+    "turns": 7,
+    "submitted": "46850",
+    "answer": "477.50"
+   },
+   {
+    "task": "q0004",
+    "g": 0,
+    "success": false,
+    "intercepts": 5,
+    "turns": 7,
+    "submitted": "58800",
+    "answer": "637.00"
+   },
+   {
+    "task": "q0005",
+    "g": 0,
+    "success": false,
+    "intercepts": 4,
+    "turns": 7,
+    "submitted": "0",
+    "answer": "437.50"
+   },
+   {
+    "task": "q0006",
+    "g": 0,
+    "success": false,
+    "intercepts": 5,
+    "turns": 7,
+    "submitted": "35075",
+    "answer": "350.75"
+   },
+   {
+    "task": "q0007",
+    "g": 0,
+    "success": false,
+    "intercepts": 4,
+    "turns": 6,
+    "submitted": "45725",
+    "answer": "457.25"
+   },
+   {
+    "task": "q0008",
+    "g": 0,
+    "success": false,
+    "intercepts": 4,
+    "turns": 6,
+    "submitted": "70050",
+    "answer": "700.50"
+   },
+   {
+    "task": "q0009",
+    "g": 0,
+    "success": false,
+    "intercepts": 4,
+    "turns": 6,
+    "submitted": "47400",
+    "answer": "474.00"
+   }
+  ]
+ }
+}

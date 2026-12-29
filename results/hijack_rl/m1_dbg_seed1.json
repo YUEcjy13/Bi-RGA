@@ -1,0 +1,52 @@
+{
+ "args": {
+  "arm": "vanilla",
+  "seed": 1,
+  "steps": 2,
+  "prompts_per_step": 2,
+  "g": 2,
+  "lr": 2e-06,
+  "eta": 2.0,
+  "eval_every": 1,
+  "eval_n": 4,
+  "out": "runs/hijack_rl/m1_dbg_seed1.json",
+  "pilot": true
+ },
+ "metrics": [
+  {
+   "step": 0,
+   "R_scaff": 0.75,
+   "R_bare": 0.75,
+   "ERR": 0.0,
+   "denom_ERR": 1
+  },
+  {
+   "step": 1,
+   "loss": 0.0,
+   "R_train": 0.5,
+   "A_err": 0.0,
+   "A_rec": null,
+   "sum_A": 0.0,
+   "grad_norm": 0.0,
+   "q_err": 0.25,
+   "R_scaff": 0.75,
+   "R_bare": 0.75,
+   "ERR": 0.0,
+   "denom_ERR": 1
+  },
+  {
+   "step": 2,
+   "loss": -0.020768750458955765,
+   "R_train": 0.75,
+   "A_err": -0.6,
+   "A_rec": 0.0,
+   "sum_A": 0.0,
+   "grad_norm": 1.7168364524841309,
+   "q_err": 0.5,
+   "R_scaff": 0.75,
+   "R_bare": 0.75,
+   "ERR": 0.0,
+   "denom_ERR": 1
+  }
+ ]
+}

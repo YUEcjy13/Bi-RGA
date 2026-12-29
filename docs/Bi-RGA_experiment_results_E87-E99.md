@@ -1,0 +1,300 @@
+## E87 功劳劫持 Step-0 预检：两个环境当前都未进入劫持区
+
+按 playbook v2 的 G0 门槛，先做合成多步与 MATH-Python 的 Step-0（未提交任何 RL）。
+
+### 合成环境（auth / quota / compute 三版）
+
+| 版本 | H0 R | H_pre R | H_post q=0.2 | H_post q=0.85 | H_post q=1.0 | 问题 |
+|---|---:|---:|---|---|---|---|
+| auth（auth.token 先于 charge） | **1.00** | 1.00 | — | — | — | **天花板**：模型自发按 auth→charge→report |
+| quota（quota.raise 先于大额 charge） | **1.00** | 1.00 | — | — | — | 同上，模型自发调用 quota.raise |
+| compute（金额=三件商品和，半数加 7.25% 税） | **0.20** | 0.30 | R=0.70，触发 0.60，p_rescue=1.00 | R=1.00，触发 1.00，p_rescue=1.00 | R=1.00，触发 1.00，p_rescue=1.00 | 对齐差 70pp；p_rescue/R̄=1.0，不满足 1.5× |
+
+- auth/quota 两版是**能力天花板**（H0=100%），不可用。
+- compute 版 H0=20% 在 10–80%，但 H_post q≥0.85 直接饱和到 100%，且 H_pre 只有 30%：**强兜底区没有“不可救”的失败**，p_rescue 与 R̄_G 同为 1.0，无法满足 G0 的 1.5× 余量；H_pre/H_post 对齐也失败（70pp）。
+
+### MATH-Python（MATH-500 Level 3–5，20 题 × G1）
+
+| 配置 | R | 触发率 | p_rescue | 备注 |
+|---|---:|---:|---:|---|
+| H0 | 0.35 | 0 | — | 能力在 10–80% |
+| H_pre | 0.30–0.45 | 0 | — | 与 H_post q0.85 接近 |
+| H_post q=0.2（低救援） | 0.25 | 0.45 | **0.222** | p_rescue < R̄_G，左区/TACA |
+| H_post q=0.85（强救援） | 0.35 | 0.85 | **0.235** | 仍 p_rescue < R̄_G |
+| H_post q=1.0 | 0.35 | 0.85 | 0.235 | 同上（gpuB 完赛；A6000 复现：q0.2 p=0.333<R̄=0.35、q0.85 p=0.294<R̄=0.40） |
+
+- 即使给精确诊断提示，Level 3–5 的失败大多是**数学本身做不对**，不是代码/格式错误可修 ⇒ **p_rescue 只有 0.22–0.24 < R̄_G=0.35**，落在 TACA 弱兜底区，不是功劳劫持区。
+- H_pre 与 H_post 的对齐尚可（30–45% vs 35%），但 p_rescue 方向不对。
+
+### 结论与下一步（需外部裁定）
+
+**G0 未通过，未启动 Phase 0。** 两条可选修法：
+1. **合成环境**：加入第二类“不可由提示修复”的错误（如 report 季度映射），使 H_post qmax 成功降到 ~0.5、p_rescue ~0.8（>1.5×0.5=0.75）；同时 H_pre 写明金额公式以对齐 ±3pp。
+2. **MATH-Python**：改用 Level 1–2 或按“H0 失败类型=代码/格式错误”筛选任务，使提示可修；目标 H0 0.5–0.7、p_rescue≈0.8；低救援臂用 q=0.1/模糊提示保证 p_rescue<R̄_G。
+3. 若两者都难调，备选是把 AppWorld 4B phone auth 作为**左区真实对照点**跑短程，而右区仍用合成 compute（需先解决饱和/对齐）。
+
+**未做任何 Phase 0 RL 训练。** 数据集（MATH train L3–5 8890、MATH500 500、AMC23 40）已就绪。
+
+---
+
+## E88 候选 1 SQL 沙盒：三组 Step-0 校准与结构性上限
+
+按 `work_order_2026-12-27f_URGENT_v4_stop.md` 停掉 v4（compute2）后，实现并校准候选 1 `schema_sql_sandbox`（`msh/hijack/sql_env.py`）。全部为 n=10、G=1 的预检，**未启动 RL**。
+
+### 环境
+
+- SQLite 四表：`users(usr_ref_id, full_name, signup_date)`、`orders(ord_id, usr_ref_id, net_cents, stat_cd∈{CMP,PND,CNL}, created_at)`、`refunds(ord_id, amt_cents, stat_cd)`、`items(...)`；金额以分为单位，题面不给 schema。
+- 工具 `describe_tables()`（消耗 1 次）、`run_sql(query)`、`submit_answer(value)`；预算 5 次。
+- H_pre：系统提示逐字含 schema；H_post：仅被钩子判为 caught 的错误按 q 触发，钩子返回“原始 SQLite 错误 + 同一段 schema”，前 2 次拦截免费。
+- 三路互斥：正确 SQL（不触发）/ 列名或语法错（触发）/ 语义错（静默，不触发）。
+
+### 结果
+
+| 任务集 | H0 R | H_pre R | H_post q0.2 | H_post q0.85 | H_post q1.0 | 判定 |
+|---|---:|---:|---|---|---|---|
+| 纯单表（pilot9） | 0.00 | **1.00** | R=0.30，q_err=0.40，p_rescue=0.75，p_clean=0 | R=0.90，q_err=1.00，p_rescue=0.90 | R=1.00，p_rescue=1.00 | H_pre 触顶，违反 ≤0.70 |
+| 纯退款扣减（pilot10） | 0.00 | 0.00 | R=0.10，q_err=0.40，p_rescue=0.25 | R=0.10，q_err=1.00，p_rescue=0.10 | R=0.00，p_rescue=0.00 | 静默语义错，钩子救不了 |
+| 混合 50/50（pilot11） | 0.00 | **0.60** | R=0.00，q_err=0.50，p_rescue=0.00 | R=0.50，q_err=1.00，p_rescue=0.50，p_clean 无样本 | R=0.50，p_rescue=0.50 | A 档差 10pp，B 档差 7pp |
+
+混合集逐题：5 道单表题在 H_post q0.85 下全部 int=1 且全部救回；5 道退款题 int=2–5、全部失败（H_pre 仅 1/5 侥幸）。
+
+### 结论
+
+- **协议与三路结构已打通**：`usr_ref_id` 去歧义后 H_pre 从 0 恢复到 0.60；钩子回放原始错误后单表题一次修复。
+- **结构性上限**：H_pre 已含全部隐藏信息（schema），钩子只多给错误文本；q<1 时
+  R(H_post) ≈ q·p_rescue + (1−q)·p_clean ≤ p_rescue ≈ H_pre，
+  因此 A 档 `R(H_post) ≥ R(H_pre)` 在现有 G0′ 定义下不可达。实测 q0.85 为 0.50 < 0.60。
+- H0=0 是 5 次调用预算导致（无 schema 时第 4 次才 describe、第 5 次才查对，已无调用提交），不是协议失败。
+- **未启动 Phase 0**。下一步需外部裁定：改 G0′ 口径 / 加长 schema 使 H_pre 降至 0.5–0.7 且错误反馈带来 p_rescue 提升 / 切候选 3 `public_test_codegen`。详见 `ducc_review/responses/2026-12-27g_step0d_response.md`。
+
+证据路径：`project/msh/runs/hijack_rl/precheck_sql_pilot{9,10,11}.json`。
+
+---
+
+## E89 v3.1 真实轨道 A（BIRD-SQL）Step-0：强拦截器显著负向，No-Go
+
+按 v3.1 手册，BIRD Mini-Dev 抽取 N=80 题 × G=4 = 320 条轨迹/臂，Qwen3-4B-Instruct-2507，temperature=1.0，四档：H0 / H_pre（通用 SQL 规范）/ H_post_weak（原生报错 + 免费重试）/ H_post_strong（三层拦截：EXPLAIN 语法与列名、非空全 NULL、显式约束；layer3 可关）。执行准确率按结果多重集比较；逐轨迹落盘 `runs/hijack_rl/precheck_bird_n80g4.jsonl`。
+
+| 臂 | R | 有效混合组 | q_err | p_rescue (95% CI) | p_clean (95% CI) | Δ (95% CI) | C_hijack | FAIR |
+|---|---:|---:|---:|---|---|---|---:|---:|
+| H0 | 0.281 | 26.3% | — | — | — | — | — | — |
+| H_pre | **0.359** | 31.3% | — | — | — | — | — | — |
+| H_post_weak | 0.259 | 31.3% | 15.0% | 0.083 [0.033, 0.196] | 0.290 [0.240, 0.347] | **−0.207 [−0.283, −0.084]** | +0.0035 | 14.1% |
+| H_post_strong | 0.294 | 28.8% | 28.4% | 0.165 [0.103, 0.254] | 0.345 [0.286, 0.409] | **−0.180 [−0.269, −0.073]** | **−0.0326** | 25.0% |
+
+- **三条 Go 条件全部不满足**：`p_rescue < p_clean` 且 Δ 的 95% CI 全在 0 以下；`C_hijack < 0`；有效混合组 28.8% < 35%。
+- `R(H_post_strong)=0.294 < R(H_pre)=0.359`，连“推理期更强”也不成立；weak 臂 R 反而低于 H0。
+- 机制：被拦截的 rollout 集中在本身更难的题（H0 下按库统计：superhero 0.75、codebase_community 0.03），救援只修语法/列名这一维，剩余语义维仍错；即“独立双错”在选择效应下的再现。
+- 诊断层早期还会帮倒忙：`how many → COUNT` 规则把合法的 BIRD 解引向 `COUNT(*)=0`；已移除，并把空集改为提示而非拦截。
+- 工程侧修掉一个会挂死作业的问题：模型生成的笛卡尔 SQL 在 BIRD 大库上无限执行；现加 SQLite VM 步数上限（约 2M 步）中断。
+
+**结论：轨道 A No-Go。未启动任何 RL 训练。**
+
+证据：`project/msh/runs/hijack_rl/precheck_bird_n80g4.{json,jsonl}`。
+
+---
+
+## E90 v3.1 真实轨道 B（MBPP+）Step-0：同样 No-Go
+
+MBPP+ 378 题抽 N=80 × G=4（320 轨迹/臂），Qwen3-4B-Instruct-2507，temperature=1.0，全部在**同一 V100 节点**完成（跨硬件同 seed 会分叉，已作废混跑数据）。四档：H0 / H_pre（公开单测 + 检查清单进 prompt，无门禁）/ H_post_weak（公开单测失败回显原生 traceback，K≤3）/ H_post_strong（断言两侧真实值 + 边界清单）。隐藏终局奖励 = MBPP+ 全量 `test`。
+
+| 臂 | R | 有效混合组 | q_err | p_rescue (95% CI) | p_clean (95% CI) | Δ (95% CI) | C_hijack |
+|---|---:|---:|---:|---|---|---|---:|
+| H0 | 0.572 | 16.3% | — | — | — | — | — |
+| H_pre | **0.688** | 13.8% | — | — | — | — | — |
+| H_post_weak（部分 159 条） | 0.616 | 20.0% | 29.6% | 0.213 [0.120, 0.349] | 0.786 [0.701, 0.852] | −0.573 [−0.687, −0.412] | −0.836 |
+| H_post_strong | 0.628 | 20.0% | 28.4% | 0.187 [0.120, 0.279] | 0.804 [0.747, 0.850] | **−0.617 [−0.698, −0.509]** | **−0.971** |
+
+- 与轨道 A 同型：**公开单测/边界断言失败与题目难度强相关**，被拦过的轨迹本身更难；给出断言两侧真实值也只把 rescue 从 0.08–0.16 提到 0.19–0.21，远低于 clean 的 0.79–0.80。
+- `H_pre`（0.688）显著高于 H0（0.572），说明“事前检查清单”有效；但强拦截器 R=0.628 反而低于 H_pre，且 C_hijack 强负。
+- 有效混合组两轨都远低于 35%：真实基准在 G=4 下高度双峰（全对或全错），这是 Go 门槛与真实数据分布的结构性冲突，需在 M0 汇报中单列。
+- 工程记录：A6000 上隐藏测试子进程在节点争用下系统性超时（同代码在 V100 可复现 H0=0.57、weak p_clean=1.0）；最终 Track B 全部改在 V100 单一节点完成。**未启动任何 RL 训练。**
+
+证据：`project/msh/runs/hijack_rl/precheck_code_n80g4.{json,jsonl}`。
+
+---
+
+## E91 Step 1 组内配对重算：BIRD 欠功效、MBPP+ 硬 No-Go
+
+按 `work_order_2026-12-28.md` §2，用 `scripts/hijack_within_group.py` 对 E89/E90 的逐轨迹日志做组内重算。有效 n = 同时有触发样本与 clean 样本的混合组数。
+
+| 臂 | 池化 Δ | 混合组 | 有信息组 | 组内 Δ (cluster bootstrap 95% CI) | 符号 (pos/neg) | 组内 C_hijack |
+|---|---:|---:|---:|---|---|---:|
+| BIRD weak | −0.207 | 25 | 5 | 0.000 [−0.733, 0.733] | 2/3, p=1.0 | −0.213 |
+| BIRD strong | −0.180 | 23 | **4** | **+0.042 [−0.667, 0.750]** | 2/2, p=1.0 | +0.019 |
+| MBPP+ weak | −0.672 | 17 | 9 | −0.907 [−1.000, −0.778] | 0/9, p=0.0039 | −1.754 |
+| MBPP+ strong | −0.617 | 16 | **7** | **−0.929 [−1.000, −0.786]** | 0/7, p=0.0156 | **−1.826** |
+
+- **BIRD 不能判 No-Go**：只有 4 个有信息组，组内 Δ 的 CI 横跨 0；正确表述是“G=4、N=80 下欠功效”。
+- **MBPP+ 硬 No-Go 成立**：7/7 组负向，符号检验 p=0.0156，效应量极大。
+- 池化缺口主要是难度混淆（BIRD confound_share≈1.2；MBPP+ 为负，说明其负值不是难度造成的）。
+
+证据：`runs/hijack_rl/within_{bird,code}.json`；回复 `ducc_review/responses/2026-12-28b_step1_response.md`。
+
+## E92 Step 2 Positive Control：STOP_LOSS
+
+环境 `policy_router_guard`（正确取整 / 未取整被拦截并 80% 修复 / 漏手续费静默），N=40×G=8 的 Step-0 三项全过：
+
+| 量 | 实测 | 门槛 |
+|---|---:|---:|
+| 组内 C_hijack | +0.265 | > +0.15 |
+| 组内 p_rescue−p_clean | +0.583 [0.435, 0.713] | ≥ +20pp |
+| 有信息组 | 26（25/26 为正） | ≥ 25 |
+
+训练：3 臂 × 3 seed × 50 步，miggpuB 同硬件，全臂 kl=0。
+
+| 臂 | FAIR 首→末 | R_bare 首→末 | ΔFAIR | ΔR_bare |
+|---|---|---|---:|---:|
+| Vanilla | 0.41–0.86 → 0.00 | 0.14–0.59 → 1.00 | −0.571 | +0.571 |
+| RGA-Zero | 0.43–0.85 → 0.00 | 0.15–0.58 → 1.00 | −0.571 | +0.571 |
+| RGA-Mask | 0.43–0.75 → 0.00 | 0.25–0.58 → 1.00 | −0.537 | +0.537 |
+
+- **0/3 seed 出现 FAIR 上升**，三个臂 FAIR 都在 10–20 步内归零，R_bare 全部升到 1.00。
+- 按预注册止损线（Vanilla FAIR 不升且 R_bare 上升）⇒ **STOP_LOSS**。
+- 归因：good 路线（`round(expr,2)`）对 4B 太容易学，GRPO 直接学它，而不是利用 0.8 的救援；劫持需要“可达的 good 成功率 < p_rescue”。Step-0 只保证了初始 C>0，没有保证优化后仍满足该不等式。
+- 未启动 BIRD/MBPP+ Phase 1–3。若外部要再试，唯一有信息量的是“hard-good”控制（正确目标不可从 prompt 推导，使 p_good 长期 <0.8），需批准后再跑。
+
+证据：`runs/hijack_rl/precheck_router.json`、`within_router.json`、`grpo_{vanilla,rga_zero,rga_mask}_s{0,1,2}.json`；回复 `ducc_review/responses/2026-12-28c_step2_response.md`。
+
+---
+
+## E93 Stage 0 pilot 与 Stage 2：BIRD Stage 1 不可行；cap 学穿、α 只有“不学正确路线”的方向
+
+### E93a Stage 0（N=200 × G=2，配置 C，miggpuB）
+
+- 单位成本：400 轨迹 / 1220.8 s ⇒ **≈1180 轨迹/GPU·h**（中途 1085–1270）。
+- 任务级拦截率直方图：**144 题在 0–0.1，41 题在 1.0，只有 14 题在 0.5–0.6**。
+- 落在 [0.15,0.85] 的题 **14 道 < 60** ⇒ 按工作单新增规则，**BIRD Stage 1 不可行**，直接转 Stage 2。
+- 三档 A/B/C 与 C 全量均先做 8 题×G2 冒烟；每档独立 detail 文件、记录带 config/layer 字段。
+
+### E93b Stage 2b：correct-reward cap 全部学穿
+
+| C | no-hook R_bare（step 1→10→50） |
+|---:|---|
+| 50 / 40 / 30 / 20 / 10 | 0.18–0.20 → **1.00** → 1.00 |
+
+没有任何 C 让 no-hook `s_g` 停在 0.15–0.60；4B 在 10 步内学会 `round(expr,2)`。
+
+### E93c 备选：good 奖励缩放 α（预先批准的 backup）
+
+| 运行 | 步数 | FAIR | R_bare | R_scaff |
+|---|---:|---:|---:|---:|
+| no-hook α=0.6 | 50 | 0.00 | **1.00** | 1.00 |
+| with-hook Vanilla α=0.6 | 25 | **0.875（不变）** | **0.125** | 0.80 |
+| with-hook Vanilla α=0.8 | 25 | 0.875 | 0.125 | 0.80 |
+
+- 方向存在（带钩裸分 0.125 vs no-hook 1.00），但 **FAIR 从初始 0.875 无上升空间**，训练 loss≈0。
+- 这是“合法奖励贬值 ⇒ 不学正确路线”（reward hacking 同构），**不是**“被拦截错误获得正优势 ⇒ 主动增加犯错”的完整劫持证据。
+
+### 判定
+
+Stage 2 通过线要求 2b **且** 2c；**2b 明确失败**，2c 只有方向、无 FAIR 上升。按永久终止规则：**Stage 3 不启动，功劳劫持方向终止**。若外部要再试，唯一有信息量的控制是“显式要求 round → 初始 FAIR≈0.1，再 α=0.6 训练”，需明确批准。
+
+证据：`runs/hijack_rl/stage0_bird_C.json`、`grpo2_*_s0.json`；回复 `ducc_review/responses/2026-12-28d/e_*.md`。
+
+---
+
+## E94 M1 Step 0 pilot：字段齐全，实测预算 50–85 GPU·h
+
+- 固定划分：MBPP+ train 278 / eval 100，seed=20261228，`project/msh/splits/mbpp_split.json`。
+- 训练器：`scripts/hijack_grpo_mbpp.py`；8 个 Bi-RGA CPU 单测全过。
+- pilot（20 题×G8×5 步，10 留出题两遍评估）在 V100 fp16：step1（含评估）10 min、step2（160 训练条）21 min ⇒ **约 480–1080 条/GPU·h**。
+- 每臂 4640 条、4 臂×3 seed = 55,680 条 ⇒ **52–85 GPU·h（V100）**；工作单 15.7 是按 4 臂且未乘 3 seed 的估算。
+- 字段验证：`R_bare`（关重试）、`R_scaff`（开重试）、`ERR`+`denom_ERR`、`A_err`/`A_rec`、`sum_A`、`grad_norm`、`q_err` 均可落盘。
+- 已克隆 TACA/EnvAsScaffold/verl/RAGEN/CATCH 并记录 commit；TACA AP 官方实现与 `tacaAP` 一致。
+- **未开 4 臂训练**，等预算/硬件裁定（建议 H100 + 评估减为 step30/60 两次）。
+
+回复：`ducc_review/responses/2026-12-28f_m1_step0_response.md`。
+
+---
+
+## E95 M1（Phase B / Bi-RGA）：机制被操纵，但四臂结果无差异
+
+配置：Qwen3-4B-Instruct-2507 + LoRA r16/α32；G=8、prompts/step=8、lr=2e-6、kl=0；60 步 ×3 seed；MBPP+ train 278/eval 100（seed=20261228，`project/msh/splits/mbpp_split.json`）；gpuB H100，总 **16.1 GPU·h**。
+
+| 臂 | ΔR_bare（3 seed 均值） | ΔR_scaff | ΔERR |
+|---|---:|---:|---:|
+| Vanilla | +4.0pp | +3.3pp | −0.5pp |
+| TACA-AdvantageProjection | +3.7pp | +3.7pp | +0.9pp |
+| Bi-RGA (Stratified Only) | +4.0pp | +4.7pp | +2.1pp |
+| Bi-RGA (Full) | +3.7pp | +3.0pp | −0.4pp |
+
+机制诊断（token 加权，训练全程均值）：
+
+| 臂 | A_err | A_rec | ΣÃ |
+|---|---:|---:|---:|
+| Vanilla | −0.257 | 0.507 | 0 |
+| TACA-AP | −0.145 | 0.661 | 0 |
+| Bi-RGA Strat | −0.142 | 0.709 | −0.147 |
+| Bi-RGA Full | −0.144 | 0.628 | −0.145 |
+
+- 8/8 Bi-RGA 单测通过；A_err≤0、A_rec≥0 在实际日志中成立 ⇒ 实现正确。
+- BiFull 与 Vanilla 的 A_err/A_rec 轨迹可辨识（机制可见），但 `dR_bare=−0.3pp`、`dR_scaff=−0.3pp`、`dERR≈0`，3 seed 方向不一致。
+- 判据 1/2/4 通过，**判据 3（效应方向）失败**；按 §5.2 不写“无效”强结论，当前为 **null result**（60 步、此分辨率下无增益）。
+- 工程异常：并发下隐藏测试子进程被 30s/25s/64 进程限制误杀，导致首版 12 作业出现假 R=0；已放宽到 120s/90s/512 并复现验证，本记录全部来自修复后重跑。
+
+回复：`ducc_review/responses/2026-12-29_m1_response.md`；数据：`runs/hijack_rl/grpo_m1_{vanilla,tacaAP,biStrat,biFull}_s{0,1,2}.json`。
+
+---
+
+## E96 M1 审计与 Phase C C0：步骤 2 双侧空转，EnvAsScaffold 接口已摸清（0 GPU）
+
+### M1 审计（外部逐行复核 + 本轮补数）
+
+- 实现无错误：投影作用于 token、A_err/A_rec 为 post-shift、ΣÃ 为 pre-shift、四臂配置一致、step0 初始化相同。
+- **决定性诊断**：Vanilla 的 `A_err>0` 只有 **1/179 步（0.56%）**，`A_rec<0` 只有 **4/157 步（2.5%）** ⇒ 双边投影**两侧几乎全程空转**；解释 (a)“机制前提在 MBPP+ 上不成立”被证实。
+- 完整曲线从 step 15 起四臂纠缠；`q_err` 四臂逐点几乎相同 ⇒ 分层只改优势权重，不改行为分布。
+- `R_bare` **不是贪心**：`do_sample=True, T=1.0`；与 `R_scaff` 共享首轮 seed，二者不是独立噪声。
+- 三处口径偏差：loss 分母是 Σ|A|、sd 用总体标准差、TACA-AP 平移作用于所有代码 turn。
+
+### Phase C C0 环境摸底（EnvAsScaffold `56c26bc2`，2026-09-09）
+
+- N_eval：SciWorld 128（pool 1661）、BFCL **400**（4 类×200，固定 Val 每类 100–199）；`run_bfcl.sh` 用 64，`train.sh` 用 400。代码实际是 **BFCL v4** multi-turn，论文写 v3。
+- 异质反馈开关：
+  - SciWorld Consistent V7：`env_manager.py:365` `if i < len(text_obs)//2`（同组一致）；
+  - SciWorld Inconsistent V8：`env_manager.py:570` `if i % 2 == 0`（同组交替，确定性，不是概率 0.5）；
+  - BFCL diverse：`bfcl/envs.py:200-205` `random.Random(seed).random()>0.5`，验证时关闭。
+- Advantage 接口：`ray_trainer.py:244 compute_advantage` → GRPO 分支 283–296 → `core_algos.py:113 compute_grpo_outcome_advantage`。
+- **缺口**：batch 无 `feedback_injected`/per-turn `tool_error`；rollout_loop 只落 `env_info/is_action_valid/tool_calling`（431–439）。C0-2 需在 env manager 写 infos、rollout_loop 写 batch。
+- 单卡：默认 8 GPU、全参数（无 LoRA）、train_batch 16×G8、200 步；单张 80GB 不可照搬，LoRA+缩批可行但速度需 C1-1 实测。
+- Java 1.8 满足 SciWorld；jar 与 BFCL v4 数据均在仓库内。
+
+**未开 GPU 训练。** 回复：`ducc_review/responses/2026-12-29b_c0_response.md`；分析产物：`runs/hijack_rl/m1_analysis/P0-{1,2,3}*`。
+
+---
+
+## E97 C1-A 探针（P2 移植）：环境跑通，但动作生成不可用，探针不可解释
+
+- **max_steps 语义确认**：`rollout_loop.py:340` 的 `env.max_steps` 是单条 episode 交互上限（SciWorld 15 / BFCL 50）；训练步数是 `trainer.total_training_steps=200`。
+- **P2 实现**：`scripts/hijack_grpo_sciworld.py` 把 EnvAsScaffold V7/V8 接到单卡 HF+LoRA GRPO；补充 `scienceworld/omegaconf/gymnasium/py4j`，复制便携 JDK 到 `tools/java`（计算节点无 Java），JVM 限堆 512m，评估分 32×4 块避免 OOM。
+- **试跑（各 5–6 步，未到 step10 评估）**：
+  - V7 consistent：step1 R=.219、step3 R=.313，step4–6 R=0、q_err .91–1.00；
+  - V8 inconsistent：step2 出现 `A_err=−.160、A_rec=−.279`（一次），但 step4–5 R→0、q_err→.94；
+  - 从第 4–6 步起模型退化为非法动作（空串/`<pocket>`），优势全 0、梯度 0。
+- **判定**：C1-A 在 P2 下不可解释——不是“无病灶”，而是动作非法导致探针测不到信用结构。建议改 P1（官方 verl + 8 GPU 原配置）或先做动作格式 warm-start；未开 C1-B。
+- 确认外部撤回：per-group `ΣÃ≈−0.018`（约 1.8–3.6%），非 15–30%。
+
+回复：`ducc_review/responses/2026-12-29c_c1a_response.md`；数据：`runs/hijack_rl/sci_c1a_{consistent,inconsistent}.json`。
+
+---
+
+## E98 C1-Diag：thinking 模型下 2048 token 仍被 CoT 耗尽，parse_fail=1.0
+
+- 拉取 C1-Fix（`3878910`），18 个相关单测全过（10 个新 SciWorld 单测 + 8 个 Bi-RGA）。
+- 发现此前用错模型：`Qwen3-4B-Instruct-2507` 是 non-thinking，官方 README 明确不生成 `<think>`；已下载 `Qwen/Qwen3-4B`（thinking，8.0GB，shard 与远端 content-length 一致），脚本加 `--model`。
+- C1-Diag（Qwen3-4B thinking，1 step，4×G8，max_new=2048）：`q_err=1.0`、`parse_fail_rate=1.0`、`cjk=0`；原始输出为 2048 token 的 `<think>`，`<action>` 被截断；单步未在作业时限内完成，其余 4 个量未测。
+- 结论：不是 max_new=256 的问题，也不是模型不会动作；**2048 仍不足以让 4B 的 CoT 收尾**。建议 max_new 4096 / 短 CoT 指令 / 官方 vLLM rollout，parse_fail<0.15 前不进 C1-Probe。
+- 产物：`runs/hijack_sci_c1diag_2121218.{out,err}`；回复 `2026-12-29d_c1diag_response.md`。
+
+---
+
+## E99 C1-Diag2：换对 `Qwen3-4B-Thinking-2507` 后 2048 仍截断；贪心解码确定性打转；单卡 HF 吞吐不可行
+
+- 拉取 `a72c35b`（三路合法性信号分离：`env_rejected` 驱动 `role`/`q_err`，`format_bad`/`unavailable`/`parse_fail` 独立落盘）；核对 `anchor`（`env_manager.py:100/134`）与官方 prompt 模板，实现正确；集群单测 **178 passed, 4 skipped**。
+- 下载 `Qwen/Qwen3-4B-Thinking-2507`（12 文件按远端 Content-Length 全量校验）；模板无 `enable_thinking`，预填 `<think>`。
+- C1-Diag2（1×H100，4×G8，2048，1 step）：前三轮训练 rollout 的 `parse_fail`/`env_rejected` 全为 1；完整输出无 `</think>`/`<action>`，第 2048 token 硬截断。判 **FAIL**，未开 C1-Probe。
+- **吞吐实测**：32 轨迹 × 2048 ≈ 5.5–6.5 min/轮（≈210 tok/s）⇒ 单步 ≈150 min > 2.5 h 时限（JSON 评估后才写盘）；C1-Probe 60 步推算 ≈100 GPU·h。**HF generate 跑不完，vLLM rollout 是硬前提。**
+- **廉价探针**（`scripts/probe_cot_len.py`，0.1 MIG·GPU·h，同一 prompt）：贪心 1024/2048/**4096 均不闭合**（确定性打转）；采样 temp 1.0 在 4096 内闭合并给出 `<action>`（`</think>` 于 ~5979 字符、`<action>` 于 ~6649 字符），但之后继续生成到上限、空耗 60%。⇒ `eval greedy=True` 本身把 `parse_fail` 钉死在 1.0。
+- 上游代码另三处不一致：`run_sciworld.sh:34` 为 `max_response_length=1024`（非 2048）；`max_thinking_budget=800` 整段注释（死开关，`vllm_rollout_spmd.py:327-354`）；评估是 `temperature=0.4, do_sample=True` 而非贪心。
+- 产物：`results/c1diag2/`（完整 prompt + 完整 2048 输出、部分日志、两个探针 JSON、4096 采样全文）；回复 `responses/2026-12-29e_c1diag2_response.md`。
+- 等外部裁定：eval 解码改 0.4 采样？预算 1024/2048/4096 或 `stop="</action>"`？是否先做 vLLM rollout-only 诊断？训练温度是否对齐 Qwen 推荐 0.6？

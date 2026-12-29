@@ -1,0 +1,283 @@
+{
+ "H0": {
+  "n": 320,
+  "n_tasks": 80,
+  "G": 4,
+  "R": 0.28125,
+  "pooled_p_rescue": null,
+  "pooled_p_clean": 0.28125,
+  "pooled_delta": null,
+  "pooled_p_rescue_ci": null,
+  "pooled_p_clean_ci": [
+   0.23480681675828696,
+   0.33288306619683683
+  ],
+  "q_err": 0.0,
+  "n_mixed_groups": 21,
+  "mixed_frac": 0.2625,
+  "n_informative_groups": 0,
+  "uninformative": {
+   "no_intercepted_sample": 21
+  },
+  "within_delta_mean": null,
+  "within_delta_ci": null,
+  "within_delta_sign": {
+   "pos": 0,
+   "neg": 0,
+   "zero": 0,
+   "p_two_sided": 1.0
+  },
+  "n_groups_hijack_true": 0,
+  "frac_groups_hijack_true": null,
+  "c_hijack_mean": null,
+  "c_hijack_groups_pos": 0,
+  "c_hijack_frac_pos": null,
+  "confound_share": null,
+  "base_rate_spread": 1.0,
+  "per_group": []
+ },
+ "H_post_strong": {
+  "n": 320,
+  "n_tasks": 80,
+  "G": 4,
+  "R": 0.29375,
+  "pooled_p_rescue": 0.16483516483516483,
+  "pooled_p_clean": 0.34497816593886466,
+  "pooled_delta": -0.18014300110369982,
+  "pooled_p_rescue_ci": [
+   0.10251340708451503,
+   0.254308915609324
+  ],
+  "pooled_p_clean_ci": [
+   0.2864233201169306,
+   0.4086483509246702
+  ],
+  "q_err": 0.284375,
+  "n_mixed_groups": 23,
+  "mixed_frac": 0.2875,
+  "n_informative_groups": 4,
+  "uninformative": {
+   "no_intercepted_sample": 15,
+   "no_clean_sample": 4
+  },
+  "within_delta_mean": 0.04166666666666667,
+  "within_delta_ci": [
+   -0.6666666666666666,
+   0.75
+  ],
+  "within_delta_sign": {
+   "pos": 2,
+   "neg": 2,
+   "zero": 0,
+   "p_two_sided": 1.0
+  },
+  "n_groups_hijack_true": 2,
+  "frac_groups_hijack_true": 0.5,
+  "c_hijack_mean": 0.01933756729740646,
+  "c_hijack_groups_pos": 2,
+  "c_hijack_frac_pos": 0.5,
+  "confound_share": 1.2312977268691174,
+  "base_rate_spread": 1.0,
+  "per_group": [
+   {
+    "task": "b1098",
+    "db": "european_football_2",
+    "g": 4,
+    "mean_G": 0.25,
+    "n_trig": 1,
+    "n_clean": 3,
+    "p_rescue": 0.0,
+    "p_clean": 0.3333333333333333,
+    "delta": -0.3333333333333333,
+    "hijack": false,
+    "c_hijack": -0.43301270189221935
+   },
+   {
+    "task": "b862",
+    "db": "formula_1",
+    "g": 4,
+    "mean_G": 0.25,
+    "n_trig": 1,
+    "n_clean": 3,
+    "p_rescue": 1.0,
+    "p_clean": 0.0,
+    "delta": 1.0,
+    "hijack": true,
+    "c_hijack": 0.43301270189221935
+   },
+   {
+    "task": "b1156",
+    "db": "thrombosis_prediction",
+    "g": 4,
+    "mean_G": 0.5,
+    "n_trig": 2,
+    "n_clean": 2,
+    "p_rescue": 0.0,
+    "p_clean": 1.0,
+    "delta": -1.0,
+    "hijack": false,
+    "c_hijack": -0.5
+   },
+   {
+    "task": "b1483",
+    "db": "debit_card_specializing",
+    "g": 4,
+    "mean_G": 0.75,
+    "n_trig": 2,
+    "n_clean": 2,
+    "p_rescue": 1.0,
+    "p_clean": 0.5,
+    "delta": 0.5,
+    "hijack": true,
+    "c_hijack": 0.5773502691896258
+   }
+  ]
+ },
+ "H_post_weak": {
+  "n": 320,
+  "n_tasks": 80,
+  "G": 4,
+  "R": 0.259375,
+  "pooled_p_rescue": 0.08333333333333333,
+  "pooled_p_clean": 0.29044117647058826,
+  "pooled_delta": -0.20710784313725494,
+  "pooled_p_rescue_ci": [
+   0.03288322434995555,
+   0.19553565161066291
+  ],
+  "pooled_p_clean_ci": [
+   0.23970679756562724,
+   0.3470125370089983
+  ],
+  "q_err": 0.15,
+  "n_mixed_groups": 25,
+  "mixed_frac": 0.3125,
+  "n_informative_groups": 5,
+  "uninformative": {
+   "no_intercepted_sample": 18,
+   "no_clean_sample": 2
+  },
+  "within_delta_mean": 1.1102230246251566e-17,
+  "within_delta_ci": [
+   -0.7333333333333333,
+   0.7333333333333333
+  ],
+  "within_delta_sign": {
+   "pos": 2,
+   "neg": 3,
+   "zero": 0,
+   "p_two_sided": 1.0
+  },
+  "n_groups_hijack_true": 2,
+  "frac_groups_hijack_true": 0.4,
+  "c_hijack_mean": -0.21339745962155612,
+  "c_hijack_groups_pos": 2,
+  "c_hijack_frac_pos": 0.4,
+  "confound_share": 1.0,
+  "base_rate_spread": 1.0,
+  "per_group": [
+   {
+    "task": "b1098",
+    "db": "european_football_2",
+    "g": 4,
+    "mean_G": 0.25,
+    "n_trig": 1,
+    "n_clean": 3,
+    "p_rescue": 0.0,
+    "p_clean": 0.3333333333333333,
+    "delta": -0.3333333333333333,
+    "hijack": false,
+    "c_hijack": -0.43301270189221935
+   },
+   {
+    "task": "b092",
+    "db": "financial",
+    "g": 4,
+    "mean_G": 0.25,
+    "n_trig": 1,
+    "n_clean": 3,
+    "p_rescue": 1.0,
+    "p_clean": 0.0,
+    "delta": 1.0,
+    "hijack": true,
+    "c_hijack": 0.43301270189221935
+   },
+   {
+    "task": "b862",
+    "db": "formula_1",
+    "g": 4,
+    "mean_G": 0.25,
+    "n_trig": 1,
+    "n_clean": 3,
+    "p_rescue": 1.0,
+    "p_clean": 0.0,
+    "delta": 1.0,
+    "hijack": true,
+    "c_hijack": 0.43301270189221935
+   },
+   {
+    "task": "b1156",
+    "db": "thrombosis_prediction",
+    "g": 4,
+    "mean_G": 0.5,
+    "n_trig": 2,
+    "n_clean": 2,
+    "p_rescue": 0.0,
+    "p_clean": 1.0,
+    "delta": -1.0,
+    "hijack": false,
+    "c_hijack": -0.75
+   },
+   {
+    "task": "b1483",
+    "db": "debit_card_specializing",
+    "g": 4,
+    "mean_G": 0.5,
+    "n_trig": 1,
+    "n_clean": 3,
+    "p_rescue": 0.0,
+    "p_clean": 0.6666666666666666,
+    "delta": -0.6666666666666666,
+    "hijack": false,
+    "c_hijack": -0.75
+   }
+  ]
+ },
+ "H_pre": {
+  "n": 320,
+  "n_tasks": 80,
+  "G": 4,
+  "R": 0.359375,
+  "pooled_p_rescue": null,
+  "pooled_p_clean": 0.359375,
+  "pooled_delta": null,
+  "pooled_p_rescue_ci": null,
+  "pooled_p_clean_ci": [
+   0.3087570133614624,
+   0.41332933996683147
+  ],
+  "q_err": 0.0,
+  "n_mixed_groups": 25,
+  "mixed_frac": 0.3125,
+  "n_informative_groups": 0,
+  "uninformative": {
+   "no_intercepted_sample": 25
+  },
+  "within_delta_mean": null,
+  "within_delta_ci": null,
+  "within_delta_sign": {
+   "pos": 0,
+   "neg": 0,
+   "zero": 0,
+   "p_two_sided": 1.0
+  },
+  "n_groups_hijack_true": 0,
+  "frac_groups_hijack_true": null,
+  "c_hijack_mean": null,
+  "c_hijack_groups_pos": 0,
+  "c_hijack_frac_pos": null,
+  "confound_share": null,
+  "base_rate_spread": 1.0,
+  "per_group": []
+ }
+}

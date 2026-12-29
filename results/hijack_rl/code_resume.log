@@ -1,0 +1,177 @@
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112107
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112310
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112318
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112328
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112333
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112341
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112344
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112355
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112356
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112366
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112369
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112378
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112388
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112393
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112399
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112401
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112406
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112411
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112416
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112419
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112426
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112428
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112436
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112439
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112444
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112453
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112459
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112470
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112477
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112483
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112485
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112494
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112503
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112507
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112514
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112521
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112532
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112537
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112544
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112553
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112561
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112567
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112570
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112575
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112583
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112587
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112591
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112594
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112599
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112603
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112610
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112620
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112625
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112627
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112629
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112634
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112637
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112641
+sbatch: lua: GPU队列 normal_test: 1 GPU，CPU从 1 自动调整为 1
+sbatch: normal_test为快速验证队列，方便新用户检查脚本是否正确，每隔30min会自动杀掉所有任务！
+Submitted batch job 2112643
