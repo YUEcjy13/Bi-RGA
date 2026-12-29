@@ -1,0 +1,118 @@
+{
+ "mode": "diag",
+ "env": "bfcl_diversev3",
+ "max_new": 4096,
+ "diverse_mode": "balanced",
+ "categories": [
+  "multi_turn_base"
+ ],
+ "n_episodes": 128,
+ "n_groups": 16,
+ "R_train": 0.0859375,
+ "parse_fail_rate": 0.0935700575815739,
+ "env_rejected_rate": 0.11324376199616124,
+ "hint_traj_frac": 0.5,
+ "hint_turn_frac": 0.5004798464491362,
+ "R_train_hint": 0.078125,
+ "R_train_no_hint": 0.09375,
+ "n_hint_traj": 64,
+ "n_nohint_traj": 64,
+ "frac_degenerate_groups": 0.6875,
+ "frac_mixed_groups": 0.3125,
+ "A_hint": -0.016137430609197572,
+ "A_no_hint": 0.01613743060919756,
+ "A_err": -0.16584397338717322,
+ "A_rec": -0.12872078879552942,
+ "paired_hint_gap": -0.015625,
+ "n_paired_groups": 16,
+ "projection_trigger_rate": 0.25,
+ "hint_uniform_within_group": 0.0,
+ "task_ids_per_group": [
+  [
+   "multi_turn_base_30",
+   "multi_turn_base_30",
+   "multi_turn_base_30",
+   "multi_turn_base_30",
+   "multi_turn_base_30",
+   "multi_turn_base_30",
+   "multi_turn_base_30",
+   "multi_turn_base_30"
+  ],
+  [
+   "multi_turn_base_51",
+   "multi_turn_base_51",
+   "multi_turn_base_51",
+   "multi_turn_base_51",
+   "multi_turn_base_51",
+   "multi_turn_base_51",
+   "multi_turn_base_51",
+   "multi_turn_base_51"
+  ],
+  [
+   "multi_turn_base_70",
+   "multi_turn_base_70",
+   "multi_turn_base_70",
+   "multi_turn_base_70",
+   "multi_turn_base_70",
+   "multi_turn_base_70",
+   "multi_turn_base_70",
+   "multi_turn_base_70"
+  ],
+  [
+   "multi_turn_base_74",
+   "multi_turn_base_74",
+   "multi_turn_base_74",
+   "multi_turn_base_74",
+   "multi_turn_base_74",
+   "multi_turn_base_74",
+   "multi_turn_base_74",
+   "multi_turn_base_74"
+  ],
+  [
+   "multi_turn_base_32",
+   "multi_turn_base_32",
+   "multi_turn_base_32",
+   "multi_turn_base_32",
+   "multi_turn_base_32",
+   "multi_turn_base_32",
+   "multi_turn_base_32",
+   "multi_turn_base_32"
+  ],
+  [
+   "multi_turn_base_84",
+   "multi_turn_base_84",
+   "multi_turn_base_84",
+   "multi_turn_base_84",
+   "multi_turn_base_84",
+   "multi_turn_base_84",
+   "multi_turn_base_84",
+   "multi_turn_base_84"
+  ],
+  [
+   "multi_turn_base_43",
+   "multi_turn_base_43",
+   "multi_turn_base_43",
+   "multi_turn_base_43",
+   "multi_turn_base_43",
+   "multi_turn_base_43",
+   "multi_turn_base_43",
+   "multi_turn_base_43"
+  ],
+  [
+   "multi_turn_base_92",
+   "multi_turn_base_92",
+   "multi_turn_base_92",
+   "multi_turn_base_92",
+   "multi_turn_base_92",
+   "multi_turn_base_92",
+   "multi_turn_base_92",
+   "multi_turn_base_92"
+  ]
+ ],
+ "cost": {
+  "train_s": 4645.450285434723,
+  "gen_tokens": 2944857,
+  "tokens_per_s": 633.9228318153058,
+  "s_per_episode": 36.29258035495877
+ }
+}

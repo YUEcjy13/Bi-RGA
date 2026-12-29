@@ -1,0 +1,62 @@
+{
+ "mode": "balanced",
+ "prompts": 3,
+ "g": 8,
+ "trials": [
+  {
+   "trial": 0,
+   "same_task_within_group": true,
+   "hint_uniform_within_group": 0.0,
+   "hint_per_group": [
+    4,
+    4,
+    4
+   ],
+   "hint_traj_frac": 0.5,
+   "ids": [
+    "multi_turn_base_30",
+    "multi_turn_base_51",
+    "multi_turn_base_70"
+   ]
+  },
+  {
+   "trial": 1,
+   "same_task_within_group": true,
+   "hint_uniform_within_group": 0.0,
+   "hint_per_group": [
+    4,
+    4,
+    4
+   ],
+   "hint_traj_frac": 0.5,
+   "ids": [
+    "multi_turn_base_74",
+    "multi_turn_base_32",
+    "multi_turn_base_84"
+   ]
+  },
+  {
+   "trial": 2,
+   "same_task_within_group": true,
+   "hint_uniform_within_group": 0.0,
+   "hint_per_group": [
+    4,
+    4,
+    4
+   ],
+   "hint_traj_frac": 0.5,
+   "ids": [
+    "multi_turn_base_43",
+    "multi_turn_base_92",
+    "multi_turn_base_38"
+   ]
+  }
+ ],
+ "checks": {
+  "same_task_within_group": true,
+  "heterogeneous_within_group": true,
+  "balanced_4_4": true,
+  "hint_frac_in_band": true
+ },
+ "pass": true
+}

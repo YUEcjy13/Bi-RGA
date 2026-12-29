@@ -1,3 +1,10 @@
+### 2026-12-30（BFCL balanced 注入：A′ 全过；B′ BORDERLINE）
+
+- 工作单 2026-12-30c：落地 `force_diverse` + `diverse_mode="balanced"`（组内 4/4），补丁导出。
+- A′（CPU）：同组同题、异质、4/4、0.50 全过；踩坑两处（`categories` 覆盖、过滤顺序）。
+- B′（128 eps，1.29 GPU·h）：parse 0.094、rejected 0.113、R 0.086、hint 差 −0.016、A_err −0.166、mixed 0.3125 ⇒ BORDERLINE；BFCL 无救回机制，A_err 天然为负。
+- 60 步 C1-Probe ≈77 GPU·h。回复 `responses/2026-12-30c_response.md`。
+
 ### 2026-12-30（BFCL 对齐核查：五项过；hint 组级化 ⇒ 组内异质恒为 0）
 
 - 拉取 `e03b834` + 工作单 `2026-12-30`；新增 `bfcl_probe.py` 与 `_gymshim/`。

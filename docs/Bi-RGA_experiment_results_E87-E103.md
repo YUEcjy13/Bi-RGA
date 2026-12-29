@@ -336,3 +336,15 @@ Stage 2 通过线要求 2b **且** 2c；**2b 明确失败**，2c 只有方向、
 - **决定性**：`seeds = np.repeat(base_seeds, group_n)` ⇒ 同组同 seed ⇒ `is_diverse` 组内恒等（CPU 三次 reset + GPU 探针 `hint_uniform_within_group=1.0`）。**Bi-RGA 的分层基线在 BFCL 无对象可分，`frac_mixed_groups` 只反映任务难度。**
 - 未跑 256 eps（前提不成立；实测需 5.0–5.3 GPU·h）。请裁决：跳过 / 缩到 64 条 / 允许改种子 `seed+i`。
 - 成本 ≈0.75 GPU·h（含 4 次移植修复重跑）。产物：`results/bfcl_stepA/`、`docs/responses/2026-12-30_response.md`。
+
+
+---
+
+## E103 BFCL balanced 注入（工作单 2026-12-30c）：A′ 四项全过；B′ 判 BORDERLINE
+
+- **补丁**（`docs/patches/envasscaffold_bfcl_hint.patch`）：`BFCLWorker.reset(force_diverse=None)` 只覆盖 hint 判定，`np.repeat` 不动 ⇒ 同组同题不变；`diverse_mode="balanced"` 组内 `j%2` 严格 4/4（与 SciWorld V8 同构）。
+- **A′（CPU）**：同组同题 ✅、`hint_uniform_within_group=0.0` ✅、每组 `[4,4,4,4]`、整体 0.50；base 类 id 正确。
+- **B′（128 eps，base，4096，balanced，1.29 GPU·h）**：`parse_fail=0.094` ✅、`env_rejected=0.113` ✅、`R_train=0.086`、`hint_traj_frac=0.50`、`R_train_hint=0.078` vs `no_hint=0.094`（差 **−0.016**）、`A_hint=−0.016`、`A_err=−0.166`、`A_rec=−0.129`、`mixed=0.3125`（5/16，CI[0.09,0.54]）、退化组 0.6875、触发率 0.25 ⇒ **BORDERLINE**。
+- **解读**：BFCL 无"拦截—重试—救回" ⇒ `A_err` 天然为负，`p_rescue>p_clean` 前提不存在；组内相关仍强（iid 应 0.51，实测 0.31）。
+- **成本**：BFCL 60 步 C1-Probe ≈77 GPU·h（16 prompts）/ 39（8 prompts）。
+- 产物：`results/bfcl_stepB/`、`docs/responses/2026-12-30c_response.md`。
