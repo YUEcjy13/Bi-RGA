@@ -1,3 +1,11 @@
+### 2026-12-29（C1 Step 3：KL 冒烟无效→直接检查通过；16 prompts FAIL；动作语法问题）
+
+- 拉取 `82a0354` + 工作单 `2026-12-29h`（Gemini v7.3 五项）；单测 28 passed。
+- KL：训练冒烟因优势全 0 而梯度为 0，KL 必为 0；改 `kl_check.py` 直接构造 policy≠ref：初始 0、扰动 3.064、系数正确、梯度有限。
+- B（16×G8）：mixed 0.1875、hint vs no-hint 0.141/0.125、before_think 0.668、reading_differs 0.319、env_rejected 0.533 ⇒ FAIL。
+- 新发现：真动作 `go hallway` 不合 ScienceWorld 语法（应 `go to hallway`）⇒ 半数以上轮次被判 err。
+- 成本 4096 每步 2036 s ⇒ 60 步 ≈37 GPU·h。回复 `responses/2026-12-29h_response.md`。
+
 ### 2026-12-29（C1 Step 2：vLLM rollout-only 双诊断；4096 格式门控过、退化组 1.0）
 
 - 拉取 `d53bd89`（外部模型撤回 2048/贪心/思考预算三处）与工作单 `2026-12-29f`：先做 vLLM rollout-only 诊断。

@@ -313,3 +313,15 @@ Stage 2 通过线要求 2b **且** 2c；**2b 明确失败**，2c 只有方向、
 - **KL 已实现**（工作单 §3 选项 a）：k3 × 0.01，参考=关 LoRA adapter，仅多一次前向；2 个单测，tests 180 passed；**尚未跑过 GPU 训练步**。
 - **成本**：4096 下 32 eps/步 604 s；60 步 + 12 次 20 条评估 ≈ 10.5 GPU·h；16 prompts 对齐 FEEs ≈ 48 GPU·h。
 - 产物：`results/c1_step2/`、`docs/responses/2026-12-29f_step2_response.md`。
+
+
+---
+
+## E101 C1 Step 3（工作单 2026-12-29h）：KL 冒烟结构性无效→直接检查通过；16 prompts 体检 FAIL；动作语法问题
+
+- **A（KL）**：指定冒烟在 1024 下 `parse_fail` 0.8+ ⇒ 优势全 0 ⇒ `loss=0` ⇒ 梯度 0 ⇒ LoRA 不动 ⇒ policy≡ref ⇒ KL 恒 0（实测两步皆 0）——**结构上不可能验证 KL**。改用 `code/scripts/kl_check.py`：B=0 时 `kl_loss` 精确 0；扰动后 3.064 且 loss 差 +0.0306=0.01×3.064，梯度有限 ⇒ 接线正确。
+- **B（16×G8=128 eps）@4096 vs @2048**：`frac_mixed_groups` 0.1875 / 0.1875（<0.25 ❌）；`R_train_hint` 0.141 vs `no_hint` 0.125（仅差 1 条）；`action_before_think_frac` 0.668 / 0.311；`reading_differs_rate` 0.319 / 0.133；`parse_fail` 0.042 / 0.353；`env_rejected` 0.533 / 0.547；`hint_turn_frac` 0.163 ✅；`R_train` 0.133 / 0.078；`eval_R` 0.150 / 0.100；128 eps 训练 2036 s / 1284 s。
+- **新发现**：解析修好后 `env_rejected` 反升至 0.533——模型真动作 `go hallway`（合法 `go to hallway`）不被 ScienceWorld 识别 ⇒ 一半以上轮次判 err。
+- **定量**：若组内独立、p=0.133，混合组应有 ≈0.68，实测 0.1875 ⇒ 组内强相关于任务身份。
+- **成本**：4096 每步 2036 s ⇒ 60 步 ≈37 GPU·h（2048 ≈24）。
+- 产物：`results/c1_step3/`、`docs/responses/2026-12-29h_response.md`。
