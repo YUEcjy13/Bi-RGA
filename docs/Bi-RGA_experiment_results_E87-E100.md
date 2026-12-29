@@ -308,7 +308,8 @@ Stage 2 通过线要求 2b **且** 2c；**2b 明确失败**，2c 只有方向、
 - **2a（40 任务，T=1.0）**：`</think>` 闭合率 @512/1024/2048/4096 = 5.0% / 22.5% / 60.0% / 92.5%；`<action>` 比例 15% / 40% / 77.5% / 100%；`</think>` p25/p50/p75 = 1289 / 1740 / 2573 token ⇒ **1024 与 2048 都不够**。
 - **2b**：vLLM 0.10.2 实测 **1453 tok/s**（86,387 token / 59.5 s），HF generate ≈210 tok/s ⇒ **≈7×**；66.4 GiB 是 0.85 预留。
 - **2c（4 prompts × G8 = 32 eps）**：1024 → parse 0.751 / rejected 0.700 / 退化 0.75；2048 → 0.389 / 0.353 / 0.75；**4096 → 0.061 / 0.221 / hint 0.230 / 退化 1.00 / R 0.250 / eval_R 0.05**。
-- **门控**：4096 下前三项通过，`frac_degenerate_groups=1.0` FAIL ⇒ 未开 C1-Probe。根因：8 条成功全部集中在同一个 prompt，**组内零方差 ⇒ 优势恒 0**；4 prompts 规模下问不出病灶。
+- **门控**：4096 下前三项通过，`frac_degenerate_groups=1.0` FAIL ⇒ 未开 C1-Probe。
+- **根因（3 条完整样本证实）**：模型 3/3 在 CoT 里引用 prompt 的 `example: <action>focus on door</action>`，上游 `projection.py:8-20` 取第一个 `<action>` ⇒ 真实动作被引用顶掉 ⇒ 环境回 `No known action matches` ⇒ 该轮判 err。同时解释了 `env_rejected=0.221`、`action_tok` p50(1155) < `think_end_tok` p50(1740)、退化组 1.0。候选处置：A 保持上游／B 取 `</think>` 后第一个 `<action>`／C 删 prompt 示例行；**倾向 B，待外部裁定**。
 - **KL 已实现**（工作单 §3 选项 a）：k3 × 0.01，参考=关 LoRA adapter，仅多一次前向；2 个单测，tests 180 passed；**尚未跑过 GPU 训练步**。
 - **成本**：4096 下 32 eps/步 604 s；60 步 + 12 次 20 条评估 ≈ 10.5 GPU·h；16 prompts 对齐 FEEs ≈ 48 GPU·h。
 - 产物：`results/c1_step2/`、`docs/responses/2026-12-29f_step2_response.md`。

@@ -5,7 +5,8 @@
 - 2a：`</think>` 闭合 @1024/2048/4096 = 22.5%/60.0%/92.5%，`<action>` 40%/77.5%/100% ⇒ 1024、2048 都不够。
 - 2b：vLLM 1453 tok/s vs HF 210 tok/s（≈7×）。
 - 2c：4096 下 parse 0.061 / rejected 0.221 / hint 0.230 通过，但退化组 1.0 ⇒ FAIL；成功集中在单个 prompt，组内零方差。
-- 裁决请求：预算、16 prompts 还是先 1 步验证、解析口径、eval-n 128、KL smoke。回复 `responses/2026-12-29f_step2_response.md`。
+- **3 条完整样本（作业 2123745）暴露最严重问题**：模型 3/3 引用 prompt 的 `example: <action>focus on door</action>`，上游取第一个 `<action>` ⇒ 真实动作被顶掉、环境拒绝 ⇒ 退化组必然 1.0。
+- 裁决请求：**解析口径（倾向取 `</think>` 后第一个 `<action>`）**、预算 4096、16 prompts 还是先 1 步验证、eval-n 128、KL smoke。回复 `responses/2026-12-29f_step2_response.md`。
 
 ### 2026-12-29（C1-Diag2：换对 Thinking-2507 后 2048 仍截断；贪心解码确定性打转；HF 吞吐不可行）
 
