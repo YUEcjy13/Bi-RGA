@@ -1,3 +1,11 @@
+### 2026-12-30（BFCL 对齐核查：五项过；hint 组级化 ⇒ 组内异质恒为 0）
+
+- 拉取 `e03b834` + 工作单 `2026-12-30`；新增 `bfcl_probe.py` 与 `_gymshim/`。
+- 移植修复 4 处（gym/tree_sitter/tenacity、全长动作列表、max_model_len≥40960、解码前 clean_model_output）。
+- `parse_fail` 2048=0.147、4096=0.025 ⇒ 用 4096；`env_rejected`≈0.10。
+- 同组同 seed ⇒ `is_diverse` 组内恒等（CPU+GPU 双证）⇒ 分层基线无对象；未跑 256 eps，等裁决。
+- 回复 `responses/2026-12-30_response.md`。
+
 ### 2026-12-29（C1 Step 3：KL 冒烟无效→直接检查通过；16 prompts FAIL；动作语法问题）
 
 - 拉取 `82a0354` + 工作单 `2026-12-29h`（Gemini v7.3 五项）；单测 28 passed。

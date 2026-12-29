@@ -325,3 +325,14 @@ Stage 2 通过线要求 2b **且** 2c；**2b 明确失败**，2c 只有方向、
 - **定量**：若组内独立、p=0.133，混合组应有 ≈0.68，实测 0.1875 ⇒ 组内强相关于任务身份。
 - **成本**：4096 每步 2036 s ⇒ 60 步 ≈37 GPU·h（2048 ≈24）。
 - 产物：`results/c1_step3/`、`docs/responses/2026-12-29h_response.md`。
+
+
+---
+
+## E102 BFCL v4 对齐核查（工作单 2026-12-30 子任务 A）：五项通过；**hint 是组级变量，组内异质恒为 0**
+
+- 新增 `code/scripts/bfcl_probe.py`：messages 列表提示 + 原始文本动作 + 上游 `clean_model_output`/`default_decode_execute_prompting`；补 `_gymshim/`（gym、tree_sitter 垫片）与 tenacity。
+- **A 五项**：BFCL 无 `<action>` 标签（靠截断 think，天然免疫引用问题）；`parse_fail` 2048=0.147 / **4096=0.025**；hint 真值从 `info` 透传；`env_rejected` 0.10–0.11；4 条轨迹人工检查通过。
+- **决定性**：`seeds = np.repeat(base_seeds, group_n)` ⇒ 同组同 seed ⇒ `is_diverse` 组内恒等（CPU 三次 reset + GPU 探针 `hint_uniform_within_group=1.0`）。**Bi-RGA 的分层基线在 BFCL 无对象可分，`frac_mixed_groups` 只反映任务难度。**
+- 未跑 256 eps（前提不成立；实测需 5.0–5.3 GPU·h）。请裁决：跳过 / 缩到 64 条 / 允许改种子 `seed+i`。
+- 成本 ≈0.75 GPU·h（含 4 次移植修复重跑）。产物：`results/bfcl_stepA/`、`docs/responses/2026-12-30_response.md`。
