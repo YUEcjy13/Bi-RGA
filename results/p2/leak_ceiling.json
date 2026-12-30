@@ -1,0 +1,13 @@
+{
+ "model": "/seu_nvme/ogai/models/Qwen2.5-7B-Instruct",
+ "collected": 60,
+ "n_control": 59,
+ "n_test": 59,
+ "acc_control": 0.06779661016949153,
+ "acc_test": 0.0,
+ "diff_pp": -6.779661016949152,
+ "verdict": "PASS(<5pp)",
+ "msg_len_control_mean": 26.54237288135593,
+ "msg_len_test_mean": 26.54237288135593,
+ "leak_flags": 0
+}

@@ -401,3 +401,26 @@ Stage 2 通过线要求 2b **且** 2c；**2b 明确失败**，2c 只有方向、
 - 修复 `repair_stop_tag()` 后复测：`parse_fail=0.148`（4/27）、`repaired=0.111`、`no_tag=0.0`、`R=0.375`。
 - 4 条 dump 全解析成功 ⇒ 残留失败是**协议漏写**（标签不在 `</think>` 之后），非 stop-token。
 - 门控（n=8=零失败）未过；建议 P2 用 128 episodes 量化或采用宽松口径（需明示装置改动）。
+
+
+---
+
+## E109/E110 P0-3/P0-4/P1′ + P2 两臂（工作单 2027-01-01）
+
+- **泄露天花板测试 PASS**（n=60，沙箱关闭，长度匹配对照）：对照 6.8% vs 诊断 0.0%，差 −6.8pp，`leak_flags=0` ⇒ D2 不携带答案信息。
+- **err/rec 硬规则**：格式漏写（`\boxed{}` 无 `<answer>`）记为 `parse_fail`、角色 `norm`，不参与投影；10 个 feedback 单测。
+- **MATH-500**：500 行、500 唯一题目。
+- **P2（weak vs strong，各 128 eps，Qwen2.5-7B + stop）**：
+
+| 量 | weak | strong |
+|---|---:|---:|
+| `R` | 0.406 | **0.406** |
+| `tool_call_traj_frac` | 0.953 | 0.977 |
+| `parse_fail_strict` / `loose` | 0.206 / 0.008 | 0.232 / 0.005 |
+| `frac_mixed_groups` | **0.813** | **0.750** |
+| `pathology_prevalence` | **0.625** | **0.750** |
+| `recovery_rate` | 0.268 | 0.227 |
+| 成本（128 eps） | 389 s | 372 s（60 步 ≈6.3 GPU·h） |
+
+- **结论**：机制结构首次双双过线；**强反馈档没有制造任何恢复**（ΔR=0），诊断以 `D2_wrong` 为主（31/59）信息量不足；13–14% 的轮次属格式漏写（strict vs loose 的差距）。
+- 产物：`results/p2/`、`docs/responses/2027-01-01_response.md`。

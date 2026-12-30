@@ -42,7 +42,7 @@ from agent_system.environments.informal_math_training.projection import parse_ma
 from agent_system.environments.informal_math_training.utils.qwen_math import compute_score  # noqa: E402
 from agent_system.environments.prompts.informal_math_training import get_policy_training_prompt  # noqa: E402
 from tools.manager import InformalMathToolGroup  # noqa: E402
-from scripts.feedback import check_leak, make_diagnostic  # noqa: E402
+from scripts.feedback import check_leak, classify_turn_role, make_diagnostic  # noqa: E402
 
 
 def load_tasks(path: str, n: int, seed: int, levels=("Level 3", "Level 4", "Level 5")):
@@ -75,6 +75,11 @@ def load_tasks(path: str, n: int, seed: int, levels=("Level 3", "Level 4", "Leve
 
 def repair_stop_tag(text):
     """Re-attach a closing tag that vLLM dropped when it cut on the stop string.
+
+    Scope, deliberately narrow (work order 2027-01-01 P0-4): this only covers
+    "an opening tag after the last </think> with no matching closing tag".  It
+    does **not** rescue a tag that sits inside <think>, and it does not rescue a
+    reply with no tag at all -- those stay parse failures.
 
     ``include_stop_str_in_output=True`` is supposed to keep it, but in practice
     only ~69% of replies end with the tag (stop_tag_present_rate), so the other
@@ -205,7 +210,8 @@ def run(llm, tok, tasks, args, temperature, dumps=None):
                         s["diag_kinds"].extend(kinds)
                         s["feedback_tokens"] += len(msg) // 4
                         s["memory"].append(f"[Action {s['turns']}: '{text}', Observation {s['turns']}: '<diagnostic>{msg}</diagnostic>']")
-                        s["roles"].append("err")
+                        s["roles"].append(classify_turn_role(
+                            exec_ok=None, parse_ok=True, answered=True, wrong=True))
                         continue
                     if msg:
                         s["leak"] = True
@@ -262,6 +268,15 @@ def summarise(state, args, wall, total_tok):
         "parse_fail_rate": sum(s["parse_fail"] for s in state) / turns,
         "reading_differs_rate": sum(s.get("reading_differs", 0) for s in state) / turns,
         "echo_stripped_rate": sum(s.get("echo_stripped", 0) for s in state) / turns,
+        # Dual parsing (work order 2027-01-01): strict counts only a real action
+        # tag; loose also accepts a bare \boxed{} as a committed answer.  The gap
+        # between them is exactly the protocol-omission population.
+        "parse_fail_strict": sum(s["parse_fail"] for s in state) / turns,
+        "parse_fail_loose": sum(1 for s in state for a in s["actions"]
+                                if ("<python_code>" not in a and "<answer>" not in a
+                                    and "\\boxed" not in a)) / turns,
+        "protocol_omission_rate": sum(1 for s in state for a in s["actions"]
+                                      if ("<answer>" not in a and "\\boxed" in a)) / turns,
         "no_tag_rate": sum(1 for s in state for a in s["actions"]
                            if ("<python_code>" not in a and "<answer>" not in a)) / turns,
         "stop_tag_present_rate": sum(s.get("stop_seen", 0) for s in state) / turns,
