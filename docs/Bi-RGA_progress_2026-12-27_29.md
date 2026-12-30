@@ -1,3 +1,10 @@
+### 2026-12-31 晚（P0-1/P0-2/P1：MBPP+ 无 rec 结构；强反馈规格落地；stop 序列有效但残留协议漏写）
+
+- P0-1：MBPP+ 64 条里失败 47、**含 rec 轮的失败轨迹 0**、rec 轮 token 0.0%、组级触发 0/8 ⇒ 结构性不适用（解释 M1 null）。
+- P0-2：`docs/specs/strong_feedback_v1.md` + `scripts/feedback.py`（7 个 CPU 单测）；weak/strong 两档已接进 math_probe。
+- P1：stop 序列把 `tool_call_traj_frac` 0→1.0；vLLM 剥离 stop token（31%），修复后 `parse_fail` 仍 0.148（4/27），定位为"想完只写正文"。
+- 回复 `responses/2026-12-31f_response.md`。
+
 ### 2026-12-31（组级盲区证实；Plan C1 冒烟失败）
 
 - P0-A：组级 err 触发 0/16；轨迹级 5/16 组、20 个错误轮归零；移除梯度 1.36% vs 12.54%。

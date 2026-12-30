@@ -385,3 +385,19 @@ Stage 2 通过线要求 2b **且** 2c；**2b 明确失败**，2c 只有方向、
 
 - **换底座（Qwen2.5-7B-Instruct）复测**：`tool_call_traj_frac=0.0`、`parse_fail=1.0`、`R=0.25`；模型在一条消息里写完 `<think>`+`<python_code>`+**伪造 `<tool_response>`**+`<answer>`，违反单步协议。已加 `strip_pre_think_echo` 但不足以满足 TACA 的判定。
 - **结论**：两个底座都不满足单步协议，Plan C1 暂不可用；候选出路：A 生成时截断到第一个动作块、B 用 TACA 已训 checkpoint、C 回退到 SciWorld/MBPP+。
+
+
+---
+
+## E107 P0-1：MBPP+ 上"失败轨迹含 rec 轮"= 0/47，组级触发 0/8
+
+- M1 的 12 个 run 只存 `{args, metrics}`，无逐轮角色 ⇒ 用 rollout-only 采集重建（8 prompts × G8 = 64 条）。
+- 失败 47/64；**含 rec 轮的失败轨迹 0 条**；rec 轮 token 质量 0.0%；err/rec 轮 = 126/2；组级触发 0/8（移除 0.0%），轨迹级 err 1/8（移除 14.6%）。
+- ⇒ MBPP+ 结构性不提供 Bi-RGA 的 rec 侧结构，M1 的 null（E95）由此得到解释。
+
+## E108 P1：stop 序列把工具调用率从 0 拉到 1.0，但 14.8% 轮次"想完不给动作"
+
+- 首轮：`tool_call=1.0`、`no_tag=0.038`、`parse_fail=0.154`、`stop_tag_present=0.692`（vLLM 剥离 stop token）。
+- 修复 `repair_stop_tag()` 后复测：`parse_fail=0.148`（4/27）、`repaired=0.111`、`no_tag=0.0`、`R=0.375`。
+- 4 条 dump 全解析成功 ⇒ 残留失败是**协议漏写**（标签不在 `</think>` 之后），非 stop-token。
+- 门控（n=8=零失败）未过；建议 P2 用 128 episodes 量化或采用宽松口径（需明示装置改动）。

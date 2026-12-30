@@ -1,0 +1,32 @@
+{
+ "n_traj": 64,
+ "n_groups": 8,
+ "n_failed": 48,
+ "failed_with_rec": 0,
+ "failed_with_rec_frac": 0.0,
+ "rec_tok_mass_share_in_failed": 0.0,
+ "n_err_turns": 127,
+ "n_rec_turns": 1,
+ "group": {
+  "err_groups": 0,
+  "rec_groups": 0,
+  "frac_err_groups": 0.0,
+  "frac_rec_groups": 0.0,
+  "removed_mass": 0.0,
+  "total_mass": 3339.3161190365217,
+  "removed_share": 0.0
+ },
+ "traj": {
+  "err_groups": 1,
+  "rec_groups": 0,
+  "frac_err_groups": 0.125,
+  "frac_rec_groups": 0.0,
+  "removed_mass": 187.8483430855859,
+  "total_mass": 3339.3161190365217,
+  "removed_share": 0.056253537068477646
+ },
+ "model": "/seu_nvme/home/yaoli/220252280/MSH_extracted/MSH/model/Qwen3-4B-Instruct-2507",
+ "prompts": 8,
+ "g": 8,
+ "seed": 0
+}

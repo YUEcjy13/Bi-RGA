@@ -42,6 +42,7 @@ from agent_system.environments.informal_math_training.projection import parse_ma
 from agent_system.environments.informal_math_training.utils.qwen_math import compute_score  # noqa: E402
 from agent_system.environments.prompts.informal_math_training import get_policy_training_prompt  # noqa: E402
 from tools.manager import InformalMathToolGroup  # noqa: E402
+from scripts.feedback import check_leak, make_diagnostic  # noqa: E402
 
 
 def load_tasks(path: str, n: int, seed: int, levels=("Level 3", "Level 4", "Level 5")):
@@ -70,6 +71,25 @@ def load_tasks(path: str, n: int, seed: int, levels=("Level 3", "Level 4", "Leve
         out.append({"question": str(row["problem"]), "ground_truth": sol[start:k].strip(),
                     "level": str(row["level"]), "type": str(row["type"])})
     return out
+
+
+def repair_stop_tag(text):
+    """Re-attach a closing tag that vLLM dropped when it cut on the stop string.
+
+    ``include_stop_str_in_output=True`` is supposed to keep it, but in practice
+    only ~69% of replies end with the tag (stop_tag_present_rate), so the other
+    31% reach the parser as an unterminated block and count as parse failures.
+    Repair only when the reply has an opening tag after its last </think> and no
+    matching closing tag anywhere after it.
+    """
+    if not text:
+        return text, False
+    end = text.rfind("</think>")
+    tail = text[end + len("</think>"):] if end != -1 else text
+    for tag in ("python_code", "answer"):
+        if f"<{tag}>" in tail and f"</{tag}>" not in tail:
+            return text + f"</{tag}>", True
+    return text, False
 
 
 def strip_pre_think_echo(text):
@@ -127,7 +147,9 @@ def run(llm, tok, tasks, args, temperature, dumps=None):
                                               "python_code_timeout": 30})
     state = [{"task": t, "memory": [], "actions": [], "turns": 0, "done": False,
               "tool_calls": 0, "tool_errors": 0, "parse_fail": 0,
-              "roles": [], "reward": 0.0, "answer": None} for t in tasks]
+              "roles": [], "reward": 0.0, "answer": None,
+              "diag_kinds": [], "feedback_tokens": 0, "leak": False,
+              "ran_code": False} for t in tasks]
     total_tok = 0
     t0 = time.time()
     for step in range(args.max_steps):
@@ -136,12 +158,23 @@ def run(llm, tok, tasks, args, temperature, dumps=None):
             break
         prompts = [build_prompt(s["task"], s["turns"], s["memory"], args.max_steps)
                    for s in active]
+        kw = {}
+        if args.stop_tags:
+            # Work order 2026-12-31f P1: cut the reply at the first completed action
+            # so one step carries exactly one action.  include_stop_str_in_output
+            # keeps the closing tag; vLLM otherwise strips it and the parser then
+            # sees an unterminated block (the trap the order flagged).
+            kw.update(stop=["</python_code>", "</answer>"],
+                      include_stop_str_in_output=True)
         sp = SamplingParams(temperature=temperature, top_p=args.top_p, top_k=args.top_k,
-                            max_tokens=args.max_new)
+                            max_tokens=args.max_new, **kw)
         outs = llm.generate(prompts, sp)
         texts = [o.outputs[0].text for o in outs]
         total_tok += sum(len(o.outputs[0].token_ids) for o in outs)
         for s, text in zip(active, texts):
+            text, repaired = repair_stop_tag(text)
+            s.setdefault("stop_repaired", 0)
+            s["stop_repaired"] += int(repaired)
             s["turns"] += 1
             s["actions"].append(text)
             if dumps is not None and len(dumps) < args.dump_n:
@@ -159,17 +192,44 @@ def run(llm, tok, tasks, args, temperature, dumps=None):
             # done when: no parseable action, or the action is the final answer,
             # or the step budget is spent (this mirrors InformalMathTrainingEnv.step)
             if act is None or act.name != "python_code" or s["turns"] >= args.max_steps:
-                s["done"] = True
                 s["answer"] = (act.content if act is not None and act.name == "answer" else None)
-                s["reward"] = float(compute_score("".join(s["actions"]), s["task"]["ground_truth"]) > 0)
+                reward = float(compute_score("".join(s["actions"]), s["task"]["ground_truth"]) > 0)
+                s["reward"] = reward
+                # Strong regime (spec v1): a wrong final answer that still has
+                # turns left gets a structured diagnostic instead of ending the
+                # episode -- that is what makes the recovery turn exist at all.
+                if args.feedback == "strong" and reward == 0.0 and s["turns"] < args.max_steps:
+                    msg, kinds = make_diagnostic(s["answer"], s["task"]["ground_truth"], None,
+                                                 s["turns"], args.max_steps, s["ran_code"])
+                    if msg and not check_leak(msg, s["task"]["ground_truth"]):
+                        s["diag_kinds"].extend(kinds)
+                        s["feedback_tokens"] += len(msg) // 4
+                        s["memory"].append(f"[Action {s['turns']}: '{text}', Observation {s['turns']}: '<diagnostic>{msg}</diagnostic>']")
+                        s["roles"].append("err")
+                        continue
+                    if msg:
+                        s["leak"] = True
+                s["done"] = True
                 s["roles"].append("norm")
                 continue
             s["tool_calls"] += 1
+            s["ran_code"] = True
             res = tool.execute_tool("python_code", {"code": act.content})
             ok_exec = int(res.get("score", 0)) == 1
             s["tool_errors"] += int(not ok_exec)
             obs = str(res.get("text_result", ""))[:4000]
+            if args.feedback == "strong" and not ok_exec:
+                msg, kinds = make_diagnostic(None, s["task"]["ground_truth"], res,
+                                             s["turns"], args.max_steps, s["ran_code"])
+                if msg and not check_leak(msg, s["task"]["ground_truth"]):
+                    obs += f"\n<diagnostic>{msg}</diagnostic>"
+                    s["diag_kinds"].extend(kinds)
+                    s["feedback_tokens"] += len(msg) // 4
+                elif msg:
+                    s["leak"] = True
             s["roles"].append("err" if not ok_exec else ("rec" if s["roles"][-1:] == ["err"] else "norm"))
+            s.setdefault("stop_seen", 0)
+            s["stop_seen"] += int(("<\u002fpython_code>" in text) or ("<\u002fanswer>" in text))
             s["memory"].append(f"[Action {s['turns']}: '{text}', Observation {s['turns']}: '{obs}']")
     wall = time.time() - t0
     return state, wall, total_tok
@@ -202,12 +262,23 @@ def summarise(state, args, wall, total_tok):
         "parse_fail_rate": sum(s["parse_fail"] for s in state) / turns,
         "reading_differs_rate": sum(s.get("reading_differs", 0) for s in state) / turns,
         "echo_stripped_rate": sum(s.get("echo_stripped", 0) for s in state) / turns,
+        "no_tag_rate": sum(1 for s in state for a in s["actions"]
+                           if ("<python_code>" not in a and "<answer>" not in a)) / turns,
+        "stop_tag_present_rate": sum(s.get("stop_seen", 0) for s in state) / turns,
+        "stop_repaired_rate": sum(s.get("stop_repaired", 0) for s in state) / turns,
         "mean_turns": turns / max(n, 1),
         "frac_mixed_groups": mixed / max(len(groups), 1),
         "pathology_prevalence": prev / max(len(groups), 1),
         "cost": {"wall_s": wall, "gen_tokens": total_tok,
                  "tokens_per_s": total_tok / wall if wall else None,
                  "s_per_episode": wall / max(n, 1)},
+        "feedback_regime": args.feedback,
+        "diag_kinds": {k: sum(1 for s in state for x in s["diag_kinds"] if x == k)
+                       for k in sorted({x for s in state for x in s["diag_kinds"]})},
+        "feedback_leak_rate": sum(1 for s in state if s["leak"]) / max(n, 1),
+        "feedback_tokens_per_ep": sum(s["feedback_tokens"] for s in state) / max(n, 1),
+        "recovery_rate": (sum(1 for s in state if s["reward"] > 0 and "err" in s["roles"]) /
+                          max(1, sum(1 for s in state if "err" in s["roles"]))),
         "verifier": "qwen_math",
     }
 
@@ -227,6 +298,10 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--max-model-len", type=int, default=16384)
     ap.add_argument("--gpu-mem", type=float, default=0.85)
+    ap.add_argument("--feedback", choices=["weak", "strong"], default="weak",
+                    help="weak = raw tool output (TACA default); strong = plus diagnostics")
+    ap.add_argument("--stop-tags", action="store_true",
+                    help="stop at the first </python_code> or </answer> (one action per step)")
     ap.add_argument("--dump-n", type=int, default=0)
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
