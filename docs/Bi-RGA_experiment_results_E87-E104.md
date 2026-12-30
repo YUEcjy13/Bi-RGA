@@ -348,3 +348,14 @@ Stage 2 通过线要求 2b **且** 2c；**2b 明确失败**，2c 只有方向、
 - **解读**：BFCL 无"拦截—重试—救回" ⇒ `A_err` 天然为负，`p_rescue>p_clean` 前提不存在；组内相关仍强（iid 应 0.51，实测 0.31）。
 - **成本**：BFCL 60 步 C1-Probe ≈77 GPU·h（16 prompts）/ 39（8 prompts）。
 - 产物：`results/bfcl_stepB/`、`docs/responses/2026-12-30c_response.md`。
+
+
+---
+
+## E104 BFCL 复核（工作单 2026-12-31）：变体早已对齐；`A_err|R=1=+1.49` 但只覆盖 8.5% 的错误轮
+
+- **变体**：B′ 与 P1 的 vLLM 日志都是 `Qwen3-4B-Thinking-2507`，两次指标逐位相同（同 seed 可复现）⇒ "我们用 Instruct" 不成立，P1 属重复实现（1.29 GPU·h）。
+- **FEEs Table 1 误读成立**：Table 1 是训练后峰值；23.58% 是 SciWorld+BFCL 合并初始平均，无 BFCL 子集基线。
+- **P0-1**：`A_err` −0.166（全部）/ **+1.486（R=1）** / −0.550（R=0）；`A_rec` −0.129 / **+1.504（R=1）** / −0.611（R=0）。成功轨迹内只有 20/236 = 8.5% 的错误轮。
+- 门控常量入 `bfcl_probe.GATE`，`hint_turn_frac` 退出判定。
+- BFCL 99 条/GPU·h ⇒ 60 步 78 GPU·h/臂；Plan C1 估算 26–32 GPU·h/臂（未实测）。

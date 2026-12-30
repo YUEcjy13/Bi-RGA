@@ -1,3 +1,11 @@
+### 2026-12-31（BFCL 复核：变体早已对齐；劫持只覆盖 8.5% 错误轮）
+
+- 工作单 2026-12-31：B′ 与 P1 都用 Thinking-2507，P1 指标逐位复现 ⇒ 变体问题不成立。
+- Table 1 是训练后峰值（误读已纠正）。
+- P0-1：A_err|R=1=+1.486、A_rec|R=1=+1.504；边际负值全来自失败轨迹；成功轨迹内仅 20/236 错误轮。
+- 建议 P1' 测 miss_func/miss_param，或转 Plan C1。
+- 回复 `responses/2026-12-31_response.md`。
+
 ### 2026-12-30（BFCL balanced 注入：A′ 全过；B′ BORDERLINE）
 
 - 工作单 2026-12-30c：落地 `force_diverse` + `diverse_mode="balanced"`（组内 4/4），补丁导出。
