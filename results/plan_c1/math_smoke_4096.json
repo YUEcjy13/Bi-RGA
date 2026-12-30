@@ -1,0 +1,84 @@
+{
+ "n_episodes": 4,
+ "n_groups": 4,
+ "R": 0.25,
+ "tool_call_traj_frac": 0.25,
+ "tool_calls_total": 2,
+ "exec_error_rate": 0.5,
+ "parse_fail_rate": 0.6666666666666666,
+ "mean_turns": 1.5,
+ "frac_mixed_groups": 0.0,
+ "pathology_prevalence": 0.0,
+ "cost": {
+  "wall_s": 39.035319328308105,
+  "gen_tokens": 15020,
+  "tokens_per_s": 384.7797394373463,
+  "s_per_episode": 9.758829832077026
+ },
+ "verifier": "qwen_math",
+ "model": "/seu_nvme/home/yaoli/220252280/MSH_extracted/MSH/model/Qwen3-4B-Thinking-2507",
+ "max_new": 4096,
+ "mode": "smoke",
+ "levels": "3-5",
+ "verifier_note": "HF math_verify unavailable offline",
+ "episodes": [
+  {
+   "level": "Level 5",
+   "type": "Geometry",
+   "reward": 0.0,
+   "turns": 1,
+   "tool_calls": 0,
+   "tool_errors": 0,
+   "parse_fail": 1,
+   "roles": [
+    "norm"
+   ],
+   "adv": 0.0,
+   "answer": null
+  },
+  {
+   "level": "Level 5",
+   "type": "Number Theory",
+   "reward": 0.0,
+   "turns": 1,
+   "tool_calls": 0,
+   "tool_errors": 0,
+   "parse_fail": 1,
+   "roles": [
+    "norm"
+   ],
+   "adv": 0.0,
+   "answer": null
+  },
+  {
+   "level": "Level 5",
+   "type": "Precalculus",
+   "reward": 1.0,
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_errors": 1,
+   "parse_fail": 1,
+   "roles": [
+    "err",
+    "rec",
+    "norm"
+   ],
+   "adv": 0.0,
+   "answer": "$\\boxed{\\begin{pmatrix} 0 & 8 & 2 \\\\ -8 & 0 & -5 \\\\ -2 & 5 & 0 \\end{pmatrix}}$"
+  },
+  {
+   "level": "Level 4",
+   "type": "Number Theory",
+   "reward": 0.0,
+   "turns": 1,
+   "tool_calls": 0,
+   "tool_errors": 0,
+   "parse_fail": 1,
+   "roles": [
+    "norm"
+   ],
+   "adv": 0.0,
+   "answer": null
+  }
+ ]
+}
