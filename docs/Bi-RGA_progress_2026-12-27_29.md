@@ -2,7 +2,7 @@
 
 - P0-A：组级 err 触发 0/16；轨迹级 5/16 组、20 个错误轮归零；移除梯度 1.36% vs 12.54%。
 - Plan C1 冒烟：tool_call 0.25、parse_fail 0.67–0.83；dump 显示协议不遵守。
-- 换 Qwen2.5-7B-Instruct 重测（排队中）。
+- 换 Qwen2.5-7B-Instruct 复测：`tool_call=0`、`parse_fail=1.0`——一条消息写完整个轨迹（含伪造 tool_response），违反单步协议 ⇒ Plan C1 暂不可用。
 
 ### 2026-12-31（BFCL 复核：变体早已对齐；劫持只覆盖 8.5% 错误轮）
 

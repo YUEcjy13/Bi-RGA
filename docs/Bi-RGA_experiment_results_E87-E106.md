@@ -382,3 +382,6 @@ Stage 2 通过线要求 2b **且** 2c；**2b 明确失败**，2c 只有方向、
 - 奖励用 TACA 规则版 `qwen_math.compute_score`（HF `math_verify` 离线不可得，记为偏差）。
 - TACA 参考底座 `Qwen2.5-1.5B-Instruct` 在 Xet 存储不可达；改用共享盘 `Qwen2.5-7B-Instruct` 重测（作业 2133779）。
 - 产物：`results/plan_c1/`、`docs/responses/2026-12-31c_response.md`。
+
+- **换底座（Qwen2.5-7B-Instruct）复测**：`tool_call_traj_frac=0.0`、`parse_fail=1.0`、`R=0.25`；模型在一条消息里写完 `<think>`+`<python_code>`+**伪造 `<tool_response>`**+`<answer>`，违反单步协议。已加 `strip_pre_think_echo` 但不足以满足 TACA 的判定。
+- **结论**：两个底座都不满足单步协议，Plan C1 暂不可用；候选出路：A 生成时截断到第一个动作块、B 用 TACA 已训 checkpoint、C 回退到 SciWorld/MBPP+。
