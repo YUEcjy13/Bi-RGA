@@ -1,3 +1,10 @@
+### 2027-01-03（训练器 + 五臂 60 步：biTraj 0.400 vs scaleMatched 0.354）
+
+- 训练器（vLLM LoRA rollout + HF 反向）写好并 smoke 通过；修 4 个实现问题。
+- tacaAP 改为全部工具 token（span 级），23 单测通过。
+- 五臂 seed=0 60 步：训练 R 全 0.250；MATH-500：vanilla .356 / tacaAP .364 / biGroup .368 / **biTraj .400** / scaleMatched .354。
+- ⇒ 增益来自角色定向而非降学习率；单 seed 不显著，已补 seed 1/2。
+
 ### 2027-01-02（轨迹级门控：weak 8.6%、strong 11.7%；五臂模块就绪）
 
 - 离线补算：轨迹级 err/rec 触发 weak 8.6%/7.8%、strong 11.7%/10.2%；幅度 0.78–1.12（≫0.2）。

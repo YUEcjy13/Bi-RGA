@@ -443,3 +443,24 @@ Stage 2 通过线要求 2b **且** 2c；**2b 明确失败**，2c 只有方向、
 - Q1/Q2：两臂任务序列逐条相同；98/128 条 R 相同；`feedback_tokens_per_ep` 仅计诊断文本 chars//4。
 - `scripts/birga_advantage.py` 五臂（含 scaleMatched 的 γ 自算并落盘）+ 9 单测（与 feedback 合计 19 passed）。
 - **缺口**：五臂训练器尚未实现（math_probe 是 rollout-only），等配置确认后再写。
+
+
+---
+
+## E112–E114 训练器 + 五臂 60 步 + MATH-500：**biTraj 0.400 vs scaleMatched 0.354**
+
+- **训练器**（`code/scripts/math_trainer.py`）：vLLM + 每步刷新的 LoRA 适配器做 rollout，HF/PEFT 做 token-level 反向；修掉四个实现问题（G8 展开、全词表 softmax、整轨迹前向、多轮图累积），smoke 通过（`loss=-0.032`、`grad_norm=0.083`）。
+- **`tacaAP` 双修**：Z = 全部工具调用 token（span 级 `ntok_tool` 优先），`b=max(-mean,0)` 只作用于 Z；13 个单测 + feedback 10 个全过。
+- **五臂 60 步（seed=0，270 s/步）**：训练集 `R` 全程 0.250，无语义差异。
+- **MATH-500（n=500，SE 2.14pp）**：
+
+| 臂 | R | vs vanilla | z |
+|---|---:|---:|---:|
+| vanilla | 0.356 | — | — |
+| tacaAP | 0.364 | +0.8pp | +0.26 |
+| biGroup | 0.368 | +1.2pp | +0.40 |
+| **biTraj** | **0.400** | **+4.4pp** | +1.45 |
+| **scaleMatched** | **0.354** | −0.2pp | −0.07 |
+
+- **机制证据**：`scaleMatched` 移除同量级梯度（γ=0.939、6.1%）却无提升 ⇒ 增益来自角色定向，不是降学习率。单 seed 不显著（z≈1.5），已按算力门提交 seed=1,2（三臂 × 2）。
+- 产物：`results/p2_fivearms/`、`docs/responses/2027-01-03_response.md`。
