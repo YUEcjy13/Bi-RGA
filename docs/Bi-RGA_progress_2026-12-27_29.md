@@ -1,3 +1,10 @@
+### 2027-01-03/04（五臂三 seed 终局：biTraj +1.67pp，t=1.11，null）
+
+- 三 seed：vanilla 0.3573 / biTraj 0.3740 / scaleMatched 0.3580。
+- biTraj−vanilla +1.67pp（t=1.11）、biTraj−scaleMatched +1.60pp（t=0.83）⇒ 不显著。
+- seed 0 的 +4.4pp 未复现；两处中途 checkpoint 事故已重评。
+- 强档 1 seed 与弱档一致（0.354/0.396）。
+
 ### 2027-01-03（训练器 + 五臂 60 步：biTraj 0.400 vs scaleMatched 0.354）
 
 - 训练器（vLLM LoRA rollout + HF 反向）写好并 smoke 通过；修 4 个实现问题。

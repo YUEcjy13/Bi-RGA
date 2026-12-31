@@ -464,3 +464,20 @@ Stage 2 通过线要求 2b **且** 2c；**2b 明确失败**，2c 只有方向、
 
 - **机制证据**：`scaleMatched` 移除同量级梯度（γ=0.939、6.1%）却无提升 ⇒ 增益来自角色定向，不是降学习率。单 seed 不显著（z≈1.5），已按算力门提交 seed=1,2（三臂 × 2）。
 - 产物：`results/p2_fivearms/`、`docs/responses/2027-01-03_response.md`。
+
+
+---
+
+## E115 五臂三 seed 终局（MATH-500，各 60 步）：**biTraj +1.67pp，t=1.11，null**
+
+| 臂 | s0 | s1 | s2 | 均值 | sd |
+|---|---:|---:|---:|---:|---:|
+| vanilla | 0.356 | 0.370 | 0.346 | **0.3573** | 0.0121 |
+| **biTraj** | 0.400 | 0.356 | 0.366 | **0.3740** | 0.0231 |
+| scaleMatched | 0.382 | 0.334 | 0.358 | **0.3580** | 0.0240 |
+
+- 差：biTraj−vanilla **+1.67pp（t=1.11）**；biTraj−scaleMatched +1.60pp（t=0.83）；scaleMatched−vanilla +0.07pp（t=0.04）。
+- **判定 null**：seed 0 的 +4.4pp 未复现（seed 1 反转 −1.4pp）；等量降梯度本身无效，但角色定向的 1.6pp 也不显著。
+- 两处 checkpoint 时点事故（scaleMatched@50、s2@44）已重评，表中全为 60 步终态。
+- 强档（1 seed）：vanilla 0.354 / biTraj 0.396，与弱档一致。
+- 下一步：200 步（三臂 × 2 seed ≈ 90 GPU·h）或转向模块 1+2 联合。
