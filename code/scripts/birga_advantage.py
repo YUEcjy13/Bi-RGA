@@ -8,8 +8,11 @@ Output is the same structure with ``adv`` (per turn, token-weighted) filled in.
 
 Arms
   vanilla       A_i = (R_i - mu_G) / sd_G, every turn of the trajectory.
-  tacaAP        TACA's advantage projection: shift the group's *err* (tool-call
-                analogue) block uniformly so its token mean is >= 0.
+  tacaAP        TACA §4.1 Eq.(6): Z is every token that forms a tool call across
+                the group's trajectories -- success turns, err turns and rec turns
+                alike -- and the uniform offset b = max(-mean(Z), 0) is applied
+                only at those positions.  (An earlier version restricted Z to err
+                turns; that was wrong on both the sign and the scope.)
   biGroup       Bilateral: same shift on err (mean <= 0) and on rec (mean >= 0).
   biTraj        Per trajectory, since every token of a rollout shares A_i:
                 err := min(A_i, 0), rec := max(A_i, 0).  No hyper-parameters.
@@ -27,13 +30,34 @@ from __future__ import annotations
 import math
 from typing import Any
 
-ARMS = ("vanilla", "tacaAP", "biGroup", "biTraj", "scaleMatched")
+ARMS = ("vanilla", "tacaAP", "biGroup", "biTraj", "scaleMatched", "biStrat", "biFull")
 
 
 def group_normalise(rewards):
     mu = sum(rewards) / len(rewards)
     sd = math.sqrt(sum((r - mu) ** 2 for r in rewards) / len(rewards))
     return [(r - mu) / sd if sd > 0 else 0.0 for r in rewards]
+
+
+def taca_projection(group):
+    """TACA Eq.(6) on one group.  Returns (b, n_tool_turns).
+
+    Z = turns carrying a tool call.  Token weight is ``ntok_tool`` when the
+    rollout recorded the <python_code> span, else the whole turn's ``ntok``
+    (the documented B fallback).
+    """
+    Z = [t for r in group for t in r["turns"] if t.get("has_tool_call")]
+    if not Z:
+        return 0.0, 0
+    w = lambda t: t.get("ntok_tool", t["ntok"])
+    tot = sum(w(t) for t in Z)
+    if tot == 0:
+        return 0.0, len(Z)
+    mean = sum(t["adv"] * w(t) for t in Z) / tot
+    b = max(-mean, 0.0)
+    for t in Z:
+        t["adv"] += b
+    return b, len(Z)
 
 
 def _role_mass(turns, role):
@@ -70,25 +94,65 @@ def _shift(group, role, direction):
     return delta
 
 
+def stratified_baseline(group, eta=2.0):
+    """Module 1: shrink each has_hint stratum towards the group mean.
+
+    mu_S = (|S| * mean(R in S) + eta * mean(R in group)) / (|S| + eta)
+
+    With eta=2 the stratum mean is pulled towards the group mean by a prior worth
+    two trajectories.  When the two strata have the same mean this is a no-op --
+    which is the work order's condition for module 1 only mattering once the
+    scaffold really raises success (dR >= +15pp).
+    """
+    R = [r["reward"] for r in group]
+    mu_g = sum(R) / len(R)
+    out = {}
+    for key in (True, False):
+        S = [r["reward"] for r in group if bool(r.get("hinted")) == key]
+        if not S:
+            out[key] = mu_g
+            continue
+        mu_s = sum(S) / len(S)
+        out[key] = (len(S) * mu_s + eta * mu_g) / (len(S) + eta)
+    return out, mu_g
+
+
 def apply_arm(rollouts, g, arm):
     """Fill ``adv`` in place for one arm and return the diagnostics dict."""
     assert arm in ARMS, arm
     groups = [rollouts[i:i + g] for i in range(0, len(rollouts), g)]
+    stratified = arm in ("biStrat", "biFull")
     for grp in groups:
-        advs = group_normalise([r["reward"] for r in grp])
-        for r, a in zip(grp, advs):
-            r["base_adv"] = a
-            for t in r["turns"]:
-                t["adv"] = a
+        if stratified:
+            mu, mu_g = stratified_baseline(grp)
+            R = [r["reward"] for r in grp]
+            sd = (sum((x - mu_g) ** 2 for x in R) / len(R)) ** 0.5
+            for r in grp:
+                base = (r["reward"] - mu[bool(r.get("hinted"))]) / sd if sd > 0 else 0.0
+                r["base_adv"] = base
+                for t in r["turns"]:
+                    t["adv"] = base
+        else:
+            advs = group_normalise([r["reward"] for r in grp])
+            for r, a in zip(grp, advs):
+                r["base_adv"] = a
+                for t in r["turns"]:
+                    t["adv"] = a
 
     info: dict[str, Any] = {"arm": arm, "gamma": None, "shifts": []}
 
-    if arm in ("tacaAP", "biGroup"):
+    if arm == "tacaAP":
+        tool_turns = 0
+        for grp in groups:
+            b, n = taca_projection(grp)
+            tool_turns += n
+            info["shifts"].append({"tool_b": b, "tool_turns": n})
+        info["tool_turns"] = tool_turns
+    elif arm == "biGroup":
         for grp in groups:
             info["shifts"].append({"err": _shift(grp, "err", "down")})
-            if arm == "biGroup":
-                info["shifts"][-1]["rec"] = _shift(grp, "rec", "up")
-    elif arm == "biTraj":
+            info["shifts"][-1]["rec"] = _shift(grp, "rec", "up")
+    elif arm in ("biTraj", "biFull"):
         for r in rollouts:
             a = r["base_adv"]
             for t in r["turns"]:

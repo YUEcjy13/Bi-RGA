@@ -1,3 +1,9 @@
+### 2027-01-09（R-Blueprint 网格：50% prompt +10.9pp；观测注入无效；70% 反噬）
+
+- prompt 30/50/70%：ΔR +1.6 / **+10.9** / −6.2pp；MGM 6.2–8.6%；tool 50% −1.6pp。
+- 门控仍未达（ΔR<15、MGM<15）⇒ 模块 1 不启用。
+- P0-1 dump 证实注入实现正确；P0-2 三档 0/400 泄露；P0-3 ERR 落盘；R-3 biStrat/biFull + 3 单测。
+
 ### 2027-01-07（MGM 核实 / 基座对照 / R-Prefix 门控 / 分叉探路）
 
 - P4-a：biTraj MGM 4.86%（Gemini 数字有出处）；R_train 无趋势。

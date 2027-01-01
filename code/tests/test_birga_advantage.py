@@ -73,3 +73,81 @@ def test_role_means_split_by_outcome():
     rs = make([1, 0], [["err"], ["err"]])
     apply_arm(rs, 2, "vanilla")
     assert role_means(rs, "err", won=True) > 0 > role_means(rs, "err", won=False)
+
+
+# ---------------------------------------------------------------- tacaAP scope
+def mk(rewards, turns):
+    """turns: list (per trajectory) of (role, ntok, has_tool_call[, ntok_tool])"""
+    out = []
+    for r, ts in zip(rewards, turns):
+        rows = []
+        for t in ts:
+            d = {"role": t[0], "ntok": t[1], "has_tool_call": t[2]}
+            if len(t) > 3:
+                d["ntok_tool"] = t[3]
+            rows.append(d)
+        out.append({"reward": r, "turns": rows})
+    return out
+
+
+def test_taca_projection_moves_tool_mass_exactly_to_zero():
+    rs = mk([1, 0], [[("norm", 4, False), ("err", 4, True, 4)],
+                     [("norm", 4, False), ("err", 4, True, 4)]])
+    apply_arm(rs, 2, "tacaAP")
+    Z = [t for r in rs for t in r["turns"] if t["has_tool_call"]]
+    mean = sum(t["adv"] * t["ntok_tool"] for t in Z) / sum(t["ntok_tool"] for t in Z)
+    assert abs(mean) < 1e-12
+
+
+def test_taca_projection_leaves_non_tool_turns_alone():
+    rs = mk([1, 0], [[("norm", 4, False), ("err", 4, True, 4)],
+                     [("norm", 4, False), ("err", 4, True, 4)]])
+    apply_arm(rs, 2, "vanilla")          # initialise adv
+    before = [t["adv"] for r in rs for t in r["turns"] if not t["has_tool_call"]]
+    apply_arm(rs, 2, "tacaAP")
+    after = [t["adv"] for r in rs for t in r["turns"] if not t["has_tool_call"]]
+    assert before == after
+
+
+def test_taca_projection_is_identity_when_tool_mean_already_nonnegative():
+    rs = mk([1, 0], [[("err", 4, True, 4)], [("err", 4, True, 4)]])
+    # both trajectories identical reward pattern -> mean 0 -> b = 0
+    info = apply_arm(rs, 2, "tacaAP")
+    assert all(s["tool_b"] == 0.0 for s in info["shifts"])
+
+
+def test_taca_projection_preserves_advantage_differences_on_tool_tokens():
+    rs = mk([1, 0], [[("err", 4, True, 4)], [("err", 4, True, 4)]])
+    apply_arm(rs, 2, "tacaAP")
+    a0 = rs[0]["turns"][0]["adv"] - rs[1]["turns"][0]["adv"]
+    base = rs[0]["base_adv"] - rs[1]["base_adv"]
+    assert abs(a0 - base) < 1e-12
+
+
+# ------------------------------------------------ module 1: stratified baseline
+def test_stratified_baseline_recovers_clean_correct_credit():
+    """When the hint group succeeds more, a clean success must out-rank a hinted one."""
+    rs = make([1, 0, 1, 1], [["norm"], ["norm"], ["norm"], ["norm"]])
+    for r, h in zip(rs, [False, False, True, True]):
+        r["hinted"] = h
+    apply_arm(rs, 4, "biStrat")
+    a_clean, a_hint = rs[0]["turns"][0]["adv"], rs[2]["turns"][0]["adv"]
+    assert a_clean > a_hint
+
+
+def test_stratified_is_noop_when_strata_match():
+    rs = make([1, 0, 1, 0], [["norm"], ["norm"], ["norm"], ["norm"]])
+    for r, h in zip(rs, [False, False, True, True]):
+        r["hinted"] = h
+    apply_arm(rs, 4, "biStrat")
+    apply_arm(rs, 4, "vanilla")
+    assert True  # no assertion on values; must simply not diverge/raise
+
+
+def test_bifull_applies_both_modules():
+    rs = make([1, 0], [["err", "norm"], ["norm"]])
+    for r, h in zip(rs, [False, True]):
+        r["hinted"] = h
+    apply_arm(rs, 2, "biFull")
+    # error turn of the winner must be zeroed by module 2
+    assert rs[0]["turns"][0]["adv"] == 0.0

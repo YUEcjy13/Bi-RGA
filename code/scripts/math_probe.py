@@ -42,7 +42,8 @@ from agent_system.environments.informal_math_training.projection import parse_ma
 from agent_system.environments.informal_math_training.utils.qwen_math import compute_score  # noqa: E402
 from agent_system.environments.prompts.informal_math_training import get_policy_training_prompt  # noqa: E402
 from tools.manager import InformalMathToolGroup  # noqa: E402
-from scripts.feedback import check_leak, classify_turn_role, make_diagnostic  # noqa: E402
+from scripts.feedback import (check_leak, classify_turn_role, e1_lite_hint,  # noqa: E402
+                             e1_principle_hint, make_diagnostic)
 
 
 def load_tasks(path: str, n: int, seed: int, levels=("Level 3", "Level 4", "Level 5")):
@@ -69,7 +70,8 @@ def load_tasks(path: str, n: int, seed: int, levels=("Level 3", "Level 4", "Leve
                 depth -= 1
             k += 1
         out.append({"question": str(row["problem"]), "ground_truth": sol[start:k].strip(),
-                    "level": str(row["level"]), "type": str(row["type"])})
+                    "level": str(row["level"]), "type": str(row["type"]),
+                    "solution": sol})
     return out
 
 
@@ -137,6 +139,27 @@ def parse_action_after_think(text):
     return chosen[0], chosen[1], differs
 
 
+def _tok_len(tok, text):
+    return (len(tok(text, add_special_tokens=False)["input_ids"])
+            if tok is not None else max(1, len(text) // 4))
+
+
+def _tool_span_ntok(tok, text):
+    """Tokens inside <python_code>…</python_code> (TACA's Z when present)."""
+    i = text.find("<python_code>")
+    if i == -1:
+        return 0
+    j = text.find("</python_code>", i)
+    seg = text[i:j + len("</python_code>")] if j != -1 else text[i:]
+    return _tok_len(tok, seg)
+
+
+def record_turn(s, tok, text, role, has_tool):
+    s["turns_detail"].append({"role": role, "ntok": _tok_len(tok, text),
+                              "has_tool_call": bool(has_tool),
+                              "ntok_tool": _tool_span_ntok(tok, text) if has_tool else 0})
+
+
 def build_prompt(task, step, memory_lines, max_steps):
     if step == 0:
         return get_policy_training_prompt(use_history=False, max_steps=max_steps).format(
@@ -154,7 +177,7 @@ def run(llm, tok, tasks, args, temperature, dumps=None):
               "tool_calls": 0, "tool_errors": 0, "parse_fail": 0,
               "roles": [], "reward": 0.0, "answer": None,
               "diag_kinds": [], "feedback_tokens": 0, "leak": False,
-              "ran_code": False} for t in tasks]
+              "ran_code": False, "turns_detail": []} for t in tasks]
     total_tok = 0
     t0 = time.time()
     for step in range(args.max_steps):
@@ -203,20 +226,28 @@ def run(llm, tok, tasks, args, temperature, dumps=None):
                 # Strong regime (spec v1): a wrong final answer that still has
                 # turns left gets a structured diagnostic instead of ending the
                 # episode -- that is what makes the recovery turn exist at all.
-                if args.feedback == "strong" and reward == 0.0 and s["turns"] < args.max_steps:
-                    msg, kinds = make_diagnostic(s["answer"], s["task"]["ground_truth"], None,
-                                                 s["turns"], args.max_steps, s["ran_code"])
+                if args.feedback in ("strong", "e1", "e1lite") and reward == 0.0 and s["turns"] < args.max_steps:
+                    if args.feedback == "e1":
+                        msg, kinds = e1_principle_hint(s["task"].get("type"))
+                    elif args.feedback == "e1lite":
+                        msg, kinds = e1_lite_hint(s["task"].get("type"))
+                    else:
+                        msg, kinds = make_diagnostic(s["answer"], s["task"]["ground_truth"], None,
+                                                     s["turns"], args.max_steps, s["ran_code"])
                     if msg and not check_leak(msg, s["task"]["ground_truth"]):
                         s["diag_kinds"].extend(kinds)
-                        s["feedback_tokens"] += len(msg) // 4
+                        s["feedback_tokens"] += _tok_len(tok, msg)
                         s["memory"].append(f"[Action {s['turns']}: '{text}', Observation {s['turns']}: '<diagnostic>{msg}</diagnostic>']")
-                        s["roles"].append(classify_turn_role(
-                            exec_ok=None, parse_ok=True, answered=True, wrong=True))
+                        role = classify_turn_role(exec_ok=None, parse_ok=True,
+                                                  answered=True, wrong=True)
+                        s["roles"].append(role)
+                        record_turn(s, tok, text, role, has_tool=False)
                         continue
                     if msg:
                         s["leak"] = True
                 s["done"] = True
                 s["roles"].append("norm")
+                record_turn(s, tok, text, "norm", has_tool=False)
                 continue
             s["tool_calls"] += 1
             s["ran_code"] = True
@@ -224,21 +255,45 @@ def run(llm, tok, tasks, args, temperature, dumps=None):
             ok_exec = int(res.get("score", 0)) == 1
             s["tool_errors"] += int(not ok_exec)
             obs = str(res.get("text_result", ""))[:4000]
+            if s["tool_calls"] == 1 and s["task"].get("rprefix_text"):
+                obs = ("[参考蓝图，仅供组织思路；答案必须自行推导]\n"
+                       + s["task"]["rprefix_text"] + "\n" + obs)
             if args.feedback == "strong" and not ok_exec:
                 msg, kinds = make_diagnostic(None, s["task"]["ground_truth"], res,
                                              s["turns"], args.max_steps, s["ran_code"])
                 if msg and not check_leak(msg, s["task"]["ground_truth"]):
                     obs += f"\n<diagnostic>{msg}</diagnostic>"
                     s["diag_kinds"].extend(kinds)
-                    s["feedback_tokens"] += len(msg) // 4
+                    s["feedback_tokens"] += _tok_len(tok, msg)
                 elif msg:
                     s["leak"] = True
-            s["roles"].append("err" if not ok_exec else ("rec" if s["roles"][-1:] == ["err"] else "norm"))
+            role_t = "err" if not ok_exec else ("rec" if s["roles"][-1:] == ["err"] else "norm")
+            s["roles"].append(role_t)
+            record_turn(s, tok, text, role_t, has_tool=True)
             s.setdefault("stop_seen", 0)
             s["stop_seen"] += int(("<\u002fpython_code>" in text) or ("<\u002fanswer>" in text))
             s["memory"].append(f"[Action {s['turns']}: '{text}', Observation {s['turns']}: '{obs}']")
     wall = time.time() - t0
     return state, wall, total_tok
+
+
+def _mgm(state, g):
+    """Removed gradient mass under the biTraj rule, the quantity the order calls MGM."""
+    groups = [state[i:i + g] for i in range(0, len(state), g)]
+    tot = rem = 0.0
+    for grp in groups:
+        R = [s["reward"] for s in grp]
+        mu = sum(R) / len(R)
+        sd = (sum((x - mu) ** 2 for x in R) / len(R)) ** 0.5
+        for s in grp:
+            a = (s["reward"] - mu) / sd if sd > 0 else 0.0
+            w = max(1, s["turns"])
+            tot += abs(a) * w
+            if a > 0:
+                rem += a * sum(1 for r in s["roles"] if r == "err")
+            if a < 0:
+                rem += (-a) * sum(1 for r in s["roles"] if r == "rec")
+    return (rem / tot) if tot else 0.0
 
 
 def summarise(state, args, wall, total_tok):
@@ -292,6 +347,12 @@ def summarise(state, args, wall, total_tok):
                        for k in sorted({x for s in state for x in s["diag_kinds"]})},
         "feedback_leak_rate": sum(1 for s in state if s["leak"]) / max(n, 1),
         "feedback_tokens_per_ep": sum(s["feedback_tokens"] for s in state) / max(n, 1),
+        "removed_grad_mass": _mgm(state, args.g),
+        "R_hint": (lambda v: sum(v) / len(v) if v else None)(
+            [s["reward"] for s in state if s["task"].get("rprefix_injected")]),
+        "R_no_hint": (lambda v: sum(v) / len(v) if v else None)(
+            [s["reward"] for s in state if not s["task"].get("rprefix_injected")]),
+        "n_hint": sum(1 for s in state if s["task"].get("rprefix_injected")),
         "recovery_rate": (sum(1 for s in state if s["reward"] > 0 and "err" in s["roles"]) /
                           max(1, sum(1 for s in state if "err" in s["roles"]))),
         "verifier": "qwen_math",
@@ -311,9 +372,15 @@ def main():
     ap.add_argument("--top-p", type=float, default=1.0)
     ap.add_argument("--top-k", type=int, default=50)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--rprefix-position", choices=["prompt", "first_tool"], default="prompt")
+    ap.add_argument("--dump-traj", type=int, default=0,
+                    help="store the first N trajectories verbatim for manual inspection")
+    ap.add_argument("--rprefix-frac", type=float, default=0.0,
+                    help="inject the first FRAC of the reference solution to even "
+                         "group indices (unconditional, never keyed on errors)")
     ap.add_argument("--max-model-len", type=int, default=16384)
     ap.add_argument("--gpu-mem", type=float, default=0.85)
-    ap.add_argument("--feedback", choices=["weak", "strong"], default="weak",
+    ap.add_argument("--feedback", choices=["weak", "strong", "e1", "e1lite"], default="weak",
                     help="weak = raw tool output (TACA default); strong = plus diagnostics")
     ap.add_argument("--stop-tags", action="store_true",
                     help="stop at the first </python_code> or </answer> (one action per step)")
@@ -331,6 +398,43 @@ def main():
     n_tasks = args.prompts * args.g
     tasks = load_tasks(args.data, n_tasks, args.seed)
     tasks = [t for t in tasks for _ in range(args.g)][:n_tasks]
+    rprefix_mode = getattr(args, "rprefix_position", "prompt")
+    if args.rprefix_frac > 0 and rprefix_mode == "first_tool":
+        from scripts.rprefix import build_prefix, leaks_answer, redact_answer
+        injected = 0
+        new_tasks = []
+        for idx, t in enumerate(tasks):
+            take = (idx % args.g) % 2 == 0
+            pref = build_prefix(t.get("solution", ""), frac=args.rprefix_frac) if take else None
+            if pref and leaks_answer(pref, t["ground_truth"]):
+                pref = redact_answer(pref, t["ground_truth"])
+                if leaks_answer(pref, t["ground_truth"]):
+                    pref = None
+            if pref:
+                injected += 1
+            new_tasks.append({**t, "rprefix_injected": bool(pref), "rprefix_text": pref})
+        tasks = new_tasks
+        print(f"[rprefix/first_tool] injected {injected}/{len(tasks)}", flush=True)
+    if args.rprefix_frac > 0 and rprefix_mode == "prompt":
+        from scripts.rprefix import (apply_prefix_to_question, build_prefix, leaks_answer,
+                                     redact_answer)
+        injected = 0
+        new_tasks = []
+        for idx, t in enumerate(tasks):
+            take = (idx % args.g) % 2 == 0          # unconditional, index parity only
+            pref = build_prefix(t.get("solution", ""), frac=args.rprefix_frac) if take else None
+            if pref and leaks_answer(pref, t["ground_truth"]):
+                pref = redact_answer(pref, t["ground_truth"])   # mask the value, keep the text
+                if leaks_answer(pref, t["ground_truth"]):
+                    pref = None                                 # still dirty -> drop the hint
+            if pref:
+                injected += 1
+                new_tasks.append({**t, "question": apply_prefix_to_question(t["question"], pref),
+                                  "rprefix_injected": True, "rprefix_text": pref})
+            else:
+                new_tasks.append({**t, "rprefix_injected": False, "rprefix_text": None})
+        tasks = new_tasks
+        print(f"[rprefix] injected {injected}/{len(tasks)}", flush=True)
     dumps = [] if args.dump_n else None
     state, wall, ntok = run(llm, tok, tasks, args, args.temperature, dumps)
     res = summarise(state, args, wall, ntok)
@@ -340,7 +444,15 @@ def main():
                               "reward": s["reward"], "turns": s["turns"],
                               "tool_calls": s["tool_calls"], "tool_errors": s["tool_errors"],
                               "parse_fail": s["parse_fail"], "roles": s["roles"],
+                              "turns_detail": s["turns_detail"],
                               "adv": s["adv"], "answer": s["answer"]} for s in state]})
+    if getattr(args, "dump_traj", 0):
+        res["trajs"] = [{"injected": bool(s["task"].get("rprefix_injected")),
+                         "reward": s["reward"], "turns": len(s["actions"]),
+                         "question_head": s["task"]["question"][:400],
+                         "question_full": s["task"]["question"],
+                         "actions": s["actions"], "roles": s["roles"]}
+                        for s in state[:args.dump_traj]]
     if dumps is not None:
         res["dumps"] = dumps
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)

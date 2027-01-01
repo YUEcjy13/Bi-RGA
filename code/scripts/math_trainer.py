@@ -37,7 +37,8 @@ from agent_system.environments.informal_math_training.utils.qwen_math import com
 from agent_system.environments.prompts.informal_math_training import get_policy_training_prompt  # noqa: E402
 from peft import LoraConfig, get_peft_model  # noqa: E402
 from scripts.birga_advantage import apply_arm  # noqa: E402
-from scripts.feedback import check_leak, classify_turn_role, make_diagnostic  # noqa: E402
+from scripts.feedback import (check_leak, classify_turn_role, e1_lite_hint,  # noqa: E402
+                             e1_principle_hint, make_diagnostic)
 from scripts.math_probe import (build_prompt, load_tasks, repair_stop_tag,  # noqa: E402
                                 strip_pre_think_echo)
 from tools.manager import InformalMathToolGroup  # noqa: E402
@@ -71,9 +72,14 @@ def rollout(llm, tok, args, lora_req, tasks, temperature=1.0):
                           if answered else 0.0)
                 # Strong regime (spec v1): a wrong answer with turns left returns a
                 # diagnostic and keeps the episode alive; format slips never do.
-                if args.feedback == "strong" and answered and reward == 0.0 and s["turns"] < args.max_steps:
-                    out = make_diagnostic(act.content, s["task"]["ground_truth"], None,
-                                          s["turns"], args.max_steps, s["tool_calls"] > 0)
+                if args.feedback in ("strong", "e1", "e1lite") and answered and reward == 0.0 and s["turns"] < args.max_steps:
+                    if args.feedback == "e1":
+                        out = e1_principle_hint(s["task"].get("type"))
+                    elif args.feedback == "e1lite":
+                        out = e1_lite_hint(s["task"].get("type"))
+                    else:
+                        out = make_diagnostic(act.content, s["task"]["ground_truth"], None,
+                                              s["turns"], args.max_steps, s["tool_calls"] > 0)
                     if out and out[0] and not check_leak(out[0], s["task"]["ground_truth"]):
                         ntok = len(tok(text, add_special_tokens=False)["input_ids"])
                         s["gone"].append({"role": classify_turn_role(None, True, True, True),
@@ -171,7 +177,13 @@ def main():
     ap.add_argument("--gpu-mem", type=float, default=0.35)
     ap.add_argument("--max-seqs", type=int, default=64,
                     help="cap concurrent sequences so the KV cache is not thrashed")
-    ap.add_argument("--feedback", choices=["weak", "strong"], default="weak")
+    ap.add_argument("--feedback", choices=["weak", "strong", "e1", "e1lite"], default="weak")
+    ap.add_argument("--resume-from", default=None,
+                    help="adapter dir to continue training from (step-60 checkpoint)")
+    ap.add_argument("--start-step", type=int, default=1,
+                    help="first step index when resuming (keeps the schedule aligned)")
+    ap.add_argument("--snapshot-every", type=int, default=0,
+                    help="save an adapter snapshot every N steps (0 = only final)")
     ap.add_argument("--ckpt", default="runs/hijack_rl/p2_ckpt")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
@@ -187,9 +199,14 @@ def main():
                                               device_map={"": 0}, trust_remote_code=True)
     base.config.use_cache = False
     base.gradient_checkpointing_enable(); base.enable_input_require_grads()
-    model = get_peft_model(base, LoraConfig(r=16, lora_alpha=32, lora_dropout=0.0,
-                                            bias="none", task_type="CAUSAL_LM",
-                                            target_modules="all-linear"))
+    if args.resume_from:
+        from peft import PeftModel
+        model = PeftModel.from_pretrained(base, args.resume_from, is_trainable=True)
+        print(f"[resume] adapter from {args.resume_from}", flush=True)
+    else:
+        model = get_peft_model(base, LoraConfig(r=16, lora_alpha=32, lora_dropout=0.0,
+                                                bias="none", task_type="CAUSAL_LM",
+                                                target_modules="all-linear"))
     opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=args.lr)
 
     ckpt = Path(args.ckpt) / args.arm
@@ -203,7 +220,7 @@ def main():
     tasks_all = load_tasks(str(MSH / "dataset/math_lighteval/train.parquet"),
                            args.prompts * 64, seed=args.seed)
     metrics, adapter_id = [], 0
-    for step in range(1, args.steps + 1):
+    for step in range(args.start_step, args.steps + 1):
         t0 = time.time()
         chunk = tasks_all[((step - 1) * args.prompts) % max(1, len(tasks_all) - args.prompts):][:args.prompts]
         if len(chunk) < args.prompts:
@@ -221,9 +238,19 @@ def main():
             [p for p in model.parameters() if p.requires_grad], 1.0))
         opt.step()
         model.save_pretrained(ckpt)
+        if args.snapshot_every and step % args.snapshot_every == 0:
+            snap = ckpt / f"step{step}"
+            model.save_pretrained(snap)
         adapter_id += 1
         turns = [t for r in roll for t in r["turns"]]
+        # Work order 2027-01-09 P0-3: ERR = success among trajectories whose FIRST
+        # turn was refused by the environment; denom_ERR is that population.
+        first_err = [r for r in roll if r["turns"] and r["turns"][0]["role"] == "err"]
+        n_first_err = len(first_err)
+        n_first_err_won = sum(1 for r in first_err if r["reward"] > 0)
         rec = {"step": step, "loss": loss, "grad_norm": gn,
+               "denom_ERR": n_first_err,
+               "ERR": (n_first_err_won / n_first_err) if n_first_err else None,
                "R": sum(r["reward"] for r in roll) / len(roll),
                "n_turns": len(turns),
                "err_turns": sum(1 for t in turns if t["role"] == "err"),
