@@ -1,3 +1,10 @@
+### 2027-01-07（MGM 核实 / 基座对照 / R-Prefix 门控 / 分叉探路）
+
+- P4-a：biTraj MGM 4.86%（Gemini 数字有出处）；R_train 无趋势。
+- P4-b：基座 MATH-500 0.410，60 步各臂 0.356–0.400（**训练净负**）；OlympiadBench 基座 = vanilla@60。
+- R-3：R-Prefix 27% 前缀 `R_hint−R_no_hint = −1.6pp`、MGM 8.6% ⇒ 两项门控不过。
+- P2 分叉（seed 0）：80→180 六点差 +1.8/+1.4/+5.2/+1.0/−2.0/+1.6pp ⇒ 无分叉。
+
 ### 2027-01-05（P1 OlympiadBench：biTraj 反而 −0.64pp；P3 E1：泄露边界、诊断 +7.1pp 不显著）
 
 - P1（674 题 × 9 ckpt）：vanilla 0.2181 / biTraj 0.2117 / scaleMatched 0.2161；配对 −0.64pp（t≈−2.6）。

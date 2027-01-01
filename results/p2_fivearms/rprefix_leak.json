@@ -1,0 +1,6 @@
+{
+ "n": 60,
+ "hit_rate": 0.0,
+ "frac": 0.27,
+ "note": "sanity check, not a gate; above chance means the prefix carries the answer"
+}
