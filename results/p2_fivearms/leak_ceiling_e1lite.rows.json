@@ -1,0 +1,1202 @@
+[
+ {
+  "arm": "control",
+  "task_type": "Geometry",
+  "ok": false,
+  "msg_len": 52,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Geometry",
+  "ok": false,
+  "msg_len": 52,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Number Theory",
+  "ok": false,
+  "msg_len": 57,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Number Theory",
+  "ok": false,
+  "msg_len": 57,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Precalculus",
+  "ok": false,
+  "msg_len": 55,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Precalculus",
+  "ok": false,
+  "msg_len": 55,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Number Theory",
+  "ok": false,
+  "msg_len": 57,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Number Theory",
+  "ok": false,
+  "msg_len": 57,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Counting & Probability",
+  "ok": false,
+  "msg_len": 66,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Counting & Probability",
+  "ok": false,
+  "msg_len": 66,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Number Theory",
+  "ok": false,
+  "msg_len": 57,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Number Theory",
+  "ok": false,
+  "msg_len": 57,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Number Theory",
+  "ok": true,
+  "msg_len": 57,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Number Theory",
+  "ok": true,
+  "msg_len": 57,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Intermediate Algebra",
+  "ok": false,
+  "msg_len": 64,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Intermediate Algebra",
+  "ok": false,
+  "msg_len": 64,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Geometry",
+  "ok": false,
+  "msg_len": 52,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Geometry",
+  "ok": false,
+  "msg_len": 52,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Intermediate Algebra",
+  "ok": false,
+  "msg_len": 64,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Intermediate Algebra",
+  "ok": false,
+  "msg_len": 64,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Intermediate Algebra",
+  "ok": false,
+  "msg_len": 64,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Intermediate Algebra",
+  "ok": false,
+  "msg_len": 64,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Algebra",
+  "ok": false,
+  "msg_len": 51,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Algebra",
+  "ok": false,
+  "msg_len": 51,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Prealgebra",
+  "ok": false,
+  "msg_len": 54,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Prealgebra",
+  "ok": false,
+  "msg_len": 54,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Intermediate Algebra",
+  "ok": false,
+  "msg_len": 64,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Intermediate Algebra",
+  "ok": false,
+  "msg_len": 64,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Algebra",
+  "ok": false,
+  "msg_len": 51,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Algebra",
+  "ok": false,
+  "msg_len": 51,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Geometry",
+  "ok": false,
+  "msg_len": 52,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Geometry",
+  "ok": false,
+  "msg_len": 52,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Intermediate Algebra",
+  "ok": false,
+  "msg_len": 64,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Intermediate Algebra",
+  "ok": false,
+  "msg_len": 64,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Intermediate Algebra",
+  "ok": false,
+  "msg_len": 64,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Intermediate Algebra",
+  "ok": false,
+  "msg_len": 64,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Prealgebra",
+  "ok": false,
+  "msg_len": 54,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Prealgebra",
+  "ok": false,
+  "msg_len": 54,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Intermediate Algebra",
+  "ok": false,
+  "msg_len": 64,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Intermediate Algebra",
+  "ok": false,
+  "msg_len": 64,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Counting & Probability",
+  "ok": false,
+  "msg_len": 66,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Counting & Probability",
+  "ok": false,
+  "msg_len": 66,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Prealgebra",
+  "ok": false,
+  "msg_len": 54,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Prealgebra",
+  "ok": false,
+  "msg_len": 54,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Precalculus",
+  "ok": false,
+  "msg_len": 55,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Precalculus",
+  "ok": false,
+  "msg_len": 55,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Counting & Probability",
+  "ok": false,
+  "msg_len": 66,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Counting & Probability",
+  "ok": false,
+  "msg_len": 66,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Intermediate Algebra",
+  "ok": false,
+  "msg_len": 64,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Intermediate Algebra",
+  "ok": false,
+  "msg_len": 64,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Prealgebra",
+  "ok": false,
+  "msg_len": 54,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Prealgebra",
+  "ok": true,
+  "msg_len": 54,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Counting & Probability",
+  "ok": false,
+  "msg_len": 66,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Counting & Probability",
+  "ok": false,
+  "msg_len": 66,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Algebra",
+  "ok": false,
+  "msg_len": 51,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Algebra",
+  "ok": false,
+  "msg_len": 51,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Counting & Probability",
+  "ok": false,
+  "msg_len": 66,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Counting & Probability",
+  "ok": true,
+  "msg_len": 66,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Prealgebra",
+  "ok": false,
+  "msg_len": 54,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Prealgebra",
+  "ok": false,
+  "msg_len": 54,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Intermediate Algebra",
+  "ok": false,
+  "msg_len": 64,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Intermediate Algebra",
+  "ok": false,
+  "msg_len": 64,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Intermediate Algebra",
+  "ok": false,
+  "msg_len": 64,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Intermediate Algebra",
+  "ok": false,
+  "msg_len": 64,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Algebra",
+  "ok": false,
+  "msg_len": 51,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Algebra",
+  "ok": true,
+  "msg_len": 51,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Geometry",
+  "ok": false,
+  "msg_len": 52,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Geometry",
+  "ok": false,
+  "msg_len": 52,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Number Theory",
+  "ok": false,
+  "msg_len": 57,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Number Theory",
+  "ok": false,
+  "msg_len": 57,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Intermediate Algebra",
+  "ok": false,
+  "msg_len": 64,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Intermediate Algebra",
+  "ok": false,
+  "msg_len": 64,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Intermediate Algebra",
+  "ok": false,
+  "msg_len": 64,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Intermediate Algebra",
+  "ok": false,
+  "msg_len": 64,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Precalculus",
+  "ok": false,
+  "msg_len": 55,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Precalculus",
+  "ok": false,
+  "msg_len": 55,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Intermediate Algebra",
+  "ok": false,
+  "msg_len": 64,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Intermediate Algebra",
+  "ok": false,
+  "msg_len": 64,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Precalculus",
+  "ok": false,
+  "msg_len": 55,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Precalculus",
+  "ok": false,
+  "msg_len": 55,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Precalculus",
+  "ok": false,
+  "msg_len": 55,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Precalculus",
+  "ok": false,
+  "msg_len": 55,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Counting & Probability",
+  "ok": false,
+  "msg_len": 66,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Counting & Probability",
+  "ok": false,
+  "msg_len": 66,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Precalculus",
+  "ok": false,
+  "msg_len": 55,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Precalculus",
+  "ok": false,
+  "msg_len": 55,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Precalculus",
+  "ok": false,
+  "msg_len": 55,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Precalculus",
+  "ok": true,
+  "msg_len": 55,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Algebra",
+  "ok": false,
+  "msg_len": 51,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Algebra",
+  "ok": false,
+  "msg_len": 51,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Algebra",
+  "ok": false,
+  "msg_len": 51,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Algebra",
+  "ok": false,
+  "msg_len": 51,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Intermediate Algebra",
+  "ok": false,
+  "msg_len": 64,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Intermediate Algebra",
+  "ok": false,
+  "msg_len": 64,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Algebra",
+  "ok": false,
+  "msg_len": 51,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Algebra",
+  "ok": false,
+  "msg_len": 51,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Algebra",
+  "ok": false,
+  "msg_len": 51,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Algebra",
+  "ok": false,
+  "msg_len": 51,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Number Theory",
+  "ok": false,
+  "msg_len": 57,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Number Theory",
+  "ok": false,
+  "msg_len": 57,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Algebra",
+  "ok": false,
+  "msg_len": 51,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Algebra",
+  "ok": false,
+  "msg_len": 51,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Counting & Probability",
+  "ok": false,
+  "msg_len": 66,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Counting & Probability",
+  "ok": false,
+  "msg_len": 66,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Counting & Probability",
+  "ok": false,
+  "msg_len": 66,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Counting & Probability",
+  "ok": false,
+  "msg_len": 66,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Precalculus",
+  "ok": false,
+  "msg_len": 55,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Precalculus",
+  "ok": false,
+  "msg_len": 55,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Intermediate Algebra",
+  "ok": false,
+  "msg_len": 64,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Intermediate Algebra",
+  "ok": false,
+  "msg_len": 64,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Geometry",
+  "ok": false,
+  "msg_len": 52,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Geometry",
+  "ok": false,
+  "msg_len": 52,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Geometry",
+  "ok": false,
+  "msg_len": 52,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Geometry",
+  "ok": false,
+  "msg_len": 52,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Algebra",
+  "ok": false,
+  "msg_len": 51,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Algebra",
+  "ok": false,
+  "msg_len": 51,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Intermediate Algebra",
+  "ok": false,
+  "msg_len": 64,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Intermediate Algebra",
+  "ok": false,
+  "msg_len": 64,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "control",
+  "task_type": "Number Theory",
+  "ok": false,
+  "msg_len": 57,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ },
+ {
+  "arm": "test",
+  "task_type": "Number Theory",
+  "ok": false,
+  "msg_len": 57,
+  "kinds": [
+   "E1lite_domain"
+  ],
+  "leak": false
+ }
+]

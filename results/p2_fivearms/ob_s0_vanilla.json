@@ -1,0 +1,12 @@
+{
+ "adapter": "runs/hijack_rl/p2_ckpt_vanilla/vanilla",
+ "n": 674,
+ "R": 0.21068249258160238,
+ "tool_call_traj_frac": 0.9540059347181009,
+ "by_level": {
+  "Competition": {
+   "n": 674,
+   "R": 0.21068249258160238
+  }
+ }
+}

@@ -1,3 +1,10 @@
+### 2027-01-05（P1 OlympiadBench：biTraj 反而 −0.64pp；P3 E1：泄露边界、诊断 +7.1pp 不显著）
+
+- P1（674 题 × 9 ckpt）：vanilla 0.2181 / biTraj 0.2117 / scaleMatched 0.2161；配对 −0.64pp（t≈−2.6）。
+- 修两坑：numpy 数组 gold、prompt 超 16k。
+- P3：E1 泄露 +5.0pp（边界）、E1-lite +6.7pp（LEAK）；E1 诊断 R 0.477（+7.1pp，z≈1.15）。
+- P2 续训 seed 0 进行中（60→200）。
+
 ### 2027-01-03/04（五臂三 seed 终局：biTraj +1.67pp，t=1.11，null）
 
 - 三 seed：vanilla 0.3573 / biTraj 0.3740 / scaleMatched 0.3580。

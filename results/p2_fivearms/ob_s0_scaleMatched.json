@@ -1,0 +1,12 @@
+{
+ "adapter": "runs/hijack_rl/p2_ckpt_scaleMatched/scaleMatched",
+ "n": 674,
+ "R": 0.21364985163204747,
+ "tool_call_traj_frac": 0.9421364985163204,
+ "by_level": {
+  "Competition": {
+   "n": 674,
+   "R": 0.21364985163204747
+  }
+ }
+}
