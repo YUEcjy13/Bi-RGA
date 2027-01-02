@@ -210,7 +210,7 @@ TACA 的官方实现只做 Advantage Projection，不含 Decision Contrast 与 S
 | `results/` | 7.2M | `hijack_rl/` 95 个 JSON/JSONL；`logs/` 461 个 Slurm/vLLM 日志；`m1_analysis/` P0-1/2/3 表；`c1diag2/` 完整 prompt/输出与两个 CoT 探针 |
 | `docs/` | 448K | 设计文档、工作单、集群回复、E87–E121 结果、进展抽取、env freeze、代理脚本 |
 
-`docs/` 新增（2026-12-29）：`work_orders/work_order_2026-12-29*.md`、`responses/2026-12-29b_c0_response.md`、`2026-12-29c_c1a_response.md`、`2026-12-29d_c1diag_response.md`、`2026-12-29e_c1diag2_response.md`、`2026-12-29f_step2_response.md`、`2026-12-29h_response.md`、`2026-12-30_response.md`、`2026-12-30c_response.md`、`2026-12-31_response.md`、`2026-12-31c_response.md`、`2026-12-31f_response.md`、`2027-01-01_response.md`、`2027-01-02_response.md`、`2027-01-03_response.md`、`2027-01-05_response.md`、`2027-01-11_response.md`（双轴度量 Step 1–2：精确 TIM 33.4% / 27.2%，prompt 50% 的 hint 增益经合并检验归零）、`Bi-RGA_experiment_results_E87-E135.md`、`Bi-RGA_progress_to_2027-01-02.md`、`work_orders/work_order_2026-12-29e.md`。
+`docs/` 新增（2026-12-29）：`work_orders/work_order_2026-12-29*.md`、`responses/2026-12-29b_c0_response.md`、`2026-12-29c_c1a_response.md`、`2026-12-29d_c1diag_response.md`、`2026-12-29e_c1diag2_response.md`、`2026-12-29f_step2_response.md`、`2026-12-29h_response.md`、`2026-12-30_response.md`、`2026-12-30c_response.md`、`2026-12-31_response.md`、`2026-12-31c_response.md`、`2026-12-31f_response.md`、`2027-01-01_response.md`、`2027-01-02_response.md`、`2027-01-03_response.md`、`2027-01-05_response.md`、`2027-01-11_response.md`（双轴度量 Step 1–2：精确 TIM 33.4% / 27.2%，prompt 50% 的 hint 增益经合并检验归零）、`Bi-RGA_experiment_results_E87-E136.md`、`Bi-RGA_progress_to_2027-01-02.md`、`work_orders/work_order_2026-12-29e.md`。
 
 顶层文件：
 
