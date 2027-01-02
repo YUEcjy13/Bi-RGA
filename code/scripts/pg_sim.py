@@ -150,11 +150,12 @@ def train(method, lam, seeds, steps, G, lr, rng, window_batches=5, force_weight=
           ref_gnorm=None):
     theta = np.zeros((seeds, N_AUG, N_ACTIONS))
     window = []
-    acc_hist, grad_norms = [], []
+    acc_hist, grad_norms, tims = [], [], []
     for it in range(steps):
         reward, hinted, states, actions, roles = rollout(theta, G, seeds, lam, rng,
                                                          hide_hint=HIDE_HINT)
-        adv = group_adv(reward)
+        adv_van = group_adv(reward)          # the reference for TIM
+        adv = adv_van.copy()
         if method == "scaleMatched":
             # Same intervention magnitude as the stratified arm, spent uniformly:
             # the control for "stratification is just a smaller step size".
@@ -201,6 +202,10 @@ def train(method, lam, seeds, steps, G, lr, rng, window_batches=5, force_weight=
             onehot = np.eye(N_ACTIONS)[actions[t]]
             g = (onehot - prob) * a_t[:, :, None]
             np.add.at(grad.reshape(-1, N_ACTIONS), idx.reshape(-1), g.reshape(-1, N_ACTIONS))
+        # TIM: fraction of the vanilla |A| mass that this arm rewrites (turn weights = 1)
+        tim_num = float(np.abs(a_t - adv_van).sum()) if method != "vanilla" else 0.0
+        tim_den = float(np.abs(adv_van).sum())
+        tims.append(tim_num / tim_den if tim_den else 0.0)
         gn = float(np.sqrt((grad ** 2).sum(axis=(1, 2)).mean()))
         grad_norms.append(gn)
         step_lr = lr
@@ -210,7 +215,7 @@ def train(method, lam, seeds, steps, G, lr, rng, window_batches=5, force_weight=
         if it % 50 == 0:
             acc_hist.append(greedy_acc(theta, lam, rng)[0])
     acc, comp = greedy_acc(theta, lam, rng)
-    return theta, (acc, comp, float(np.mean(grad_norms))), grad_norms
+    return theta, (acc, comp, float(np.mean(grad_norms)), float(np.mean(tims))), grad_norms
 
 
 def greedy_acc(theta, lam, rng, q=0.35, n=2000):
@@ -277,7 +282,7 @@ def main():
         dR = measure_dR(lam, rng)
         row, comps = [], []
         for m in arms:
-            theta_m, (acc, computes, gn), _gns = train(
+            theta_m, (acc, computes, gn, tim), _gns = train(
                 m, lam, args.seeds, args.steps, args.g, args.lr, rng,
                 ref_gnorm=(ref_gn[lam] if args.match_lr and m != "vanilla" else None))
             if m == "vanilla":
@@ -287,9 +292,9 @@ def main():
                 post_dR = float((rr * hh).sum() / hh.sum()
                                 - (rr * ~hh).sum() / (~hh).sum())
             row.append((float(np.mean(acc)), float(np.std(acc, ddof=1))))
-            comps.append((float(np.mean(computes)), gn))
+            comps.append((float(np.mean(computes)), gn, tim))
         print(f"{lam:7.2f} {dR:8.4f} (post {post_dR:+.4f}) " + " ".join(f"{m:6.3f}±{sd:4.3f}" for m, sd in row)
-              + "   " + " ".join(f"{c:5.2f}/{g:5.3f}" for c, g in comps))
+              + "   " + " ".join(f"{c:5.2f}/{g:5.3f}/TIM{tm:4.2f}" for c, g, tm in comps))
     print(f"\nwall clock: {time.time() - t0:.1f}s")
 
 

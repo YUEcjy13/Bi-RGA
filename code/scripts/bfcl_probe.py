@@ -65,8 +65,9 @@ def gen(llm, prompts, max_new, temperature, top_p=1.0, top_k=50):
     outs = llm.generate(prompts, sp)
     dt = time.time() - t0
     texts = [o.outputs[0].text for o in outs]
-    ntok = sum(len(o.outputs[0].token_ids) for o in outs)
-    return texts, dt, ntok
+    per = [len(o.outputs[0].token_ids) for o in outs]
+    ntok = sum(per)
+    return texts, dt, ntok, per
 
 
 def decode_ok(text: str) -> bool:
@@ -111,7 +112,7 @@ def run_episodes(llm, tok, mgr, args, temperature, seed, dumps=None):
     msgs = obs["messages"]                    # list per env of message dicts
     n = len(msgs)
     rec = [{"turns": 0, "parse_fail": 0, "env_rejected": 0, "won": False, "reward": 0.0,
-            "roles": [],
+            "roles": [], "ntoks": [],
             "is_diverse": bool(infos[i].get("is_diverse", False)),
             "action_guidance": bool(infos[i].get("action_guidance", False)),
             "observation_enrichment": bool(infos[i].get("observation_enrichment", False)),
@@ -124,8 +125,8 @@ def run_episodes(llm, tok, mgr, args, temperature, seed, dumps=None):
             break
         prompts = [tok.apply_chat_template(msgs[i], tokenize=False,
                                            add_generation_prompt=True) for i in cur]
-        texts, _dt, ntok = gen(llm, prompts, args.max_new, temperature,
-                               args.top_p, args.top_k)
+        texts, _dt, ntok, per_tok = gen(llm, prompts, args.max_new, temperature,
+                                        args.top_p, args.top_k)
         total_tok += ntok
         before = [len(msgs[i]) for i in cur]
         # BFCL requires the full-length action list (same contract as SciWorld).
@@ -146,6 +147,7 @@ def run_episodes(llm, tok, mgr, args, temperature, seed, dumps=None):
             r["env_rejected"] += int(rejected_this_turn)
             # err / rec roles, same definition as the SciWorld rollout: a turn the
             # env refused is "err"; the turn right after one is "rec".
+            r["ntoks"].append(int(per_tok[j]))      # TIM needs per-turn token mass
             r["roles"].append("err" if rejected_this_turn
                               else ("rec" if r["roles"][-1:] == ["err"] else "norm"))
             if dumps is not None and len(dumps) < args.dump_n:
@@ -346,7 +348,7 @@ def main():
     res["episodes"] = [{"task_id": r["task_id"], "reward": r["reward"],
                         "is_diverse": bool(r["is_diverse"]), "turns": r["turns"],
                         "env_rejected": r["env_rejected"], "roles": r["roles"],
-                        "adv": r["adv"]} for r in rec]
+                        "ntoks": r["ntoks"], "adv": r["adv"]} for r in rec]
     res["gate"] = compute_gate(res)
     if dumps is not None:
         res["dumps"] = dumps

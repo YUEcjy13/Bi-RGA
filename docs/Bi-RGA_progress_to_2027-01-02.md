@@ -1762,6 +1762,14 @@ proxy_off() { unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY no_proxy NO_PR
 - 建立工作目录 `/home/work/rsi`（code/dataset/document/paper/model/project），确定目录存放规则。
 - 摸排开发机存储、GPU、网络情况（见 §1），建立本文件。
 
+### 2027-01-31（封板前最后三项：方差分解撤回 ρ；EBW 的 TIM 只有 2.1×；BFCL 第二环境在跑）
+
+- **方差分解**：Var(p_i)=0.1119（SD 0.334）、ICC 0.323 ⇒ 预测不一致率 **0.246** vs 观测 **0.2463** ⇒ **ρ≈0.49 撤回**（那是用同质二项 47% 作分母的假象）；边界题残差在修正 0.75 偏差后归零。
+- **支柱四终版**：单样本 500 题真实 SD = **1.56pp**（题级异质性压低），两个 base 500×1 比真值 0.3765 高 2 SE，叠加噪声制造虚假 −5.27pp 退化。
+- **EBW 的 TIM**：仿真里 ΔR≈0 时 0.09 vs biStratW 0.19（**2.1×**），真实 7B 是 5.8× ⇒ 两个数必须分别标注。
+- **WithinStd（E135）**：分母衰减证实可修（梯度范数 0.91→1.04×），层内标准化后 W−scaleMatched = +2.1~+3.7pp（四格全过判据）。
+- **BFCL 第二环境**：`bfcl_probe` 已加逐 turn token 记录，job 2149055 在跑（~1 GPU·h）。
+
 ### 2027-01-19（排雷完成：仿真两个 bug；base 口径按预注册裁决；"退化"断言撤回）
 
 - **仿真审计（A）抓到两个 bug**：`stratified_adv` 用 `np.empty_like` 后 `+=`（未初始化累加，优势翻倍）；EB 的 `v̂` 用掩码数组求方差（低估 1.5–4×）。修复后 **`w=0` 时 EB 与 vanilla 逐位一致**，相图与大方向一致：模块 1 全程略差于 vanilla（−0.4~−1.3pp）、**EB 始终优于 fixed**、模块 2 在 ΔR≥12pp 翻正。
