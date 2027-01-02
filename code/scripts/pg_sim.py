@@ -100,8 +100,25 @@ def group_adv(reward):
     return np.where(sd > 0, (reward - mu) / np.where(sd > 0, sd, 1.0), 0.0)
 
 
-def stratified_adv(reward, hinted, eta=2.0, weight=None):
-    adv = group_adv(reward)
+def stratified_adv(reward, hinted, eta=2.0, weight=None, within_std=False):
+    if within_std:
+        # Divide by the pooled within-stratum SD, not sigma_G.  With the global SD the
+        # numerator loses the between-stratum variance but the denominator keeps it, so
+        # the advantage vector shrinks by sqrt(1 - dR^2/(4 sigma_G^2)).
+        mu_g = reward.mean(axis=1, keepdims=True)
+        within = np.zeros_like(reward)
+        var_sum = np.zeros_like(mu_g)
+        for key in (True, False):
+            m = hinted == key
+            cnt = m.sum(axis=1, keepdims=True).clip(min=1)
+            mu_s = (reward * m).sum(axis=1, keepdims=True) / cnt
+            within = np.where(m, reward - mu_s, within)
+            var_sum += (within ** 2 * m).sum(axis=1, keepdims=True)
+        sd = np.sqrt(var_sum / reward.shape[1])
+        sd = np.where(sd > 0, sd, 1.0)
+        adv = (reward - mu_g) / sd
+    else:
+        adv = group_adv(reward)
     mu_g = reward.mean(axis=1, keepdims=True)
     out = np.zeros_like(adv)      # empty_like + '+=' accumulates into garbage
     for key in (True, False):
@@ -144,9 +161,10 @@ def train(method, lam, seeds, steps, G, lr, rng, window_batches=5, force_weight=
             ref = stratified_adv(reward, hinted, eta=2.0)
             gamma = float(np.abs(ref).mean() / max(np.abs(adv).mean(), 1e-9))
             adv = adv * gamma
-        if method in ("biStrat", "biStratEB"):
-            if method == "biStrat":
-                adv = stratified_adv(reward, hinted, eta=2.0)
+        if method in ("biStrat", "biStratEB", "biStratW", "EBW"):
+            if method in ("biStrat", "biStratW"):
+                adv = stratified_adv(reward, hinted, eta=2.0,
+                                     within_std=(method == "biStratW"))
             else:
                 # Unbiased Var(mean) per stratum: m(1-m)/(n-1).  Using the
                 # masked array's var() mixes the zeroed entries in and divides by
@@ -163,7 +181,8 @@ def train(method, lam, seeds, steps, G, lr, rng, window_batches=5, force_weight=
                 _, w = eb_weight_from_window(window)
                 if force_weight is not None:      # audit: EB with module 1 switched off
                     w = force_weight
-                adv = stratified_adv(reward, hinted, weight=w)
+                adv = stratified_adv(reward, hinted, weight=w,
+                                     within_std=(method == "EBW"))
         # policy gradient on the sampled (state, action) pairs
         grad = np.zeros_like(theta)
         theta_b = np.broadcast_to(theta[:, None, :, :],
@@ -229,6 +248,7 @@ def main():
     ap.add_argument("--g", type=int, default=8)
     ap.add_argument("--lr", type=float, default=0.25)
     ap.add_argument("--lams", default="0,0.2,0.4,0.6,0.8")
+    ap.add_argument("--turns", type=int, default=5, help="max turns (episode horizon)")
     ap.add_argument("--hide-hint", action="store_true",
                     help="keep the hint out of the observation (module 1's actual regime)")
     ap.add_argument("--match-lr", action="store_true",
@@ -237,8 +257,11 @@ def main():
                     help="print the derived balance threshold |dR|* = 2 sigma sqrt(1/|S|-1/G)")
     args = ap.parse_args()
     rng = np.random.default_rng(0)
-    global HIDE_HINT
+    global HIDE_HINT, TURNS, N_STATES, N_AUG
     HIDE_HINT = args.hide_hint
+    TURNS = args.turns
+    N_STATES = 2 * TURNS
+    N_AUG = 2 * N_STATES
     if args.dr_theory:
         p = 0.35; sigma = (p * (1 - p)) ** 0.5
         thr = 2 * sigma * (1 / 4 - 1 / 8) ** 0.5
@@ -246,7 +269,7 @@ def main():
     lams = [float(x) for x in args.lams.split(",")]
     ref_gn = {}
     print(f"seeds={args.seeds} steps={args.steps} G={args.g} lr={args.lr}")
-    arms = ("vanilla", "biTraj", "biStrat", "biStratEB", "scaleMatched")
+    arms = ("vanilla", "biTraj", "biStrat", "biStratW", "biStratEB", "EBW", "scaleMatched")
     print(f"{'lambda':>7} {'dR':>8} " + " ".join(f"{m:>10}" for m in arms)
           + "   computes|gradnorm " + " ".join(f"{m[:6]:>13}" for m in arms))
     t0 = time.time()
